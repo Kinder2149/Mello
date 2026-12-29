@@ -12,14 +12,14 @@
 ## STATUT — fait foi pour les statuts (lu par Pilotage)
 
 ```
-STATUT DU PROJET : Idée
-MISSION : Première version — Plan prêt
-ÉTAPE : 1/10 — Base de mots et définitions — S — À faire
+STATUT DU PROJET : Actif
+MISSION : Première version — En cours
+ÉTAPE : 1/10 — Base de mots et définitions — S — En cours
 REPRISE
-  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9)
+  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; chantier démarré
   Reste : les 10 étapes du plan, dans l'ordre
-  Prochaine action : lancer l'étape 1 (base de mots et définitions) chez executant-sonnet, critère 1 de la section 9
-  Branche : main, dépôt local sans copie en ligne
+  Prochaine action : lire le bilan de l'étape 1 (executant-sonnet, critère 1 de la section 9), puis étape 2
+  Branche : mission/premiere-version, dépôt local sans copie en ligne
   Date : 2026-12-29
 SERVICES : section 2
 IDÉES PARQUÉES :
