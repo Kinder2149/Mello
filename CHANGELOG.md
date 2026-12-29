@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Fusion de la première version
+
+**Type** : Clôture
+
+**Résumé** : Sur l’accord écrit de Kinder, la première version est fusionnée dans `main`. La mission est en attente du test de Kinder.
+
+**Déclencheur** : mission « Première version », clôture.
+
+---
+
 ## 2026-12-29 — Vérification finale de la première version
 
 **Type** : Clôture

@@ -13,13 +13,13 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : Première version — En cours
-ÉTAPE : 10/10 — Clôture — S — Vérification finale réussie, fusion à accorder
+MISSION : Première version — En attente de ton test
+ÉTAPE : 10/10 — Clôture — S — Fusionnée dans main, en attente de ton test
 REPRISE
   Fait : étapes 1 à 10 closes ; banc vert sur émulateur ; vérification finale (session neuve) réussie : F1 à F8 réussis, aucun échec, F9 (lisibilité, texte Android au maximum) et F10 (installation) à constater par Kinder sur un vrai téléphone ; fichier d’installation signé V:\DEV\PROJETS\applications_mobile\Mots_du_Large\build\app\outputs\flutter-apk\app-release.apk ; clé créée par Kinder ; documents de clôture à jour
-  Reste : accord écrit de fusion, puis test et validation écrite de Kinder (écrans à essayer : accueil puis « Jouer » en mode avion, grille 2 « ÉTAU », bonus « IRE » et mot inconnu « RTN » en grille 1, les trois aides, une définition, fermer puis rouvrir, « Sources », texte Android au maximum). Retouches possibles, non bloquantes : textes coupés sans signe qu’on peut faire défiler (Sources, définition, bonus) ; hiérarchie en texte doublé ; « Jouer » et « Sources » de même couleur ; lettres de grille petites sur petit écran. À noter : environ 1 définition sur 10 imparfaite ; injure à sens courant acceptée en bonus ; « zzz » compté en bonus ; bonus conjugués ou pluriels sans définition ; « MADE » peu utile ; formule de citation propre à Lexique 4 non reprise. Proposer /graphify et V:\DEV\CLAUDE_CONFIG\installer_poste.ps1
-  Prochaine action : donner à Kinder le résultat de la vérification, le fichier à installer et les écrans à essayer, et demander son accord écrit pour fusionner mission/premiere-version dans main (puis statut « En attente de ton test ») ; aucune IA ne lit la clé ni android/key.properties
-  Branche : mission/premiere-version, dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; ne rien créer sans demande de Kinder)
+  Reste : test sur un vrai téléphone et validation écrite de Kinder (écrans à essayer : accueil puis « Jouer » en mode avion, grille 2 « ÉTAU », bonus « IRE » et mot inconnu « RTN » en grille 1, les trois aides, une définition, fermer puis rouvrir, « Sources », texte Android au maximum). Retouches possibles, non bloquantes : textes coupés sans signe qu’on peut faire défiler (Sources, définition, bonus) ; hiérarchie en texte doublé ; « Jouer » et « Sources » de même couleur ; lettres de grille petites sur petit écran. À noter : environ 1 définition sur 10 imparfaite ; injure à sens courant acceptée en bonus ; « zzz » compté en bonus ; bonus conjugués ou pluriels sans définition ; « MADE » peu utile ; formule de citation propre à Lexique 4 non reprise. Proposer /graphify et V:\DEV\CLAUDE_CONFIG\installer_poste.ps1
+  Prochaine action : recevoir le retour du test de Kinder ; validation écrite = mission close, sinon retouche (R83) sur une nouvelle branche ; aucune IA ne lit la clé ni android/key.properties
+  Branche : main (mission/premiere-version fusionnée puis supprimée), dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; ne rien créer sans demande de Kinder)
   Date : 2026-12-29
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -149,7 +149,7 @@ Mots_du_Large/
 
 **Graphify :** absent. À proposer (Kinder décide).
 **Objectif de la session :** phases 5 et 6, étapes 7 à 10 et clôture.
-**Résultat fin de session :** fichier d’installation produit, vérification finale réussie (F9 et F10 à constater par Kinder), fusion à accorder.
+**Résultat fin de session :** fichier d’installation produit, vérification finale réussie (F9 et F10 à constater par Kinder), fusionnée dans main, en attente de ton test.
 
 ---
 
@@ -207,7 +207,7 @@ Mots_du_Large/
 - N1, depuis la racine : `flutter analyze`, `flutter test`, et les contrôles de `outils/` en `python -I` (liste dans `outils/README.md` : `controle.py`, `controle_grilles.py`, `test_controle.py`, `test_grilles.py`).
 - N2 : aucun.
 - N3 : `python -I outils/banc.py` (démarre l'émulateur du projet, lance `integration_test/parcours_test.dart`, écrit `docs/banc.md`, arrête l'émulateur qu'il a démarré).
-- Résumé du dernier N3 de `main` : aucun (dernier N3 de la branche : `docs/banc.md`, vert, version 5dc20a9)
+- Résumé du dernier N3 de `main` : vert, `docs/banc.md`, version 5dc20a9
 - Rouges connus : aucun
 - Émulateur : `Mello_Test`, réservé au projet, dans `G:\DEV_RAPIDE\android-avd` (créé par le banc avec l'image déjà installée)
 - Ouvrir en mode démonstration : `python -I outils/banc.py demo` (première grille, deux mots déjà trouvés ; l'émulateur reste ouvert, fermer sa fenêtre pour l'arrêter)
