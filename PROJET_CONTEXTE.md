@@ -14,13 +14,12 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 3/10 — Jouer une grille — S — En cours
+ÉTAPE : 4/10 — Mots bonus et mot inconnu — S — À faire
 REPRISE
-  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; étape 1 close (mots et définitions) ; étape 2 close (500 grilles ; les 30 relues par Kinder : « Rien ne me gêne »)
-  Reste : étapes 3 à 10
-  Prochaine action : bilan de l'étape 3, puis étape 4
-  À signaler à la clôture : environ 1 définition sur 10 encore imparfaite (accepté à la relecture) ; une injure qui a aussi un sens courant reste acceptée en bonus
-  Branche : mission/premiere-version, dépôt local sans copie en ligne
+  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 3 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, `flutter analyze` propre et `flutter test` 11/11, jamais essayé sur appareil)
+  Reste : étapes 4 à 10 ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. À noter en clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; mots acceptés et définitions pas encore embarqués (étapes 4 et 6) ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md)
+  Prochaine action : en mère du chantier (V:\DEV\METHODO\3_CHANTIER.md), confier l'étape 4 à executant-sonnet au format R14, critère 4 de la section 9
+  Branche : mission/premiere-version, dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; Kinder prévenu, ne rien créer sans sa demande)
   Date : 2026-12-29
 SERVICES : section 2
 IDÉES PARQUÉES :
