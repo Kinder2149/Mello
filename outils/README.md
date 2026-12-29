@@ -1,4 +1,4 @@
-# Outils : mots et définitions
+# Outils : mots, définitions et grilles
 
 Python 3.14, bibliothèque standard seulement, toujours avec `-I`, depuis la racine du projet.
 
@@ -17,9 +17,21 @@ python -I outils/extraire.py %S%/kaikki/raw-wiktextract-data.jsonl.gz %S%/kaikki
 python -I outils/construire.py %S%/lexique/Lexique4.tsv %S%/kaikki/extrait.jsonl.gz .
 python -I outils/controle.py %S%/lexique/Lexique4.tsv %S%/kaikki/raw-wiktextract-data.jsonl.gz assets
 python -I outils/test_controle.py
+python -I outils/grilles.py .
+python -I outils/controle_grilles.py assets
+python -I outils/test_grilles.py
 ```
 
-`extraire.py` n'est à relancer que si la source ou ses champs gardés changent. Ajouter un mot à `exclus.txt` demande de relancer `construire.py` puis `controle.py`.
+`extraire.py` n'est à relancer que si la source ou ses champs gardés changent. 
+## Retirer un mot ou corriger une définition
+
+Ajouter le mot (avec ses accents) dans `exclus.txt`, ou sa définition dans `corrections.tsv`, puis une seule commande refait listes, grilles, pages de relecture et contrôles :
+
+```
+python -I outils/refabriquer.py G:/DEV_RAPIDE/mots_du_large_sources
+```
+
+Retirer un mot refabrique toutes les grilles : celles déjà relues changent. Corriger une définition ne les change pas.
 
 ## Choix des mots exigés
 
@@ -50,3 +62,27 @@ La `cle` est la forme de la roue : minuscules, sans accent, `œ` en `oe`, `æ` e
 | `mots_exiges.tsv` | `cle`, `mot`, fréquence par million | une ligne par écriture : `pecher` a deux lignes (pêcher, pécher) |
 | `mots_acceptes.tsv` | `cle`, puis les écritures séparées par `,` | second champ absent si la seule écriture est la `cle` |
 | `definitions.tsv` | `mot`, 1 à 3 définitions séparées par `\|` | couvre les mots exigés et les mots de base acceptés ; source : Wiktionnaire. Absent = pas de définition |
+
+## Grilles
+
+500 grilles, graine fixe : mêmes listes, mêmes grilles.
+
+| Niveau | Roue | Mots dans la grille |
+|---|---|---|
+| `F` facile | 5 lettres | 5 à 7 |
+| `M` moyenne | 6 lettres | 7 à 10 |
+| `C` corsée | 7 lettres | 9 à 12 |
+
+- Série de 10 : `FMMCMFMCMM`. Taille au plus 9 cases de large sur 10 de haut (cases assez grandes sur un téléphone en hauteur).
+- Rareté (rang de fréquence) en hausse à chaque centaine ; corsées plus rares que les autres. La fabrication va de la grille 500 à la grille 1.
+- Aucune roue en double (mêmes lettres), aucun mot repris dans les 10 grilles suivantes, toute suite de 2 cases ou plus est un mot de la grille.
+
+`assets/grilles.tsv` : une grille par ligne, champs séparés par une tabulation, lignes `#` à ignorer.
+
+`numero  niveau  roue  largeur  hauteur  mots`
+
+- `roue` : les lettres sans accent, dans l'ordre d'affichage.
+- `mots` : séparés par une espace, chacun `cle:colonne:ligne:sens` (position de la première lettre, à partir de 0 en haut à gauche ; `h` vers la droite, `v` vers le bas).
+- Écritures accentuées : les lignes de `mots_exiges.tsv` ayant cette `cle` (parfois plusieurs, à montrer toutes) ; définitions : `definitions.tsv` par écriture.
+
+Page de relecture : `docs/grilles.html` (10 grilles de chaque niveau, réparties de la première à la dernière).

@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 2 : les 500 grilles
+
+**Type** : Fonctionnalité
+
+**Résumé** : 500 grilles fabriquées et contrôlées automatiquement, page de relecture `docs/grilles.html` (30 grilles), commande unique pour retirer un mot et tout refaire. Mots douteux retirés à la relecture et définitions les plus déroutantes réécrites.
+
+**Déclencheur** : mission « Première version », étape 2.
+
+---
+
 ## 2026-12-29 — Étape 1, complément : définitions usuelles
 
 **Type** : Correction

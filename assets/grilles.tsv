@@ -1,0 +1,501 @@
+# numero	niveau	roue	largeur	hauteur	mots (cle:colonne:ligne:sens)
+1	F	renti	9	6	rein:2:0:h rite:2:0:v nier:5:0:v tir:8:0:v tenir:4:2:h rien:0:3:h net:3:3:v
+2	M	eatbua	9	6	tuba:4:0:v eau:2:1:h beau:6:2:v aube:8:2:v bateau:3:3:h but:3:3:v etau:0:4:h tube:5:5:h
+3	M	necgea	6	9	gene:3:0:v agence:5:0:v ange:2:2:h acne:0:5:v cage:2:5:h age:3:5:v nage:0:7:h
+4	C	mdanobe	9	10	nomade:0:0:v abdomen:2:0:v bande:4:0:h bond:4:0:v madone:0:2:h dome:0:4:h dame:8:4:v demon:4:5:v onde:1:6:h monde:4:7:h don:7:7:v amen:1:9:h
+5	M	surevi	9	10	vue:6:0:v viser:4:1:v vers:0:2:v viseur:3:2:h user:7:2:v virus:2:4:v suivre:0:5:h survie:1:7:h vis:4:7:v sevir:4:9:h
+6	F	furme	7	7	rue:3:0:v mer:6:0:v femur:2:2:h fume:2:2:v mur:4:2:v fumer:0:4:h feu:0:4:v
+7	M	ierveg	6	10	ivre:1:0:h rive:3:0:v vierge:5:1:v reve:2:3:h viree:2:5:v givre:1:6:h vie:0:9:h
+8	C	rartmye	9	10	raye:3:0:v rate:2:1:h ramer:0:3:h martyre:2:3:v rame:7:3:v tram:5:4:h tramer:5:4:v martyr:0:5:h mare:0:5:v amer:5:6:h rat:8:6:v rayer:2:8:h
+9	M	cubohe	9	7	cou:1:0:v chou:4:0:v boue:7:0:v bouche:0:1:h buche:3:3:h cube:5:3:v echo:5:6:h
+10	M	poneit	8	10	pont:4:0:v pieton:0:1:h pointe:0:1:v pote:2:3:h top:0:5:h peint:2:5:v pion:4:5:h pinte:4:5:v note:2:8:h pot:0:9:h
+11	F	ferai	8	5	fier:1:0:h faire:1:0:v raie:4:0:v are:6:0:v aire:4:1:h air:0:2:h fer:0:4:h
+12	M	escsia	7	10	case:3:0:h aise:4:0:v casse:0:3:h caisse:0:3:v sec:3:3:v sac:0:6:h cas:2:6:v scie:4:6:v essai:0:8:h
+13	M	aneidv	8	10	avide:7:0:v vain:5:1:v vide:3:3:v viande:2:4:h aide:0:6:v devin:2:6:h diva:2:6:v vin:4:6:v nid:6:6:v divan:0:8:h
+14	C	amilatn	9	10	lama:5:0:h amant:8:0:v natal:3:1:v mai:2:2:h latin:6:3:v aimant:3:4:h mail:0:5:h matin:0:5:v matinal:2:7:h ami:3:7:v lit:8:7:v malt:5:9:h
+15	M	erelrg	8	8	regle:1:0:v leger:4:0:v regler:6:0:v geler:3:1:h gerer:0:4:h gele:0:4:v reel:2:4:v
+16	F	brlei	8	8	lie:7:0:v bile:4:2:h ile:5:2:v lire:2:3:v libre:1:4:h ble:0:5:v lier:0:6:h
+17	M	rnmboe	6	9	nom:2:0:v morne:1:1:h norme:4:1:v borne:0:4:v ombre:0:5:h robe:3:5:v nombre:0:7:h
+18	C	doterit	9	10	dit:0:0:v droit:3:0:h droite:3:0:v trio:0:2:h ride:1:2:v roti:7:2:v doter:5:3:v detroit:1:4:h etroit:3:7:h oie:6:7:v tir:8:7:v dore:3:9:h
+19	M	tensab	8	6	bas:4:0:h base:4:0:v sante:2:1:v absent:2:2:h tas:7:2:v net:0:4:h est:2:5:h
+20	M	gesirn	9	8	gris:0:0:v signer:3:0:v gens:6:0:v singe:2:1:h signe:0:3:h nier:5:4:v sein:8:4:v rein:3:5:h rien:5:7:h
+21	F	leamc	8	6	lac:5:0:h cle:7:0:v mal:1:2:v male:4:2:h mec:4:2:v lame:6:2:v calme:0:3:h
+22	M	aeumrq	9	7	emu:8:0:v rame:1:1:h mare:3:1:v eau:6:2:h amer:7:2:v arme:0:4:h mur:2:4:v ame:5:4:v mer:5:5:h marque:0:6:h
+23	M	grneve	8	8	reve:0:0:h venger:2:0:v gene:4:1:h genre:4:1:v gener:2:3:h regne:6:3:v green:3:7:h
+24	C	xiettar	9	10	rate:1:0:h extrait:4:0:v tater:0:1:v taxe:6:1:v extra:2:2:v trait:4:2:h traite:8:2:v taxer:0:3:h raie:2:5:h rite:6:6:v aire:5:7:h taire:2:9:h
+25	M	juouer	7	9	rue:6:0:v jouer:2:1:v jeu:4:1:h jour:4:1:v joueur:0:3:h jure:0:5:h euro:3:5:v roue:3:7:h
+26	F	paeyr	5	7	pare:3:0:v paye:1:2:v payer:0:3:h raye:4:3:v are:2:6:h
+27	M	lmipeo	6	9	miel:2:0:h emploi:4:0:v poli:2:3:h poil:2:5:h pile:2:5:v moi:0:6:h lie:2:7:h ile:0:8:h
+28	C	mrseipe	8	10	prime:0:0:v perime:2:0:h pris:2:0:v mepris:6:0:v miser:0:3:h emprise:3:3:v meprise:1:5:h epier:7:5:v remise:0:7:h misere:0:9:h
+29	M	efichr	9	9	ficher:3:0:h fiche:3:0:v riche:8:0:v chef:3:2:h cerf:2:4:h fier:5:4:v cher:0:5:v cheri:3:6:h cri:3:6:v recif:0:8:h
+30	M	rvirae	9	10	varier:2:0:v arrive:2:1:h ravir:4:1:v rive:0:2:v varie:4:3:h vie:0:4:h ravi:4:5:h virer:6:5:v ivre:4:7:h vrai:5:9:h
+31	F	reelg	5	8	gele:1:0:v geler:0:3:h leger:2:3:v reel:4:3:v regle:0:5:h
+32	M	ructae	9	10	rat:5:0:h race:5:0:v acte:0:1:h truc:2:1:v autre:1:3:h recu:4:3:v trace:8:4:v acteur:3:5:h ecart:6:5:v carte:4:8:h
+33	M	oleeti	9	7	toile:4:0:v tele:0:1:v etoile:2:1:v lot:4:3:h tole:6:3:v elite:0:4:h loi:6:5:h oie:0:6:h
+34	C	eafniec	9	10	acne:5:0:v fin:3:2:h fan:3:2:v fine:1:4:h fiance:1:4:v fac:6:4:h cafe:8:4:v face:0:6:h naif:5:6:h aine:6:6:v fee:4:7:v cafeine:1:8:h
+35	M	bmeotr	9	9	mort:5:0:h ombre:6:0:v tomber:4:1:v tombe:3:2:h mer:0:3:h robe:2:3:v metro:1:6:h mot:1:6:v
+36	F	oitdr	5	10	roti:3:0:v trio:1:3:h roi:2:3:v dit:1:5:h droit:1:5:v tir:0:8:h
+37	M	ucmoeh	6	10	moche:1:0:v chou:4:0:v mouche:0:1:h mec:0:4:h cou:2:4:v emu:0:6:h echo:0:6:v
+38	C	areripi	9	10	pare:4:0:h aire:5:0:v perir:8:1:v prairie:2:2:v rire:5:2:h raie:2:3:h parier:6:4:v pair:0:5:h air:6:5:h paie:0:7:h pire:5:7:h parer:4:9:h
+39	M	aismed	9	9	aide:0:0:h admis:0:0:v daim:5:1:h demi:5:1:v mise:0:2:h mai:5:3:h samedi:0:4:h media:2:4:v dame:4:4:v mais:4:6:h
+40	M	telila	9	7	lie:6:0:h ile:7:0:v taille:2:2:h allie:3:2:v lait:6:2:v lit:5:4:h aile:0:6:h
+41	F	suape	6	5	use:1:0:v pas:3:0:h pause:3:0:v seau:0:2:h peu:5:2:v peau:2:4:h
+42	M	gnerar	7	9	rang:0:0:v rage:3:0:v range:2:1:h gare:0:3:h ranger:2:3:v garer:4:4:v are:4:5:h nager:0:6:h
+43	M	rentev	8	10	reve:0:0:h ventre:2:0:v vente:0:2:h vent:0:2:v vert:4:4:v treve:0:5:h rente:1:7:h net:3:7:v terne:3:9:h
+44	C	oflurda	8	9	four:5:0:v foulard:7:0:v afro:2:1:h ardu:2:1:v oral:4:3:h fou:0:4:h flou:4:5:v lard:4:6:h lourd:2:8:h
+45	M	afncei	8	10	fiance:4:0:v fin:3:1:h fine:7:1:v fan:2:3:h cafe:4:4:h fac:6:4:v face:1:5:h aine:2:5:v naif:0:6:v acne:0:7:h
+46	F	epalc	8	6	cle:5:0:h cale:5:0:v cap:1:1:v pale:3:2:v lac:5:2:h place:1:3:h cape:0:5:h
+47	M	unagel	9	10	age:4:0:h ange:4:0:v lune:1:3:h nuage:3:3:v nage:8:4:v algue:0:5:v langue:0:6:h elan:5:6:v luge:5:7:h egal:0:9:h
+48	C	catheta	7	9	etat:1:0:v tache:1:1:h attache:0:3:h achat:0:3:v tact:2:3:v chat:2:5:h acte:4:5:v the:4:7:h hate:1:8:h
+49	M	taueeb	6	9	eau:2:0:v tuba:1:2:h beaute:3:2:v beau:5:4:v tube:2:5:h but:1:6:v aube:0:7:h
+50	M	iretme	9	10	rite:1:0:h ermite:4:0:v etre:6:0:v mite:3:3:h metier:1:4:v metre:0:5:h tir:3:7:v mer:5:7:v merite:0:8:h rime:5:9:h
+51	F	redru	4	8	ruer:2:0:v dur:0:3:h durer:0:3:v rude:0:5:h rue:0:7:h
+52	M	iudneg	8	9	digue:7:0:v dingue:2:4:h digne:2:4:v guide:5:4:v nid:0:5:v dieu:4:6:h uni:7:6:v dune:0:7:h
+53	M	inegor	8	9	rein:2:0:h region:2:0:v noir:5:0:v roi:0:3:h orge:4:3:h oie:4:3:v nier:2:5:h rien:5:5:v ogre:2:7:h
+54	C	ttemeuo	8	10	muet:7:0:v emu:1:1:v meute:4:1:v mouette:1:2:h meteo:2:4:h mot:2:4:v tetu:0:6:h tout:0:6:v tete:0:9:h
+55	M	rceuos	9	9	course:2:0:h cour:2:0:v source:6:0:v sou:0:2:h cours:4:2:h score:8:2:v ours:3:4:v sucre:2:5:h recu:5:5:v cou:5:7:h
+56	F	aerem	7	8	amer:4:0:v mare:6:0:v maree:1:3:v arme:3:3:h ame:3:3:v armee:0:5:h mere:0:7:h
+57	M	aamiln	6	8	lama:2:0:h main:4:0:v malin:1:2:h animal:2:2:v ami:0:3:v mai:0:4:h mail:2:5:h mal:0:7:h
+58	C	tcuefal	9	10	elu:2:0:h lacte:3:0:v faculte:5:1:v culte:8:1:v eclat:2:2:h cafe:1:3:v cale:0:4:h flute:4:5:h feu:0:6:h fleau:3:7:h fut:3:7:v etau:2:9:h
+59	M	meifrl	7	7	film:4:0:v miel:3:1:h lire:6:1:v firme:2:2:v filmer:1:3:h fil:0:4:v lier:0:6:h
+60	M	grgnae	7	10	range:4:0:v nage:3:1:h nager:1:4:h gagner:3:4:v rang:1:6:v gang:3:6:h gage:6:6:v ange:0:8:h
+61	F	pneil	7	5	lie:6:0:v pile:2:1:v lien:4:1:v ile:4:2:h plein:0:4:h
+62	M	edtila	9	9	aile:8:0:v ideal:2:1:h detail:3:1:v aide:0:2:v date:5:3:h delit:5:3:v dilate:0:4:h lait:5:5:h delai:1:6:h dit:1:6:v
+63	M	rfieev	8	10	viree:0:0:v fer:3:0:h fee:3:0:v reve:0:2:h vif:2:2:v fier:7:2:v ferie:4:3:v fievre:2:4:h rive:1:6:v ivre:1:7:h
+64	C	gielbon	9	10	noel:1:0:v loge:4:0:h legion:4:0:v noble:0:1:h ignoble:6:2:v linge:3:3:h oblige:2:4:v bingo:2:5:h bol:0:6:h ble:6:6:h globe:2:8:h oie:0:9:h
+65	M	rancec	9	5	crane:1:0:h cran:1:0:v ancre:3:0:v ecran:5:0:v race:8:0:v cancer:0:2:h acne:5:3:h
+66	F	rmeic	7	6	crime:2:0:h cri:2:0:v merci:5:0:v cire:0:2:v mec:3:3:h mer:3:3:v rime:0:4:h
+67	M	grdrea	7	10	are:3:0:h age:3:0:v garer:6:1:v gare:0:2:h grade:0:2:v rage:2:2:v garde:2:4:h regard:4:4:v egard:2:7:h garder:1:9:h
+68	C	arfteli	9	10	rafle:0:0:h rail:0:0:v filtre:2:0:v flirt:8:0:v filet:5:1:v flair:4:3:h relatif:1:5:h rite:1:5:v art:4:5:v frite:7:5:v tarif:4:7:h aliter:3:9:h
+69	M	aprine	8	10	pair:4:0:h pari:4:0:v panier:2:1:v paire:1:2:h paie:0:4:h paien:0:4:v rein:4:5:v rien:2:6:h aire:7:6:v nier:4:8:h
+70	M	entcre	6	10	etre:3:0:v cent:5:0:v centre:0:1:h encre:1:1:v recent:0:5:h crete:2:5:v terne:5:5:v net:1:7:h rente:1:9:h
+71	F	eltho	4	9	tole:2:0:v the:0:3:h hotel:1:3:v hote:3:5:v lot:1:7:h
+72	M	bisoen	8	10	bison:6:0:v soin:2:1:v bois:4:1:h besoin:4:1:v soie:1:2:h snob:4:3:h bien:1:6:h bise:1:6:v ose:0:8:h
+73	M	uveral	9	7	valeur:3:0:v laver:5:0:v eau:7:0:v laveur:3:2:h aveu:0:4:h vue:1:4:v rue:5:4:h elu:7:4:v veau:4:6:h
+74	C	avlleni	9	10	elan:2:0:v aile:6:0:v lave:0:1:v vain:4:1:h villa:4:1:v aine:8:2:v vanille:0:3:h allie:4:5:h lie:6:5:v lien:3:6:v ville:2:7:h vin:1:9:h
+75	M	hasice	6	9	sac:3:0:h sec:3:0:v chaise:5:0:v scie:0:1:h cas:3:4:h cash:3:4:v case:1:5:v aise:1:6:h
+76	F	cnoel	5	8	noel:1:0:v cone:4:0:v clone:0:3:h oncle:2:3:v lecon:0:5:h cle:0:7:h
+77	M	orvaif	9	8	afro:4:0:h roi:6:0:v vrai:1:2:v avoir:3:2:v vif:5:2:h voir:5:2:v foi:8:3:v favori:0:4:h ravi:5:5:h air:6:5:v
+78	C	xiuoebt	9	10	bout:4:0:h boxe:4:0:v boiteux:2:1:v toux:1:2:h boite:8:2:v but:0:4:h boue:6:5:v ouie:1:6:h etui:4:6:v oie:6:6:h tube:3:8:h
+79	M	coiapn	7	9	pion:4:0:v cap:0:1:h piano:2:1:v paon:6:2:v pain:1:3:h copain:1:5:h coin:1:5:v
+80	M	ramael	9	9	mal:2:0:v larme:5:1:v lama:2:2:h amer:3:2:v alarme:7:3:v male:5:4:h arme:2:5:h ame:2:5:v are:0:7:h lame:5:7:h
+81	F	upnir	7	6	unir:4:0:v punir:2:1:h pur:2:3:h uni:3:3:v puni:0:5:h
+82	M	neidst	8	6	est:5:0:h sein:6:0:v destin:2:2:h dent:2:2:v site:4:2:v nid:0:3:v dit:0:5:h
+83	M	rrefem	9	8	mer:6:0:h mere:6:0:v ferme:2:2:v fer:4:2:h fermer:4:2:v frere:1:4:h fee:0:6:h
+84	C	ojrueer	7	10	jurer:3:0:v jeu:1:1:h rejouer:6:1:v ruee:3:2:h jour:0:4:h ruer:4:5:v jure:3:6:h rue:2:7:v jouer:0:8:h
+85	M	dueoch	8	9	code:2:0:h douche:4:0:v duc:0:3:v cou:2:3:v chou:4:3:h coude:0:5:h decu:3:5:v echo:2:7:h
+86	F	ohent	6	8	note:5:0:v hote:2:3:h honte:2:3:v thon:4:3:v net:0:5:v ton:2:6:h the:0:7:h
+87	M	copres	9	10	pose:6:0:v proces:1:1:v rose:4:2:h repos:4:2:v poser:8:3:v corps:1:4:h ose:0:6:h score:4:6:h oser:6:6:v pore:4:9:h
+88	C	eslpcie	8	10	piece:4:0:v siecle:6:1:v cle:2:2:h ciel:4:3:h lis:0:4:h lie:0:4:v pile:3:5:v eclipse:0:6:h clip:1:6:v scie:5:6:v sel:7:7:v epice:3:8:h
+89	M	seenca	7	8	sec:2:0:v cas:4:0:h cense:4:0:v seance:6:0:v scene:0:1:h sac:0:1:v acne:1:4:h case:2:4:v
+90	M	eudrgi	9	10	guide:4:0:v guider:3:1:h rude:8:1:v dur:4:3:h ride:6:3:v grue:1:4:h gueri:1:4:v dieu:4:6:v digue:0:8:h
+91	F	jeert	5	7	jete:1:0:v jet:0:1:h jeter:3:2:v rejet:0:3:h etre:0:5:h
+92	M	ioplfr	8	10	profil:6:0:v prof:4:2:h poil:4:4:h poli:4:4:v foi:2:7:h fil:2:7:v roi:0:8:h loi:2:9:h
+93	M	rugote	9	8	trou:4:0:h tour:4:0:v egout:1:2:h gouter:2:2:v route:6:3:v gout:0:4:h guet:0:4:v roue:8:4:v euro:5:5:h rouge:2:7:h
+94	C	ertlrae	9	10	etaler:1:0:v alerte:3:0:h alerter:3:0:v rate:0:2:h alterer:5:2:v arrete:7:2:v raler:3:3:h artere:0:5:h arret:0:5:v aerer:4:7:h rat:8:7:v terre:0:9:h
+95	M	ahcegr	9	9	arche:2:0:h cage:4:0:v char:0:2:v grec:2:3:h gacher:2:3:v charge:5:3:v gare:8:3:v race:0:5:h rage:5:6:h grace:1:8:h
+96	F	oedmn	7	6	mode:0:0:v dome:2:0:h monde:4:0:v demon:0:2:h don:4:3:h nom:6:3:v onde:1:4:h
+97	M	veufar	7	10	feu:4:0:h faveur:4:0:v aveu:3:2:h veuf:2:4:h veau:2:4:v vue:0:5:h fauve:0:7:h fer:0:7:v rue:0:9:h
+98	C	taomlte	9	8	tole:5:0:v total:0:1:v tomate:2:1:v motel:4:1:h latte:8:1:v matelot:2:3:h lot:0:5:h atome:4:5:h mot:7:5:v etat:4:7:h
+99	M	iarerp	8	9	air:6:0:v paie:4:1:h pari:4:1:v parier:2:2:v paire:1:3:h raie:7:3:v pair:0:5:h aire:4:6:h are:4:6:v parer:0:7:h
+100	M	rvierp	9	9	perir:1:0:v pire:8:0:v prier:4:2:h prive:4:2:v virer:0:3:h ivre:4:4:h rive:2:5:v priver:0:6:h vie:0:8:h
+101	F	mleta	8	5	male:2:0:v malt:4:0:h metal:4:0:v lame:1:1:h mal:0:2:v ame:0:3:h
+102	M	crhrei	8	7	cri:3:0:h cirer:3:0:v cherir:7:0:v riche:3:2:h crier:5:2:v cire:0:3:h cheri:2:6:h
+103	M	onretm	8	10	norme:0:0:h metro:3:0:v monte:7:0:v mort:5:1:v mont:0:2:h montre:2:4:h monter:2:4:v note:4:4:v noter:2:6:h trone:1:9:h
+104	C	ehuxrco	9	10	cour:5:0:h roche:8:0:v cou:0:1:h cher:0:1:v cru:5:2:v echo:0:3:h huer:2:3:v ruche:4:4:h creux:6:4:v rocheux:2:6:h chou:4:6:v roux:3:8:h
+105	M	cuesca	8	10	case:2:0:v accuse:4:0:v sauce:1:1:h seau:1:3:h acces:1:5:h cause:2:5:v sac:5:5:v eau:0:7:h cas:5:7:h sec:2:8:h
+106	F	oozen	7	6	onze:3:0:h ozone:3:0:v zoo:1:2:h zone:1:2:v nez:0:5:h
+107	M	lidose	7	9	soie:3:0:h isole:5:0:v lis:0:2:h sol:2:2:v loi:4:2:h solide:0:4:h solde:0:4:v idole:3:4:v dos:2:6:h sel:2:8:h
+108	C	rnrueoe	9	9	rue:0:0:h euro:2:0:v orner:4:0:h renouer:8:0:v ruer:2:2:h errone:4:2:v urne:3:4:h roue:2:5:v nouer:4:6:h ruee:1:7:h
+109	M	erleir	8	10	irreel:0:0:v lier:3:1:v relire:0:2:h elire:5:2:v lie:5:3:h reel:2:5:v relier:1:6:h rire:6:6:v lire:3:9:h
+110	M	edarui	9	9	ride:5:0:v aire:4:1:h aider:2:3:h adieu:2:3:v rideau:6:3:v aride:0:4:v raide:0:5:h dur:6:5:h rude:8:5:v raid:5:7:h
+111	F	lipue	8	7	peu:6:0:v lieu:2:1:v pieu:4:1:h pile:4:1:v pluie:0:4:h ile:3:4:v elu:3:6:h
+112	M	rupcae	9	10	cap:2:0:h cape:2:0:v peau:0:1:v parc:5:1:h peur:5:1:v race:7:1:v apercu:0:3:h recu:3:3:v puce:2:6:h cure:4:6:v
+113	M	mciteo	8	10	moite:6:0:v moi:1:1:h mite:1:1:v mot:5:1:h cote:4:3:v mec:0:4:h comite:2:4:v oie:4:4:h comte:0:6:h cite:0:8:h
+114	C	ebgelot	9	10	tole:3:0:h eloge:6:0:v belge:2:1:v tele:8:1:v loge:5:2:h bol:0:3:h ble:0:3:v gobelet:4:3:v globe:2:4:h gele:2:7:h lot:2:9:h
+115	M	trpere	6	9	terre:5:0:v pere:2:1:h pretre:2:1:v preter:0:3:h perte:0:5:h pret:0:5:v etre:4:5:v
+116	F	pierv	6	7	ivre:4:0:v rive:2:1:h prive:0:3:h pire:0:3:v vie:3:3:v
+117	M	tproes	8	10	port:1:0:h porte:1:0:v repos:3:0:v poser:3:2:h stop:3:4:h poster:6:4:v poste:2:5:v pose:4:6:v sport:2:7:h pot:0:8:h
+118	C	oainscs	9	9	soin:5:0:h sain:5:0:v sac:1:1:h cas:3:1:v saison:0:3:h oasis:4:3:v caisson:0:5:h coin:0:5:v casino:2:7:h
+119	M	gensro	9	8	oser:0:0:v ogre:3:0:v gens:5:0:h gros:5:0:v songer:0:1:h ose:5:2:h rose:0:3:h songe:2:3:v orge:0:6:h
+120	M	rehmuu	6	8	emu:0:0:h mur:1:0:v humeur:3:1:v rhum:1:2:h huer:5:3:v rhume:1:5:h rue:1:5:v mer:0:7:h
+121	F	dsuor	5	7	sur:2:0:h sou:2:0:v sud:1:2:h sourd:1:2:v dos:3:2:v ours:0:4:h dur:1:6:h
+122	M	puored	9	9	duper:7:0:v poudre:2:1:v pur:6:1:h odeur:4:2:v dore:4:3:h perdu:0:5:h pour:0:5:v puer:6:5:v roue:4:6:h rude:0:8:h
+123	M	eiasrl	8	10	sel:3:0:h sale:3:0:v salir:5:2:v asile:7:2:v relais:2:3:h lis:1:4:v saler:1:6:h lier:3:6:v lire:0:8:h rail:3:9:h
+124	C	rierout	9	10	tour:4:0:h trier:4:0:v ruer:1:1:h trio:8:1:v ouie:1:3:h retro:4:4:h trouer:6:4:v roti:0:5:h rotir:0:5:v etui:4:6:v truie:4:7:h routier:0:9:h
+125	M	ilanfe	7	10	fine:6:0:v fan:4:2:h final:4:2:v naif:0:3:v flan:2:3:v finale:0:6:h aile:3:6:v fin:6:7:v elan:3:9:h
+126	F	loefi	8	6	foie:4:0:v fil:6:0:v loi:1:1:v folie:3:1:h fiole:0:3:h foi:0:3:v oie:2:3:v
+127	M	bcloeu	9	8	boue:4:0:h bol:4:0:v bloc:3:2:h boucle:3:2:v club:6:2:v ble:8:2:v clou:0:4:h cou:0:4:v cube:5:4:h bleu:2:6:h
+128	C	nlpeoeg	9	10	poele:5:0:v loge:0:1:v plonge:3:1:h plongee:3:1:v eloge:8:1:v eponge:0:4:h gene:5:6:v gele:2:7:h noel:5:8:h ongle:1:9:h
+129	M	nireae	9	10	aire:6:0:v aerien:8:1:v anerie:3:2:h arene:3:2:v air:1:3:h are:0:4:v reine:0:5:h rien:5:6:h raie:5:6:v
+130	M	ecsuai	8	9	sec:0:0:v sauce:4:1:v ciseau:0:2:h seau:2:2:v case:4:4:h eau:7:4:v cause:0:5:h aise:1:5:v scie:1:7:h
+131	F	mitop	5	5	moi:0:0:v impot:0:2:h pot:2:2:v top:4:2:v mot:0:4:h
+132	M	eicnar	9	10	ecran:1:0:v cran:3:1:h race:4:1:v craie:4:3:h ancre:0:4:h acier:0:4:v crane:2:6:h rein:3:6:v nier:5:6:v racine:0:8:h
+133	M	ceinab	8	10	acne:7:0:v bien:5:2:v aine:4:3:h banc:3:5:h bain:3:5:v baie:1:6:v cabine:0:7:h
+134	C	gtslnao	8	10	long:6:0:v talon:3:1:v salon:2:2:h sanglot:1:3:v galon:0:4:h tas:5:5:h tango:5:5:v sang:7:5:v slogan:0:7:h lot:4:9:h
+135	M	lciegn	6	10	cle:5:0:v lien:2:1:v linge:1:2:h cingle:0:4:h ciel:0:4:v ligne:4:4:v lie:0:7:h ile:1:7:v
+136	F	vaueg	5	8	age:2:0:v veau:1:2:h aveu:3:2:v vague:0:5:h vue:0:5:v
+137	M	eoangr	9	10	nage:5:0:v range:3:1:v ange:3:2:h ogre:0:3:v organe:8:4:v rage:0:5:h gare:2:5:v nager:5:5:v orange:1:7:h orage:4:9:h
+138	C	ueegdis	7	10	idee:0:0:h dieu:1:0:v guide:0:3:h deguise:3:3:v guise:6:3:v siege:0:5:h sud:0:5:v digue:2:7:h use:1:9:h
+139	M	lreeta	6	7	rate:2:0:h etaler:5:0:v reel:1:1:v tele:0:2:h etre:3:2:v alerte:0:4:h art:0:4:v
+140	M	lacios	7	7	cas:0:0:h sac:2:0:v colis:4:1:v clos:2:2:h social:1:4:h sol:1:4:v loi:6:4:v lis:1:6:h
+141	F	aimme	6	8	ame:5:0:v aime:2:2:h mai:4:2:v mamie:1:4:h mime:1:4:v ami:0:6:h
+142	M	uumter	6	7	emu:1:0:h mer:2:0:v muter:5:1:v mur:0:2:h muet:0:2:v tuer:3:3:v tumeur:0:5:h
+143	M	rseaue	6	9	sur:0:0:h suer:0:0:v rue:3:2:h reseau:3:2:v eau:5:2:v ruse:0:3:h ruee:0:5:h user:1:5:v are:3:6:h seau:0:7:h
+144	C	iaagnrt	8	10	grain:4:0:v tir:6:0:v train:3:1:h gain:2:2:v gratin:0:3:h garanti:0:3:v rang:0:5:h agir:4:6:h gant:5:6:v rat:7:6:v air:3:7:v ingrat:0:9:h
+145	M	eivenr	9	8	reine:1:0:v ivre:4:0:h veine:5:0:v reve:0:1:h venir:8:1:v viree:4:2:h envier:1:4:h vin:3:4:v rive:6:4:v vie:4:7:h
+146	F	stjue	5	6	juste:4:0:v jet:0:1:h jus:0:1:v sujet:0:3:h jeu:2:3:v
+147	M	sbetal	9	9	sale:7:0:v bal:6:1:h table:5:2:v base:4:3:h bas:1:4:h sable:3:4:v stable:0:6:h tas:1:6:v
+148	C	almcant	9	10	clan:2:0:v lac:2:1:h canal:0:3:h calmant:0:3:v lama:0:5:h malt:2:5:v talc:4:6:v mal:6:6:v amant:4:7:h natal:0:8:h
+149	M	naeltp	9	9	lent:2:0:h elan:3:0:v apte:7:0:v plan:1:2:v pate:5:2:h penal:5:2:v plante:0:3:h plat:3:5:h pale:3:5:v net:2:8:h
+150	M	euinrr	9	10	uni:4:0:v ruiner:1:1:h ruine:1:1:v reunir:6:1:v nuire:8:2:v unir:0:4:h rein:3:4:v nier:5:5:h urne:0:6:v rien:0:7:h
+151	F	steou	5	7	ouest:3:0:v ose:1:2:h est:0:3:v soute:0:4:h use:2:4:v
+152	M	smacpu	5	9	camp:0:0:v cap:2:1:h campus:2:1:v puma:0:3:h sac:2:6:h cas:4:6:v pas:2:8:h
+153	M	osilre	8	9	soie:3:0:h isole:5:0:v oser:3:2:v sel:0:3:v isoler:2:3:h rose:7:3:v lier:0:5:h lire:4:6:h loi:4:6:v lis:3:8:h
+154	C	rbffuel	9	9	bleu:7:0:v buffle:2:2:v bref:5:2:h bluffer:5:2:v feu:0:3:h fleur:2:4:h bluff:1:6:h ble:8:6:v brule:4:8:h
+155	M	roupel	7	10	puer:3:0:h pour:3:0:v roue:6:0:v euro:0:1:h role:3:3:h louer:5:3:v pur:3:5:v louper:1:6:h loup:1:6:v poule:1:9:h
+156	F	potsr	8	5	sport:3:0:v stop:0:1:v spot:7:1:v sort:2:2:h top:5:2:v port:0:4:h pot:5:4:h
+157	M	opcien	9	10	icone:4:0:h copine:5:0:v copie:3:2:h pince:3:4:h pion:3:4:v cone:1:6:v coin:0:7:h
+158	C	bslnoou	9	9	sol:4:0:v bol:2:2:h boulon:2:2:v bus:8:2:v snob:0:3:v solo:5:3:v bonus:4:4:h blouson:0:6:h sou:4:6:v
+159	M	xodeui	9	10	ouie:5:0:h oie:5:0:v dieu:3:2:h doux:3:2:v odieux:1:4:v dix:1:5:h deux:0:7:h
+160	M	edierf	9	5	fer:1:0:h ride:3:0:v defi:5:0:v ferie:8:0:v defier:3:2:h idee:0:3:h fee:6:4:h
+161	F	egjru	7	7	grue:5:0:v jure:3:1:h juge:3:1:v jeu:1:2:v juger:0:4:h rue:4:4:v
+162	M	eatrpi	9	9	pair:2:0:v patrie:6:0:v paire:8:1:v paie:0:2:h partie:0:2:v parti:4:3:h pirate:4:3:v taper:0:5:h pari:2:5:v tripe:4:7:h
+163	M	lmueti	8	10	elu:1:0:h etui:1:0:v muet:3:2:v mulet:6:2:v lieu:0:3:h ultime:1:5:h utile:1:5:v miel:0:7:h lit:3:7:v tuile:3:9:h
+164	C	nifirem	9	10	rien:3:0:v finir:0:1:h fier:0:1:v frein:7:1:v infime:2:3:h infirme:5:3:v miner:3:5:v fine:5:5:h nerf:1:6:v rein:0:7:h rime:5:7:h firme:1:9:h
+165	M	ambrie	9	10	aire:6:0:v abime:4:1:h marie:2:3:h abimer:3:3:v abri:0:5:h baie:1:5:v aimer:5:5:v maire:3:6:h aime:0:7:h rame:5:9:h
+166	F	evris	5	7	vise:2:0:v viser:0:2:h vers:0:2:v vis:3:4:v sevir:0:5:h
+167	M	ramias	8	10	air:7:0:v mai:5:1:h marais:5:1:v mari:3:3:h mais:3:5:v mars:2:6:h ami:1:7:v amas:0:8:h
+168	C	aobecru	8	10	cru:5:0:h corbeau:5:0:v cobra:3:1:v euro:0:2:h cube:7:3:v courbe:0:4:h crabe:0:4:v eau:2:6:v cure:4:6:h robe:6:6:v beau:0:7:h roue:3:9:h
+169	M	lbmrae	9	8	bar:3:0:h blamer:3:0:v bal:1:1:h blame:7:1:v mal:3:3:h larme:5:3:v male:0:4:v arme:5:4:h amer:0:5:h lame:2:7:h
+170	M	opcuce	8	6	coupe:2:0:v occupe:4:0:v puce:6:0:v coup:4:1:h cou:0:2:h pouce:2:3:h peu:3:5:h
+171	F	rivre	5	7	vie:2:0:h ivre:3:0:v rire:1:2:v virer:0:3:h rive:4:3:v
+172	M	lieuob	9	10	ble:6:0:v oubli:3:1:h oublie:3:1:v lie:8:2:v bol:3:3:h loi:5:3:v ouie:5:4:h bleu:1:6:h boue:1:6:v lubie:0:8:h
+173	M	qaeutr	8	10	rat:5:0:h tuer:7:0:v rate:4:2:h autre:5:2:v art:3:4:h quart:1:5:v rue:5:5:h quatre:0:6:h traque:0:8:h
+174	C	tecrner	9	10	terre:0:0:h rentre:3:0:v cent:5:1:h crete:5:1:v net:7:1:v cerner:0:2:h centrer:0:2:v recent:2:5:h terne:7:5:v encre:0:7:h rente:3:9:h
+175	M	tomlre	6	9	tole:1:0:h lot:3:0:v mort:0:2:h mer:0:2:v role:2:2:v mortel:4:3:v metro:1:5:h motel:1:7:h
+176	F	nlfia	4	10	flan:0:0:v naif:0:3:h final:3:3:v fan:1:5:h fil:1:7:h fin:1:7:v
+177	M	liesuv	7	9	vise:0:0:h ile:1:0:v elu:3:0:v lis:3:1:h seul:5:1:v sel:3:4:h seuil:3:4:v vis:1:5:v visuel:0:6:h lieu:3:8:h
+178	C	eargrav	8	10	garer:7:0:v graver:2:2:v gare:4:3:h are:5:3:v grave:0:4:v ravager:0:5:h gaver:4:5:v rage:6:5:v ravage:2:7:h avare:1:9:h
+179	M	euatdf	7	9	fut:6:0:v feu:4:1:h fade:4:1:v date:1:3:v faute:0:4:h etau:5:5:v defaut:0:6:h eau:3:8:h
+180	M	mmotse	7	6	somme:2:0:h sommet:2:0:v memo:5:2:v ose:0:3:v mome:2:3:h est:0:5:h mot:4:5:h
+181	F	pagle	8	4	age:0:0:h egal:2:0:v page:5:0:v pale:4:1:h plage:1:3:h
+182	M	rpteeo	8	10	portee:4:0:v perte:7:0:v porte:3:1:h pote:2:2:v port:1:3:h poete:0:5:h pot:0:5:v top:3:5:v pret:6:6:v opter:2:7:h
+183	M	srcrea	5	10	sacre:0:0:h sacrer:0:0:v cas:2:0:v caser:0:2:h raser:0:5:h race:4:5:v sac:2:7:v case:1:8:h
+184	C	ecperhr	8	10	crepe:1:0:v pecher:5:0:v precher:0:1:h perche:0:4:h percer:0:4:v creer:3:4:v pere:6:6:v peche:2:7:h cher:4:9:h
+185	M	tgeann	8	9	gant:5:0:v etang:7:0:v neant:3:1:h genant:2:2:v geant:1:3:h ange:0:5:v agent:2:5:h nage:5:5:v gate:0:7:h net:4:8:h
+186	F	triev	6	9	rite:4:0:v rive:1:3:h vert:3:3:v ivre:1:5:v vitre:1:6:h vetir:0:8:h
+187	M	uomelv	4	10	loue:0:0:h ovule:1:0:v vue:0:2:h vol:3:3:v velo:0:4:h volume:0:4:v emu:0:9:h
+188	C	nrgulai	9	10	rail:4:0:h agir:5:0:v unir:7:2:v rang:5:3:h grain:1:5:v aigu:3:5:v girl:5:5:h gain:5:5:v languir:0:7:h uni:0:9:h
+189	M	ehsapr	8	10	harpe:3:0:h phrase:6:0:v phare:3:2:h pare:0:3:v repas:2:3:v are:0:4:h phase:2:5:h saper:2:7:h pas:4:7:v
+190	M	ftarci	9	9	fait:8:0:v trafic:6:1:v farci:4:2:h rat:0:3:h tarif:2:3:v actif:2:4:h air:0:5:h fac:4:6:h art:5:6:v trac:5:8:h
+191	F	vedio	5	7	vie:4:0:v vide:1:2:h voie:1:2:v video:0:4:h oie:4:4:v
+192	M	muelsc	8	8	muscle:6:0:v seul:4:1:h mec:4:3:h mule:0:4:h elu:3:4:v sel:5:5:h sec:5:5:v use:3:6:h
+193	M	rebmso	8	9	mer:4:0:v ose:7:0:v morse:0:1:h rose:4:2:h ombre:5:2:v sobre:3:4:h oser:0:5:v sombre:0:6:h robe:0:8:h
+194	C	rfuegir	9	10	figure:3:0:h fer:3:0:v rire:7:0:v fier:0:2:h feu:0:2:v figer:4:3:h gueri:6:3:v ruer:8:3:v figue:1:5:v grue:4:5:v figurer:0:6:h furie:0:8:h
+195	M	otrpfi	6	7	profit:0:0:h fort:3:0:v tir:5:0:v port:0:3:h prof:0:3:v roti:2:3:v roi:5:4:v trio:2:5:h foi:0:6:h
+196	F	gaeub	5	5	aube:0:0:h age:0:0:v bague:2:0:v eau:4:2:v beau:1:4:h
+197	M	prcnei	8	6	pincer:2:0:h pince:2:0:v rein:7:0:v cri:0:1:h cire:0:1:v nier:2:2:h rien:5:2:v
+198	C	nnieuam	9	10	menu:0:0:v main:3:0:v aine:5:0:h anime:5:0:v emu:8:0:v nain:2:1:h unanime:0:3:h amen:2:3:v manie:0:6:h aime:1:6:v mai:5:7:v ennui:1:9:h
+199	M	orcrde	9	10	code:5:0:v coder:2:3:h record:6:3:v dore:1:4:v roder:8:4:v decor:4:5:v ordre:0:6:h corde:4:7:h dorer:0:9:h
+200	M	asltop	9	8	top:3:0:h pas:5:0:v postal:7:1:v stop:5:2:h lot:0:5:h tas:2:5:v plat:5:5:h pot:5:5:v spot:2:7:h
+201	F	lnaec	9	6	cale:0:0:h elan:3:0:v acne:5:0:h cle:6:0:v lance:2:2:h clan:5:2:v lac:4:4:h
+202	M	soneli	8	10	isole:0:0:h soie:1:0:v lesion:3:0:v sein:3:2:h noel:2:4:h lion:5:4:v oie:5:6:h lien:2:7:h lis:2:7:v sol:2:9:h
+203	M	rcpeat	9	10	ecart:7:0:v trace:1:1:h cap:4:1:v capter:2:3:h cape:2:3:v pacte:2:5:h carte:4:5:v parc:8:6:v taper:4:8:h carpe:0:9:h
+204	C	lehtaec	9	10	eclat:0:0:h tele:4:0:v chalet:1:2:v chale:0:3:h lachete:3:3:v lacte:6:3:v talc:5:4:h halte:3:6:h athee:0:9:h
+205	M	erilip	8	10	pilier:5:0:v pile:4:1:h plier:3:3:h peril:3:5:h piler:3:5:v lier:3:7:h lire:0:8:h repli:3:9:h
+206	F	sebal	8	5	bas:3:0:h base:3:0:v sel:7:1:v sable:3:2:h bal:5:2:v sale:0:3:h ble:4:4:h
+207	M	rpeuiq	9	9	piquer:5:0:v peu:8:0:v pique:4:1:h pieu:3:2:v piqure:2:3:h pur:0:4:v puer:2:5:h peur:2:5:v rue:0:6:h pire:0:8:h
+208	C	iuunqet	9	10	unique:5:0:v net:5:1:h unite:8:3:v uni:0:5:h nuit:1:5:v etui:5:5:h tique:6:5:v tenu:3:6:v tunique:1:8:h
+209	M	etccha	7	9	cache:5:0:v chat:3:1:h cachet:3:3:v acte:0:4:v hate:2:4:h tache:0:6:h the:3:8:h
+210	M	fluvee	4	10	feu:1:0:v vue:0:2:h elu:2:2:v veuf:0:4:h fleuve:3:4:v leve:0:6:h fee:1:9:h
+211	F	iteld	5	7	lit:4:0:v dit:2:2:h delit:2:2:v lie:0:3:h ile:2:5:h
+212	M	nbarni	7	7	bain:0:0:h bar:0:0:v nain:3:0:v abri:3:1:h bannir:1:3:h brin:1:3:v air:0:5:h
+213	M	toacnr	5	9	ton:2:0:v tronc:0:1:h trac:0:1:v carton:4:1:v rat:2:4:h cran:1:6:h art:3:6:v
+214	C	geclgaa	9	8	cage:5:0:h cle:5:0:v glace:7:0:v age:0:1:h egal:2:1:v glacage:1:4:h gala:1:4:v cale:4:4:v gage:6:4:v lac:0:7:h
+215	M	rramre	8	8	ame:3:0:v mer:5:1:h marrer:5:1:v mare:0:2:h armer:1:2:v arme:4:3:h amer:0:4:h rame:3:4:v ramer:1:6:h
+216	F	leamp	9	9	ample:8:0:v palme:1:4:v lampe:4:4:h lame:4:4:v pale:7:4:v mal:0:5:h male:1:7:h
+217	M	cgnoer	7	9	ogre:2:0:h orge:2:0:v grec:2:2:h cogner:5:2:v conge:3:4:v corne:2:5:h cone:0:8:h
+218	C	rsuieur	9	10	sur:3:0:v user:5:0:h suer:6:0:v ruer:0:2:v ruse:3:2:h usurier:4:2:v rue:6:3:h usure:2:4:v ruser:0:5:h use:0:7:v sueur:0:8:h
+219	M	fusoin	7	10	uni:3:0:v foi:1:2:h fusion:1:2:v sou:1:4:h fin:5:5:v soin:3:6:h soif:3:6:v info:0:7:h fois:3:9:h
+220	M	ordshe	8	6	dore:4:0:h dehors:4:0:v rose:6:0:v oser:2:2:v dos:0:3:h ose:4:3:h heros:0:5:h
+221	F	oiemn	7	6	mine:4:0:v moi:2:1:h moine:2:1:v nom:4:2:h oie:0:5:h
+222	M	dfaure	9	9	feu:8:0:v are:6:1:h ardu:6:1:v fraude:4:2:v rude:4:3:h fade:2:6:h fer:2:6:v dur:0:8:h
+223	M	elabit	7	9	table:0:0:h etabli:4:0:v ble:6:1:v baie:1:2:v bail:3:2:h bal:0:3:h betail:0:5:h bile:0:5:v lie:5:5:v lait:0:7:h
+224	C	roabefu	8	10	bref:0:0:v beau:2:0:v boue:5:0:v euro:2:1:h fourbe:0:3:h bafouer:4:3:v fou:4:5:h afro:1:6:h four:2:6:v roue:7:6:v aube:1:8:h robe:4:9:h
+225	M	eprire	9	8	pire:7:0:v pere:5:2:h pierre:5:2:v prier:1:3:v perir:3:3:v priere:0:4:h rire:5:5:h epier:1:6:h
+226	F	srabe	5	6	bar:0:0:h bas:0:0:v sabre:0:2:h bras:2:2:v base:1:4:h
+227	M	eohtrc	8	9	cher:1:0:h roche:4:0:v cote:4:2:h torche:2:3:v hote:1:4:h echo:1:6:h the:0:8:h
+228	C	nstarai	9	9	art:0:0:v star:4:0:h train:5:0:v tas:0:2:h satin:2:2:v rasta:7:2:v artisan:2:3:h saint:0:5:h sain:0:5:v tsar:5:6:h tir:5:6:v rat:8:6:v
+229	M	cetidr	9	10	ecrit:1:0:v direct:5:0:v credit:1:1:h cidre:7:2:v dit:0:3:h recit:4:3:h cite:3:4:v dicter:2:5:h ride:1:6:v citer:0:7:h
+230	M	nesrie	9	10	rien:5:0:v serie:2:1:h sirene:2:1:v serein:0:3:h sein:7:5:v reine:1:6:h rein:1:6:v nier:4:6:v resine:3:8:h
+231	F	jtneo	5	6	note:1:0:v ton:0:1:h jeton:0:3:h net:4:3:v jet:2:5:h
+232	M	eujrma	8	10	amer:4:0:h ame:4:0:v eau:6:0:v arme:1:2:h mare:3:2:v majeur:1:4:v rue:3:4:h rame:0:5:h jeu:3:7:v jure:0:8:h
+233	M	lriael	9	9	air:6:0:h aller:6:0:v allier:3:1:v allie:2:3:h aire:0:5:h are:0:5:v aile:5:5:v rail:3:6:h raie:2:8:h
+234	C	reuvlee	9	10	levee:2:0:v leve:4:0:v levre:6:0:v releve:1:1:h reel:8:1:v vue:6:2:h eleveur:0:3:h elever:0:3:v lever:3:5:v eleve:0:7:h elu:6:7:v revue:3:9:h
+235	M	ilfreg	8	9	fier:5:0:v fil:3:1:v gifler:0:3:h gifle:0:3:v figer:2:3:v girl:2:5:h lier:5:5:v lie:0:6:h ile:5:6:h lire:3:8:h
+236	F	refac	4	10	fac:0:0:v cerf:0:2:h farce:3:2:v race:0:4:v cafe:0:6:h face:2:6:v
+237	M	coresi	8	9	crise:0:0:h rose:1:0:v soie:3:0:v croise:5:1:v scier:1:2:h oie:7:2:v cire:4:4:h scie:2:5:v score:1:6:h sec:1:8:h
+238	C	epagsre	9	10	repas:0:0:h peser:2:0:v page:6:0:v gars:5:1:h saper:4:2:v separe:1:3:h gras:0:4:v pas:6:5:h peage:6:5:v asperge:0:6:h pare:2:6:v presage:0:9:h
+239	M	eisevd	7	9	idee:3:0:h devis:4:0:v vide:1:1:v vie:0:2:h vis:4:2:h devise:0:4:h visee:2:4:v vise:0:6:h seve:1:8:h
+240	M	euernm	8	7	mere:4:0:h mur:4:0:v ruee:6:0:v meneur:1:1:v mener:0:2:h emu:3:2:v mer:5:3:h menu:0:4:h urne:0:6:h
+241	F	eulfo	6	6	flou:4:0:v foule:1:1:h feu:2:3:h fou:2:3:v loue:0:5:h
+242	M	opsiur	7	10	pour:1:0:h ours:2:0:v pur:0:2:h soupir:5:2:v sirop:2:3:h roi:1:6:v pois:3:6:h pris:3:6:v soir:0:7:h sou:3:9:h
+243	M	etpref	9	7	pere:1:0:v perte:3:0:v prefet:5:0:v fete:0:1:h etre:5:2:h feter:2:4:h fee:2:4:v pret:0:6:h
+244	C	egebrra	9	10	bar:3:0:h aerer:4:0:v berge:7:0:v berger:2:2:h abreger:2:4:h are:2:4:v gerber:6:4:v rage:8:4:v garer:0:5:v age:0:6:h arbre:4:7:h barre:3:9:h
+245	M	frnode	8	10	fer:5:0:h fonde:5:0:v nerf:1:1:v fond:3:2:h fondre:3:2:v fonder:1:4:h rond:6:4:v nord:0:6:v onde:0:7:h dore:0:9:h
+246	F	ssure	4	8	suer:0:0:v russe:2:1:v ruse:0:3:h user:0:5:h sur:1:5:v rue:1:7:h
+247	M	uetden	6	10	net:4:0:v dent:1:2:h dune:1:2:v detenu:5:4:v etude:1:5:h tenue:2:5:v tenu:0:7:h tendu:1:9:h
+248	C	eqsulaf	9	10	sauf:5:0:h fleau:8:0:v flaque:3:1:v flasque:2:2:h saule:5:2:v seau:1:3:v use:1:6:h seul:2:6:v elu:5:6:h sel:0:7:v eau:0:8:h
+249	M	nbacol	9	8	bloc:3:0:v bocal:5:0:v balcon:1:1:h blanc:1:1:v banc:0:3:h labo:5:4:h bal:7:4:v clan:1:5:h lac:2:5:v bol:5:6:h
+250	M	stbaek	8	6	base:0:0:h bas:0:0:v steak:2:0:v sake:4:1:v basket:1:3:h tas:6:3:v est:5:5:h
+251	F	eimda	6	9	mai:5:0:v media:3:1:v demi:2:2:h ami:5:4:v daim:2:5:h dame:2:5:v aime:0:7:h
+252	M	leailf	7	8	fille:4:0:v ile:4:1:h fil:2:2:h faille:2:2:v lie:4:3:h aile:1:4:h allie:0:6:h
+253	M	irbote	9	8	roi:5:0:h orbite:6:0:v roti:2:1:v robe:4:1:v obeir:8:1:v boire:4:3:h boite:0:4:h trio:3:4:v tir:2:6:h
+254	C	dtmepro	9	10	mot:0:0:h mort:0:0:v dompter:4:0:v opter:4:1:h trompe:6:1:v top:0:3:h port:2:3:v doper:8:3:v tempo:4:4:h doter:0:6:h dome:0:6:v metro:0:8:h
+255	M	eserim	8	9	rime:0:0:v remise:5:0:v mere:7:0:v serie:3:1:v mise:0:2:h mer:5:2:h miser:1:4:v misere:0:5:h semer:0:7:h
+256	F	mefue	5	7	emu:4:0:v feu:2:2:h fumee:2:2:v fume:0:4:h fee:0:6:h
+257	M	eratti	9	10	rite:4:0:v raie:2:1:h tarte:0:3:h traite:3:3:v taire:8:3:v trait:6:4:v titre:0:5:v tater:2:5:h aire:5:7:h rate:0:8:h
+258	C	senlaga	9	10	gens:3:0:v sang:6:0:v nage:8:0:v sale:0:1:h sage:0:1:v gala:5:1:h sangle:3:3:h lasagne:7:3:v elan:2:5:h egal:2:5:v nasal:5:5:v saga:5:7:h
+259	M	lnogie	9	9	ongle:1:0:h loge:4:0:v linge:7:0:v legion:2:2:h ligne:2:2:v noel:5:4:h lion:8:4:v long:0:5:h oie:6:6:v lien:5:7:h
+260	M	cetuho	6	10	chou:4:0:v echo:2:1:h cout:2:3:h cote:2:3:v touche:5:3:v the:0:6:h cou:3:7:v hote:2:8:h
+261	F	osimn	6	5	nom:0:0:v moi:2:0:h moins:2:0:v mois:0:2:h soin:2:4:h
+262	M	erctah	9	10	tache:7:0:v charte:0:1:h trace:4:1:v arche:4:3:h trac:1:4:h tacher:1:4:v char:3:6:v hate:5:6:v acte:5:7:h ecart:1:8:h
+263	M	easbis	7	10	basse:5:0:v base:3:2:h baie:1:3:v baisse:0:4:h essai:1:6:h aise:4:6:v bise:1:9:h
+264	C	issntfe	8	10	sens:2:0:v net:1:1:h fine:4:2:v festin:0:3:h fitness:0:5:h fin:0:5:v sein:5:5:v site:4:7:h est:7:7:v
+265	M	emgram	9	10	rame:2:0:h marge:4:0:v gamme:7:0:v gramme:3:2:h mare:2:3:v amer:2:4:h rage:5:4:v are:0:6:h arme:0:6:v gare:5:6:h
+266	F	aimeg	6	8	ame:3:0:h mage:4:0:v aime:1:3:h magie:3:3:v image:0:5:h age:1:7:h
+267	M	timlca	7	9	lac:2:0:h ami:3:0:v climat:1:2:h lait:2:2:v mail:4:2:v mai:0:4:h malt:0:4:v lit:4:5:h talc:6:5:v mal:4:7:h
+268	C	lliveee	8	10	veille:1:0:v veillee:0:1:h levee:3:1:v eveille:5:1:v lie:7:2:v ile:5:4:h eveil:1:5:h ville:2:5:v leve:2:7:h vie:4:7:v eleve:2:9:h
+269	M	utesur	8	10	tuer:4:0:v rue:3:1:h user:1:3:h suture:2:3:v ruse:6:3:v sur:5:4:h suer:4:5:v usure:2:6:h use:0:7:v sueur:0:8:h
+270	M	itrote	9	9	tort:1:0:v oie:1:1:h etroit:0:3:h rite:2:3:v trio:5:3:v roti:0:5:h toit:4:6:h tir:7:6:v titre:4:8:h
+271	F	sseac	5	7	cas:3:0:v case:1:1:v casse:0:2:h sec:0:4:h sac:0:4:v
+272	M	uceire	8	8	cire:0:0:v cri:3:0:h cru:3:0:v recu:0:2:h cure:2:2:v cuire:6:3:v cuir:4:4:v ecurie:2:5:h ruee:4:7:h
+273	M	sbaoul	7	9	bas:3:0:h absolu:4:0:v bal:0:2:h abus:1:2:v bol:3:3:h saoul:1:5:h labo:5:5:v sol:4:8:h
+274	C	pnseant	9	10	pate:5:0:v sante:4:1:h tas:7:1:v apte:2:3:h pesant:3:3:v pensant:0:5:h panne:0:5:v tape:6:5:v neant:0:7:h pas:6:7:h
+275	M	oheucl	6	8	cle:1:0:h loue:2:0:v louche:5:2:v echo:2:3:h chou:3:3:v elu:1:5:v clou:0:6:h
+276	F	uocpe	6	7	coupe:1:0:v pouce:0:1:h puce:1:3:h coup:3:3:v peu:3:6:h
+277	M	mfoiru	8	8	foi:5:0:h fou:5:0:v fuir:4:2:h fourmi:4:2:v roi:7:2:v four:2:3:v forum:1:4:h mur:0:6:h moi:4:6:h
+278	C	eternso	9	10	sorte:2:0:v store:0:1:h stereo:0:1:v rente:6:2:v est:8:2:v entorse:0:3:h net:6:4:h trone:4:5:v terne:2:6:h sort:8:6:v noter:4:8:h ose:2:9:h
+279	M	ptnmao	9	7	ton:3:0:v nom:6:1:h mot:8:1:v amont:0:2:h mont:1:2:v pont:5:3:h paon:5:3:v tampon:1:5:h
+280	M	ueriqn	7	10	unir:3:0:v urne:6:0:v nier:3:1:h ruine:1:2:v nuire:0:3:h rue:3:5:v uni:5:5:v requin:0:6:h rien:0:6:v
+281	F	iplae	6	9	ile:5:0:v pale:3:1:v paie:2:2:h pile:0:4:h plaie:0:4:v aile:0:6:h lie:2:6:v
+282	M	nesgdi	8	8	digne:1:0:v nid:0:1:h sein:5:1:v gens:4:2:h singe:3:3:v design:0:4:h signe:1:6:h
+283	M	rsbouc	9	7	cours:4:0:h obscur:5:0:v bus:0:1:h sou:2:1:v ours:2:2:h cour:3:4:h cru:3:4:v cou:1:6:h
+284	C	iclrano	9	10	clair:7:0:v calin:3:2:v cran:5:2:h clairon:5:2:v corail:0:3:h oral:1:3:v air:5:4:h clan:0:6:h coin:0:6:v rail:5:6:h loi:8:6:v lion:2:8:h
+285	M	uietrl	9	9	lit:4:0:v tuer:7:0:v truie:1:1:h tuile:1:1:v lier:0:3:h rituel:3:3:v lire:5:3:h litre:5:3:v luire:2:6:h utile:0:8:h
+286	F	ileud	8	4	deuil:3:0:h duel:3:0:v lieu:7:0:v dieu:0:1:h elu:3:2:h
+287	M	nerima	9	10	ami:2:0:v animer:4:0:v rein:6:0:v manier:2:1:h miner:4:3:h aime:0:5:v marine:2:5:h marin:2:5:v marie:0:7:h anime:1:9:h
+288	C	ioquetp	8	10	pique:5:0:v optique:7:1:v tique:3:2:v piquet:2:3:h pieu:0:5:h pote:0:5:v top:0:7:h pot:2:7:v ouie:4:7:h oie:4:7:v etui:4:9:h
+289	M	rerfsu	8	9	sur:3:0:v refus:3:2:h surf:7:2:v feu:0:3:h user:2:3:v surfer:2:4:h ruser:4:4:v ruse:2:6:h suer:1:8:h
+290	M	teusat	7	8	est:6:0:v use:0:1:h saut:1:1:v tetu:4:1:v test:3:2:h statue:0:4:h seau:0:4:v tas:3:4:v etat:5:4:v
+291	F	blaoc	7	6	bal:6:0:v lac:0:1:h labo:0:1:v bol:4:2:h bloc:4:2:v bocal:0:3:h
+292	M	eefrtl	8	7	etre:1:0:h trefle:2:0:v feter:5:1:v reflet:1:2:h fer:0:3:v tele:7:3:v fete:4:4:h reel:0:5:h
+293	M	tercie	9	8	cire:4:0:v crete:8:0:v citer:2:1:v recit:6:1:v tierce:1:2:h cite:5:4:h ecrit:0:5:h cri:1:5:v tir:4:5:v rite:4:7:h
+294	C	eprpuro	9	10	peur:3:0:v puer:6:0:v roue:0:1:h rue:0:1:v euro:5:1:h propre:2:3:h pour:2:3:v pur:5:3:v pourpre:0:5:h proue:0:5:v pore:4:5:v ruer:2:8:h
+295	M	lfedie	6	10	defile:5:0:v fee:3:1:h defi:2:3:h fil:1:4:v fidele:0:5:h lie:4:5:v idee:2:7:h ile:2:7:v
+296	F	ueapt	7	8	tape:0:0:v taupe:3:1:v apte:3:2:h etau:0:3:h peau:3:4:h pate:0:5:h peu:0:5:v
+297	M	hecuav	9	6	cuve:2:0:v aveu:4:0:v chauve:7:0:v eau:0:1:h vache:4:1:h veau:1:3:h cave:5:4:h
+298	C	eimrerg	9	8	gerer:3:0:v mer:7:0:v rire:0:1:h rimer:3:2:h migrer:5:2:v germe:1:3:v gemir:8:3:v regime:3:4:h emigrer:0:6:h
+299	M	ecfnor	9	7	cone:0:0:h nerf:2:0:v fonce:4:1:h corne:7:1:v foncer:2:3:h cerf:5:3:v force:3:5:h
+300	M	ebross	9	10	robe:5:0:h bosse:7:0:v brosse:3:2:h bosser:3:2:v sobre:3:4:h essor:3:6:h rose:7:6:v oser:0:7:h ose:6:8:h
+301	F	aemll	5	6	mal:1:0:v lame:1:2:h male:3:2:v ame:0:3:v malle:0:4:h
+302	M	grvrae	7	7	age:3:0:h gare:4:0:v rage:0:1:v gaver:2:2:v garer:6:2:v grave:0:3:h graver:1:6:h
+303	M	vtenra	6	10	vert:4:0:v are:2:1:v vent:1:3:h navet:3:3:v navre:5:4:v vanter:0:7:h net:2:7:v
+304	C	remteti	9	10	metre:0:0:v teter:3:0:h tete:3:0:v termite:5:0:v etre:0:1:h miette:8:1:v ermite:3:3:h merite:2:4:v rime:2:6:h mite:4:6:v titre:4:8:h mere:1:9:h
+305	M	iertud	9	8	dit:4:0:v etui:1:2:v truie:4:2:h reduit:5:2:v erudit:8:2:v ride:3:4:h rude:3:4:v dieu:0:5:h dur:0:5:v rite:0:7:h
+306	F	eumlt	5	8	elu:4:0:v emu:2:2:h mule:3:2:v muet:1:4:v mulet:0:5:h
+307	M	uvenre	9	6	reve:2:0:h revenu:2:0:v venu:4:0:v rue:0:1:h revue:0:1:v neveu:6:1:v venue:2:2:h vue:8:3:v urne:0:4:h ruee:5:5:h
+308	C	afurtef	9	10	faute:1:0:h feu:1:0:v autre:8:0:v fut:0:2:h truffe:2:2:v fer:6:3:h furet:6:3:v raffut:0:4:v etau:4:4:v affuter:0:5:h eau:2:7:h tuer:0:9:h
+309	M	nrater	6	9	rat:2:0:h arret:3:0:v rater:0:3:h antre:1:3:v rate:5:4:v errant:0:6:h art:3:6:v
+310	M	samser	9	7	mer:2:0:v masse:7:0:v arme:1:2:h mars:3:2:v rame:0:3:v mare:5:3:v amer:5:4:h masser:0:5:h
+311	F	oegrl	5	7	ogre:3:0:v loge:1:1:h loger:0:3:h orge:1:3:v role:4:3:v
+312	M	ascmeh	8	6	case:5:0:v cash:4:1:h schema:2:3:h sec:2:3:v mec:6:3:v ame:0:4:h sac:4:5:h
+313	M	etiolv	8	10	lot:1:0:v volt:3:0:h velo:3:0:v tole:0:1:h oie:7:1:v olive:3:3:h violet:6:3:v voile:4:5:v toile:3:6:h volet:2:8:h
+314	C	tsitroo	9	8	sort:0:0:h tir:3:0:v tort:1:2:h trois:1:2:v roi:7:2:v soir:0:4:h roti:3:4:v toit:5:4:h trio:8:4:v risotto:2:7:h
+315	M	vblare	9	10	baver:7:0:v brave:2:1:v bal:6:1:h verbal:0:2:h laver:5:2:v are:5:3:h lave:0:4:h bar:3:6:h bave:3:6:v
+316	F	etnco	7	7	ton:2:0:h note:4:0:v conte:6:0:v cent:3:3:h cone:3:3:v net:3:5:h cote:0:6:h
+317	M	cievat	8	8	acte:7:0:v vice:5:2:v cavite:2:3:h cite:2:3:v cave:0:4:v active:0:5:h vie:4:5:v
+318	C	nheecpi	9	9	peche:4:0:h piece:4:0:v epice:0:1:v pince:0:2:h pincee:7:3:v chene:0:4:h epine:2:4:v niche:1:6:h peniche:1:8:h
+319	M	ilenbd	8	10	ble:6:0:v bled:4:2:h blinde:4:2:v bide:3:4:h bile:7:5:v lien:2:7:h lie:2:7:v nid:5:7:v ile:5:8:h bien:0:9:h
+320	M	errves	9	8	verre:5:0:v rever:0:1:v reve:2:1:h verser:0:3:h serre:3:3:v vers:7:4:v revers:3:6:h seve:0:7:h
+321	F	ercod	6	7	code:0:0:h dore:2:0:v coder:4:2:v decor:1:3:h corde:0:5:h
+322	M	asrcta	9	9	art:3:0:v rat:1:2:h rasta:1:2:v trac:4:3:h tracas:4:3:v star:1:4:h tas:6:5:h tsar:6:5:v cas:0:6:h carat:3:7:h
+323	M	eegndr	9	7	gendre:1:0:h regne:5:0:v genre:8:1:v green:2:2:v gene:5:2:h degre:1:4:h gener:0:6:h
+324	C	epattel	9	10	patte:4:0:h patee:4:0:v palet:0:2:h palette:0:2:v tele:8:2:v etape:4:3:h latte:0:4:h apte:2:6:v pate:6:6:v tape:0:7:h pale:5:7:h petale:1:9:h
+325	M	fdneut	7	9	dent:5:0:v defunt:0:3:h dune:0:3:v fut:2:3:v tendu:2:5:h neuf:4:5:v tenu:1:7:h feu:4:8:h
+326	F	mlepu	5	4	mule:2:0:v plume:0:1:h peu:0:1:v emu:4:1:v elu:2:3:h
+327	M	tmnneo	7	8	monte:0:0:v nom:4:0:h note:4:0:v mot:6:0:v menton:2:1:v tonne:0:3:h mont:1:5:h ton:4:5:v
+328	C	mtenahe	8	9	menthe:2:0:h methane:2:0:v theme:5:0:v athee:1:2:h hante:1:4:h hate:0:5:v amen:0:6:h net:3:6:v ame:5:6:v the:3:8:h
+329	M	naevio	9	10	aine:1:0:v vie:0:1:h avion:4:1:h vain:5:1:v avoine:3:2:v envoi:1:3:h vin:2:5:h voie:1:6:v oie:1:7:h
+330	M	rrvoue	6	8	rue:4:0:v roue:0:1:v vue:2:2:h verrou:2:2:v ruer:5:3:v euro:0:4:h vouer:1:6:h
+331	F	ucase	7	5	sac:0:0:h cause:2:0:v sec:4:0:h seau:4:0:v case:6:0:v sauce:2:3:h use:0:4:h
+332	M	liartb	8	10	bar:5:0:h bal:5:0:v lait:0:1:v abri:2:1:v bail:2:2:h tribal:0:4:h baril:3:4:v lit:5:4:v rail:1:6:v batir:0:7:h
+333	M	iredsb	9	8	bide:3:0:v bise:8:0:v brise:6:1:v debris:3:2:h ride:0:3:h desir:2:3:v sbire:2:5:h
+334	C	odornne	9	9	ordonne:0:0:v rond:4:0:h ronde:4:0:v nord:6:0:v rodeo:0:1:h donner:8:1:v don:6:3:h donne:2:4:v neon:0:5:h dore:5:5:h onde:1:7:h
+335	M	cragea	6	10	age:2:0:v gare:2:1:h rage:4:1:v grec:2:4:h grace:2:4:v cage:0:5:v agacer:0:6:h race:5:6:v are:3:9:h
+336	F	hfcae	5	4	cafe:0:0:v fac:2:0:h face:2:0:v chef:4:0:v fache:0:2:h
+337	M	chraei	9	10	carie:3:0:h cheri:3:0:v raie:0:2:h char:5:3:h craie:5:3:v acier:7:3:v cahier:0:4:h arche:1:4:v aire:3:6:v chaire:0:7:h
+338	C	ofniscn	7	10	nocif:2:0:h confins:4:0:v fin:6:0:v info:2:3:h soif:0:5:v fisc:2:6:h fois:2:6:v coin:5:6:v foi:0:8:h soin:2:9:h
+339	M	resape	8	5	repas:0:0:v peser:2:0:h saper:4:0:v pere:7:1:v pas:0:2:h pare:4:2:h separe:0:4:h
+340	M	neueva	9	7	eau:8:0:v veau:0:1:v venue:3:1:v aveu:5:1:v venu:5:2:h neveu:7:2:v avenue:0:3:h
+341	F	retum	5	6	mer:0:0:h emu:1:0:v mur:4:0:v muter:0:2:h muet:0:2:v tuer:2:2:v rue:2:5:h
+342	M	ueopds	8	8	soupe:5:0:v pseudo:3:1:v ose:5:1:h sou:3:2:h pose:0:3:h peu:5:3:h soude:0:5:h sud:0:5:v dos:0:7:h
+343	M	tmncie	8	9	mince:5:0:v cent:7:1:v cite:3:3:v ciment:2:4:h mite:1:5:v mine:0:6:h mec:0:8:h
+344	C	urrfeev	9	10	ferveur:7:0:v verrue:2:1:h veuf:2:1:v ruee:4:1:v vue:0:2:h verre:0:2:v feu:6:4:h rever:3:5:v revue:5:5:v reveur:2:6:h fee:1:8:h ruer:3:9:h
+345	M	pontui	9	9	pion:5:0:h pointu:5:0:v nuit:8:0:v top:0:2:v puni:2:2:h potin:2:2:v pot:0:4:h uni:5:5:h pont:0:6:h ton:3:6:v
+346	F	aedli	5	8	aide:2:0:v lie:1:1:h ideal:0:3:h delai:1:3:v ile:0:5:h aile:0:7:h
+347	M	sietrp	9	10	pret:2:0:h tiers:5:0:v tripe:7:0:v repit:4:2:h pister:3:4:h piste:3:4:v prise:1:5:v pris:0:6:h site:8:6:v esprit:3:8:h
+348	C	einerdb	9	10	biere:1:0:v nier:3:1:h idee:4:1:v reine:0:4:h ride:0:4:v benir:8:4:v brin:6:5:v debiner:0:6:h bide:2:6:v nid:4:6:v diner:4:8:h bien:0:9:h
+349	M	treajt	5	9	art:4:0:v tater:0:1:h trajet:0:1:v jet:0:4:h etat:3:5:v tarte:0:6:h are:1:6:v
+350	M	teernr	9	6	rente:0:0:h etre:1:0:v entrer:4:0:v terne:6:1:v rentre:1:2:h net:6:4:h terre:2:5:h
+351	F	egsua	7	5	usage:0:0:v seau:0:1:h use:3:1:v sage:3:2:h eau:0:4:h
+352	M	etiarr	9	10	tirer:6:0:v rire:5:1:h rater:3:3:h arret:4:3:v rate:8:4:v trier:1:5:v rite:1:6:h taire:4:7:h rat:7:7:v traire:0:9:h
+353	M	geeanm	8	9	ame:5:0:h manege:6:0:v mage:3:3:h gene:2:4:v menage:1:5:h amen:4:5:v age:0:7:h
+354	C	iabmlea	9	10	mai:3:0:h abime:4:0:v bile:7:0:v lama:2:1:v amiable:2:2:h blame:0:4:h balai:0:4:v mail:5:5:h male:5:5:v lame:3:6:v aimable:0:7:h ble:1:9:h
+355	M	aiernf	9	10	fin:0:0:h faner:0:0:v rein:8:1:v nerf:0:2:h farine:3:2:v frein:5:3:v rien:5:4:h aire:2:5:h naif:1:6:v raie:0:7:h
+356	F	vleot	7	8	velo:2:0:h volt:2:0:v volet:0:2:h vol:0:2:v tole:4:2:v vote:6:4:v veto:3:5:h
+357	M	teshac	9	10	the:8:0:v hate:5:2:h acte:6:2:v sachet:3:3:v tas:6:4:h tache:1:5:v case:3:5:h sec:5:5:v cash:0:6:h chat:0:8:h
+358	C	lihueim	9	10	humilie:4:0:v helium:0:1:h emu:1:1:v huile:7:3:v milieu:2:4:h mule:1:6:h lieu:3:6:v miel:5:7:h elu:1:9:h
+359	M	gnieoa	9	9	nage:5:0:h gain:7:0:v gaine:3:1:v agonie:3:2:h oie:5:2:v aine:0:5:h ange:0:5:v
+360	M	chcera	7	9	cher:3:0:v are:6:1:v arche:2:3:h cache:4:3:v crache:1:5:h char:1:5:v cacher:0:7:h
+361	F	eitel	7	5	ile:0:0:v lie:2:1:v tele:4:1:v elite:0:2:h lit:4:3:h
+362	M	jrouni	8	10	noir:7:0:v juin:2:3:v jour:4:3:h juron:4:3:v uni:6:3:v junior:0:6:h unir:1:6:v roi:1:9:h
+363	M	cnlofa	9	7	fac:6:0:h flacon:6:0:v flanc:4:2:h flan:4:2:v clan:8:2:v fan:1:4:v facon:0:5:h
+364	C	gudeagi	8	10	aide:0:0:v age:7:0:v guide:3:2:h digue:6:2:v eau:0:3:h aigu:1:3:v gage:4:4:h adieu:3:5:v guidage:0:6:h dieu:1:8:h
+365	M	crelar	7	8	cle:6:0:v racler:4:1:v cale:3:2:h lac:0:4:v raler:2:4:h race:6:4:v caler:0:6:h
+366	F	ctluo	6	6	cou:3:0:h culot:3:0:v clou:0:1:h lot:1:3:v cout:0:4:h
+367	M	nsoemr	9	9	norme:5:0:v sermon:8:0:v morse:4:1:h mer:3:2:v morne:1:4:h ose:2:4:v rose:0:5:v oser:0:6:h
+368	C	gvsteie	9	10	vis:6:0:v geste:2:1:v vestige:8:1:v visee:4:2:h vise:4:2:v veste:0:3:v tige:6:4:v siege:0:5:h seve:5:7:h vie:7:7:v site:4:9:h
+369	M	nmoeet	6	9	net:5:0:v montee:3:1:v mont:2:2:h note:1:3:v monte:0:4:h meteo:0:6:h mot:0:6:v ton:2:6:v
+370	M	beaifl	8	10	ble:5:0:v fable:2:1:h faible:2:1:v fiable:4:3:v baie:2:4:h bile:7:4:v fil:0:5:h bail:4:6:h bal:1:7:v aile:1:8:h
+371	F	aginr	6	6	air:5:0:v rang:0:1:v agir:2:2:h gain:3:2:v grain:0:4:h
+372	M	leanpr	8	7	pare:3:0:h plan:3:0:v planer:1:2:h parle:1:2:v elan:5:2:v are:0:4:h pale:4:4:h penal:0:6:h
+373	M	sreuem	8	7	mesure:7:0:v rue:1:1:v semer:3:2:v serum:5:2:v mere:0:3:h mur:0:3:v emu:5:3:h resume:2:5:h
+374	C	resciie	9	10	crise:7:0:v cri:5:2:h scier:4:4:h cerise:5:4:v scie:0:5:h iris:2:5:v cire:8:6:v scierie:0:7:h sec:0:7:v serie:4:9:h
+375	M	teurse	8	10	est:5:0:h tuer:7:0:v use:3:3:v sur:5:3:h suer:5:3:v user:0:4:v surete:0:5:h reste:2:5:v ruse:0:7:h ruee:0:9:h
+376	F	gieul	7	6	luge:2:0:h elu:5:0:v ligue:2:2:h lie:2:2:v ile:0:3:v lieu:0:4:h
+377	M	mrnioa	9	10	nom:4:0:h moi:6:0:v romain:2:2:h roi:2:2:v marin:4:2:v roman:4:4:h main:6:4:v manoir:2:6:h mari:2:6:v noir:0:9:h
+378	C	uodrber	9	10	ruer:2:0:v bord:5:0:h broder:5:0:v bouder:0:1:h border:0:1:v dore:7:2:v rodeur:3:4:v bourde:2:5:h dorer:6:5:v rebord:2:7:h bordure:1:9:h
+379	M	piersm	8	10	miser:5:0:v pris:3:1:h mer:0:2:h rime:2:2:v mepris:2:4:h prime:4:4:v pire:1:6:v mise:3:6:h prise:0:8:h
+380	M	eeipng	8	8	genie:2:0:v piege:0:1:h peigne:0:3:h epine:5:3:v gene:7:4:v neige:3:5:h peine:1:7:h
+381	F	dueco	5	5	code:4:0:v duc:0:1:h decu:0:1:v cou:2:1:v coude:0:3:h
+382	M	mslaai	8	10	lama:0:0:h mai:2:0:v islam:2:2:h amas:5:2:v salami:3:4:v ami:5:4:h mais:2:5:h mail:2:7:h lis:2:9:h
+383	M	ieatnv	9	6	vent:3:0:h navet:5:0:v aine:2:1:v vie:7:1:v vain:5:2:h vanite:0:3:h vin:0:3:v
+384	C	caolrhe	9	10	oracle:2:0:h chale:5:0:v arche:0:2:v chlore:3:2:v caler:8:2:v cholera:2:3:h halo:0:5:h char:5:6:h cale:5:6:v cle:1:7:h lac:2:7:v clore:4:8:h
+385	M	oxrbeu	7	10	rue:6:0:v boxe:4:1:v boue:3:2:h roux:2:3:v boxeur:1:4:h robe:6:4:v boxer:0:6:h euro:3:6:v roue:2:9:h
+386	F	etnob	6	5	beton:3:0:v note:0:1:h net:0:1:v ton:3:2:h bonte:1:4:h
+387	M	dlmoue	9	8	mode:5:0:h mule:5:0:v emu:8:0:v module:1:2:h duel:3:2:v dome:0:4:h loue:3:5:h elu:6:5:v
+388	C	nulmoat	9	8	mot:4:0:h mal:4:0:v malt:8:1:v talon:2:2:h amont:3:2:v moulant:2:4:h auto:6:4:v lot:1:5:v mont:0:6:h aout:5:7:h
+389	M	htercu	8	10	truc:0:0:v chuter:0:3:h huer:1:3:v the:3:3:v ruche:5:3:v cru:0:6:h cure:0:6:v cher:4:6:h recu:0:8:h
+390	M	pearlp	7	10	pape:3:0:h palper:5:0:v parle:2:2:h rappel:1:4:h pale:3:4:v appel:0:5:v pare:0:7:h
+391	F	netag	7	6	etang:5:0:v geant:1:1:h gant:1:1:v agent:3:1:v ange:0:3:h nage:3:4:h
+392	M	uvotre	9	10	vote:3:0:h veto:3:0:v voute:0:2:h vertu:0:2:v voter:2:4:v trouve:0:5:h vouer:4:5:v trou:6:6:v vetu:1:7:h route:4:9:h
+393	M	uomnli	7	8	moi:3:0:v minou:2:2:h moulin:2:2:v uni:5:4:v lion:2:5:h loi:0:6:h nom:2:7:h
+394	C	reyebga	7	10	bar:4:0:h begayer:4:0:v rage:1:1:h raye:1:1:v berge:6:2:v egayer:1:4:h gare:2:4:v are:0:7:h age:0:7:v
+395	M	ipersr	7	9	priser:4:0:v pris:3:1:h prise:1:3:h prier:6:4:v perir:2:5:h pire:2:5:v rire:0:7:h
+396	F	ebrtu	7	4	tube:2:0:v but:4:0:h brut:4:0:v tuer:6:0:v brute:2:2:h rue:0:3:h
+397	M	orepiu	8	9	poire:0:0:h ouie:1:0:v roupie:3:0:v puer:7:1:v pieu:0:2:h pour:5:2:v proie:3:3:h proue:0:4:v roue:0:5:h euro:0:8:h
+398	C	rrtneot	9	7	note:0:0:h net:0:0:v torrent:2:0:v retro:5:0:v noter:8:0:v tort:5:2:h orner:1:3:h ton:0:5:h trone:2:6:h
+399	M	getair	8	10	rate:5:0:v agite:3:1:v agiter:2:2:h aire:7:4:v tige:0:5:h tigre:0:5:v gater:2:5:v gate:5:6:v tirage:2:7:h raie:2:9:h
+400	M	rermpa	8	10	armer:7:0:v mer:4:1:v arme:1:2:h rame:4:3:h amer:5:3:v ramper:3:4:v mare:0:5:v ramer:2:5:h rampe:0:7:h parer:1:9:h
+401	F	cpaer	8	4	parc:1:0:v cape:5:0:v cap:0:1:h pare:4:1:h carpe:1:3:h
+402	M	erlpmi	9	9	lie:0:0:v repli:2:0:v peril:4:0:h prime:4:0:v emplir:0:2:h miel:7:3:v piler:1:4:h plier:1:4:v rime:5:4:v rempli:3:6:h
+403	M	ploesu	8	8	sol:1:0:h souple:1:0:v poule:5:0:v loup:4:1:h plus:7:1:v use:1:2:h loupe:1:4:h pose:4:4:v sou:4:6:h soupe:0:7:h
+404	C	mnaefii	9	10	faim:0:0:h fini:0:0:v main:3:0:v amen:8:0:v infame:3:2:h anime:6:2:v infime:2:4:v famine:4:4:v fine:0:5:v mai:6:5:h infamie:0:6:h naif:4:8:h
+405	M	rrcena	8	8	acne:4:0:h ancre:4:0:v ecran:7:0:v cran:1:1:h crane:1:1:v ancrer:0:4:h race:5:4:v are:3:7:h
+406	F	esrto	6	5	rose:2:0:h sorte:4:0:v sort:1:1:v oser:1:2:h store:0:4:h
+407	M	gsnoei	9	10	gens:2:0:h soie:5:0:v singe:7:0:v soigne:3:2:h songe:3:2:v ose:0:3:v signe:0:4:h sein:2:6:h soin:2:6:v oie:1:8:h
+408	C	alsesme	9	9	sale:8:0:v melasse:2:2:v male:4:2:v mal:6:2:h messe:6:2:v sesame:1:3:h lame:1:5:h ame:0:6:v sel:5:6:h masse:0:7:h
+409	M	rneetu	8	10	retenu:5:0:v tenue:0:1:v urne:2:1:h neutre:0:3:h tenu:2:5:h terne:2:5:v etre:6:6:v net:4:7:v rente:0:8:h tuer:4:9:h
+410	M	leucqo	8	9	coque:7:0:v coq:5:2:h cloque:5:2:v loue:4:4:h clou:2:5:v loque:2:6:h cou:0:8:h
+411	F	ripta	9	8	tir:6:0:v air:8:1:v parti:4:2:h patir:4:2:v tapir:2:3:v pair:2:5:h pari:0:7:h
+412	M	eurcle	9	9	recul:4:0:h ulcere:7:0:v ruee:5:3:h rue:1:5:v cruel:4:5:h recu:5:5:v cle:3:6:v reel:0:7:h elu:3:8:h
+413	M	icrhte	9	9	riche:0:0:v the:2:0:v triche:4:0:v cite:7:0:v recit:4:1:h cheri:0:2:h cire:4:3:h ecrit:4:5:h rite:6:5:v citer:4:7:h
+414	C	reteuvc	9	10	vertu:3:0:v vue:8:0:v cure:0:1:h cru:6:1:h cuve:6:1:v vecteur:1:3:v treve:3:3:h vetu:0:4:h creve:4:5:v revue:0:7:h vert:4:8:h crete:0:9:h
+415	M	nrobdi	7	10	bond:4:0:v bidon:1:1:h bondir:1:1:v nord:1:3:h brin:0:6:h noir:3:6:v rond:3:9:h
+416	F	agtes	6	7	tas:1:0:v gate:3:1:v stage:1:2:h est:5:2:v sage:0:4:h age:1:4:v
+417	M	itncod	5	9	ton:2:0:v dit:0:2:v nid:2:2:h dicton:4:2:v tonic:0:4:h don:2:6:v coin:1:7:h
+418	C	todrear	9	10	dater:1:0:v art:5:0:h arret:5:0:v tarder:0:1:h date:3:1:v rate:5:2:h tordre:7:2:v retro:0:5:v aorte:4:5:v doter:3:6:h radoter:0:8:h
+419	M	eoargf	9	10	orge:5:0:v fer:8:0:v rage:5:1:h orage:1:3:h afro:3:3:v forage:1:5:h forge:1:5:v gare:5:5:v are:4:7:h ogre:0:8:h
+420	M	nitape	9	10	peint:5:0:v apte:3:1:v inapte:7:1:v paien:3:2:h pain:1:3:v pate:0:4:h tape:5:4:h pinte:3:6:h paie:3:6:v patin:0:8:h
+421	F	ainem	8	9	mine:7:0:v amen:4:2:h mai:5:2:v manie:2:4:h anime:3:4:v aime:2:6:h aine:0:8:h
+422	M	rbrdoe	9	10	dore:4:0:v bord:8:0:v broder:3:2:h dorer:6:2:v rebord:2:3:v border:2:5:h roder:4:5:v ordre:0:8:h
+423	M	crotti	8	7	tort:0:0:v tir:5:0:h toit:5:0:v roi:2:1:v tricot:0:3:h roti:1:3:v cri:3:3:v trio:1:5:h
+424	C	lupeerx	8	9	puree:0:0:h ruee:2:0:v luxe:7:0:v perle:5:1:v lepreux:1:2:h puer:2:5:v peur:4:5:h peu:4:5:v rue:7:5:v elu:2:7:h pur:0:8:h
+425	M	nbrzoe	8	7	bronze:2:0:v nez:4:0:v borne:0:1:h robe:7:1:v zero:4:2:h zone:0:3:v onze:0:4:h
+426	F	ciols	7	5	clos:4:0:v lis:4:1:h sol:6:1:v loi:1:2:v colis:0:3:h
+427	M	ebterv	9	5	treve:0:0:h verbe:3:0:v beret:6:0:v reve:5:1:h etre:8:1:v vert:1:2:h brevet:1:4:h
+428	C	bantlru	8	10	bar:3:0:v bal:5:0:h but:5:0:v ruban:0:2:v brutal:2:2:h brun:2:2:v brulant:0:4:h tuba:6:4:v brut:4:6:v turban:2:7:h rat:2:9:h
+429	M	clierg	8	9	gicler:2:0:v lie:1:1:h cle:1:3:h grec:1:5:h girl:1:5:v ciel:4:5:v lier:6:5:v ile:0:8:h lire:4:8:h
+430	M	pceeri	7	10	epier:0:0:h pere:1:0:v epicer:3:0:v epice:6:1:v crepe:2:5:h piece:5:5:v pire:2:7:h cire:2:9:h
+431	F	dnvai	4	8	vin:1:0:v nid:1:2:h divan:3:2:v diva:0:4:v vain:0:6:h
+432	M	laengs	7	8	sangle:1:0:v sage:3:0:h age:4:0:v egal:6:0:v nage:1:2:h gens:3:2:v elan:0:4:h ange:5:4:v sang:3:5:h sale:2:7:h
+433	M	eenflr	9	6	enfler:3:0:h enfle:3:0:v fee:5:0:v fer:1:2:v nerf:7:2:v reel:0:3:h enfer:3:4:h
+434	C	luiracc	9	9	cri:5:0:v clic:3:2:h cric:6:2:v lac:0:3:v clair:8:3:v crucial:2:4:h cuir:2:4:v cru:0:5:h air:4:6:v rail:2:7:h
+435	M	qelbou	8	9	bleu:7:0:v ble:5:2:h boue:5:2:v bloque:1:4:h loque:2:4:v bol:0:5:v loue:0:7:h
+436	F	prios	7	5	pois:2:0:h pris:2:0:v sirop:5:0:v soir:0:2:h roi:4:3:h
+437	M	carmer	7	10	rame:2:0:v ame:2:1:h amer:0:3:h mare:1:3:v ramer:3:3:v arme:5:4:v cramer:0:5:h armer:2:7:h mec:4:7:v race:2:9:h
+438	C	mrerifu	9	10	fume:2:0:h fremir:2:0:v emu:5:0:v frimer:7:0:v mer:0:1:h furie:4:2:h rime:0:3:h frimeur:1:5:h firme:1:5:v murir:4:5:v ruer:1:7:h femur:0:9:h
+439	M	rcsaot	8	9	sac:0:0:h cas:2:0:v star:5:1:v rat:7:1:v sort:2:2:h art:5:3:h castor:0:4:h trac:3:4:v tsar:1:6:h tas:1:6:v
+440	M	eoprhc	8	9	cher:7:0:v poche:4:1:v proche:2:2:h porche:0:4:h pore:0:4:v roche:2:4:v echo:0:7:h
+441	F	eislu	6	7	sel:1:0:h lieu:3:0:v seuil:1:3:h elu:2:3:v lis:5:3:v use:0:4:v seul:0:5:h
+442	M	vriede	9	10	idee:8:0:v rive:6:1:v derive:3:2:h devier:3:2:v viree:3:4:h ivre:0:6:h reve:6:6:v ride:3:7:h vider:3:9:h
+443	M	asndoi	4	10	dos:1:0:v danois:3:0:v soda:0:1:h sain:0:4:v ados:0:5:h nid:0:7:h don:2:7:v
+444	C	baronne	8	10	bar:5:0:h abonne:6:0:v are:2:1:v baron:0:2:h neon:4:2:v abonner:1:5:h borne:2:5:v robe:7:5:v bonne:0:8:h
+445	M	areeng	9	9	green:4:0:h rang:5:0:v arene:2:2:h rangee:3:2:v nager:8:3:v regne:0:4:h range:0:4:v nage:6:5:v enrage:3:6:h gene:0:7:h
+446	F	daeiv	7	6	aide:3:0:h avide:3:0:v diva:2:2:h vie:1:3:v vide:0:4:h
+447	M	oiesrn	9	8	rose:3:0:h soin:5:0:v ose:3:2:v noir:7:2:v oser:0:3:v senior:3:3:h soie:0:4:h soir:4:5:h oie:5:5:v roi:0:6:h
+448	C	ecsirni	9	10	cire:1:0:v sec:3:0:h sein:3:0:v cri:5:0:v rein:0:3:h inciser:2:3:v crise:7:4:v scier:1:5:h rien:5:5:v scie:2:7:h nier:5:8:h iris:1:9:h
+449	M	ttnaie	8	7	etat:4:0:h aine:6:0:v net:0:1:h teint:2:1:v tante:4:2:v titane:1:3:h titan:2:5:h
+450	M	etritu	5	9	tuer:0:0:v rue:3:1:v rite:0:3:h truite:2:3:v truie:0:5:h tetu:0:5:v titre:0:7:h
+451	F	rlipe	5	9	lie:1:0:v peril:3:0:v piler:0:1:h repli:0:4:h plier:2:4:v pile:1:6:h pire:0:8:h
+452	M	teaple	8	9	patee:3:0:v petale:5:0:v palet:2:1:h apte:0:3:v etape:3:3:h pale:0:4:h tele:4:5:h tape:4:5:v plat:4:7:h pate:1:8:h
+453	M	etxumi	6	10	mieux:3:0:v etui:0:1:h mixte:1:4:h miteux:1:4:v emu:5:4:v mite:3:6:v muet:0:8:h
+454	C	netiert	9	10	tir:0:0:h tinter:0:0:v retine:2:0:v rente:4:0:v inerte:6:0:v eteint:2:1:h etre:8:2:v teinter:0:3:h tete:5:5:h terne:7:5:v teter:3:7:h tente:3:9:h
+455	M	ageerl	8	10	are:3:0:v leger:7:0:v regle:3:1:h regal:2:3:v gele:4:3:h geler:4:3:v egaler:1:5:h egal:0:6:v galere:0:7:h large:0:9:h
+456	F	pliou	4	7	loup:0:0:h poil:3:0:v poli:0:2:h poilu:0:2:v loi:0:5:h
+457	M	lgnefo	9	8	loge:1:0:h golfe:3:0:v ongle:0:1:v noel:5:1:v gonfle:0:3:h long:5:4:h golf:8:4:v
+458	C	utorcno	8	10	contour:3:0:v court:5:0:v coton:2:1:h ton:7:2:v crouton:1:4:h tronc:2:6:h truc:2:6:v cout:6:6:v cru:0:8:h cour:4:8:h
+459	M	rericn	7	10	rire:3:0:v nier:2:1:h rein:2:3:h rincer:2:3:v cri:0:4:h cire:6:4:v cirer:4:5:v crier:2:6:h rien:2:8:h
+460	M	ugtnel	6	9	elu:0:0:h luge:1:0:v guet:3:2:v tenu:0:3:h lent:5:3:v gluten:0:5:h lune:1:5:v net:0:8:h
+461	F	lariv	7	9	vrai:4:0:v rival:6:1:v ravi:3:2:h avril:2:4:v viral:2:5:h rail:4:5:v air:0:6:h
+462	M	iovetm	9	9	vie:6:0:h voie:6:0:v mot:3:1:v motive:1:3:h veto:5:3:v moite:2:5:h oie:3:5:v moi:1:6:v vote:0:7:h
+463	M	gortau	9	9	rat:1:0:v auto:4:1:h argot:4:1:v tour:1:2:h ragout:1:4:h ragot:1:4:v trou:6:4:v art:8:4:v gout:5:6:h aout:0:7:h
+464	C	eagrdpu	9	10	drap:5:0:v pare:3:1:h age:2:2:v ardu:7:2:v guepard:2:3:h drague:3:5:h duper:3:5:v grade:6:5:v egard:8:5:v rage:0:6:v grue:0:8:h rude:3:9:h
+465	M	ablsie	9	10	bise:8:0:v bail:2:3:v bile:5:3:h baie:5:3:v lie:7:3:v bal:1:4:h ile:5:5:h balise:0:6:h aise:1:6:v asile:0:8:h
+466	F	adier	9	9	ride:8:0:v raide:5:2:v aire:5:3:h raie:7:3:v aride:2:4:v raid:2:5:h aide:0:7:h
+467	M	eisrtl	7	10	liste:6:0:v lier:3:1:v lire:0:3:h rite:3:4:h tiers:5:4:v sel:0:5:h lis:2:5:v lister:0:7:h lit:0:7:v tir:3:7:v
+468	C	iuncsso	9	10	coin:4:0:h cou:4:0:v coussin:2:2:h sinus:6:2:v cuisson:0:4:h cousin:0:4:v soin:3:4:v souci:8:4:v sou:6:6:h uni:2:7:h
+469	M	aonmce	9	8	acne:0:0:v cone:3:0:v ame:6:0:h amen:6:0:v canoe:0:1:h mecano:2:3:h macon:2:3:v ocean:7:3:v coma:2:5:h mec:4:5:v
+470	M	riretm	8	7	trier:5:0:v tirer:3:1:h trimer:3:1:v rime:7:1:v mite:2:3:h rire:0:5:h rimer:3:6:h
+471	F	sueti	5	5	use:0:0:v est:2:0:h suite:3:0:v etui:0:2:h site:0:4:h
+472	M	searec	9	7	caser:4:0:v cas:0:1:v case:3:1:h ecrase:6:1:v sacre:0:3:h are:1:3:v sec:8:3:v sac:6:5:h race:3:6:h
+473	M	rvelei	9	9	reveil:0:0:h leve:5:0:v viree:1:2:v eveil:3:2:v elire:8:2:v lievre:0:3:h levier:0:5:h rive:5:5:v ivre:5:6:h livre:1:8:h
+474	C	oemnrem	8	10	enorme:0:0:v nommer:3:0:v nom:5:0:h mener:7:0:v morne:3:3:h renomme:5:3:v meme:0:4:h norme:2:7:h mere:4:9:h
+475	M	uechrb	9	9	cure:4:0:h ruche:6:0:v cube:4:2:v cru:8:2:v bucher:3:3:h buche:0:5:h cher:2:5:v recu:1:7:h
+476	F	hmreu	8	5	mer:7:0:v rhume:1:1:h rhum:1:1:v emu:5:1:v mur:5:2:h huer:0:3:h
+477	M	lifrte	9	10	litre:8:0:v flirt:4:2:h filtre:4:2:v ile:6:2:v fil:2:3:v lie:4:4:h filet:0:5:h frite:0:5:v fier:2:7:h fer:2:7:v
+478	C	beedtir	9	10	rite:2:0:h tiede:4:0:v editer:0:2:h debiter:1:2:v biere:8:2:v beret:1:4:h ride:3:6:v bide:5:6:h idee:6:6:v debit:0:7:h etre:3:9:h
+479	M	iadrtf	7	8	fait:0:0:v tarif:2:1:h tir:2:1:v raid:4:1:v tardif:0:3:h air:1:3:v rat:1:5:h art:2:5:v dit:0:7:h
+480	M	rgnhea	9	10	age:4:0:h ange:4:0:v hareng:2:2:v gare:4:2:h rang:6:2:v rage:1:3:h range:0:5:v nager:4:5:h nage:0:7:h
+481	F	urend	5	8	rue:3:0:v rude:0:2:h rendu:0:2:v dur:2:4:h dune:2:4:v urne:0:6:h
+482	M	eoalcr	9	8	oracle:3:0:v oral:5:0:v clore:7:0:v role:5:1:h caler:3:3:h cale:0:5:h cle:0:5:v lac:2:5:v
+483	M	aevfis	7	9	visa:2:0:v aise:6:0:v vif:1:1:h vise:0:2:v avise:2:3:h vis:3:3:v evasif:0:5:h avis:2:5:v vie:1:7:h
+484	C	iommrpe	9	10	pomme:1:0:v proie:5:0:v pire:3:1:h prime:3:3:h pommier:3:3:v memo:0:4:h poire:8:4:v mimer:1:6:h mime:1:6:v rime:5:6:v mome:5:8:h
+485	M	aortpe	9	10	aorte:2:0:h opera:3:0:v opter:8:1:v apte:0:2:h pore:1:2:v rate:6:2:v apotre:3:4:h pare:4:4:v tape:2:6:v apero:2:7:h
+486	F	sceir	8	5	crise:2:0:v sec:5:0:h scier:5:0:v cire:0:1:h cri:0:1:v scie:2:3:h
+487	M	esarvl	8	9	vase:5:0:v valser:7:1:v sale:2:2:v valse:1:3:h saler:4:3:v laver:0:4:v are:0:5:h lave:4:5:h vers:2:7:h
+488	C	amevarc	9	10	mec:0:0:v avare:5:0:v vacarme:7:0:v vrac:5:1:h camera:0:2:h cave:2:4:h ame:3:4:v race:0:6:h amer:5:6:h mare:6:6:v rame:8:6:v mer:4:8:h
+489	M	gteren	9	10	genre:4:0:h regent:7:0:v terne:3:1:v regne:3:3:h green:5:3:v rente:0:5:v gene:2:5:h gener:2:5:v net:5:7:h etre:0:9:h
+490	M	otfeim	8	9	moite:4:0:v oie:6:0:v emotif:2:1:h mite:2:3:h motif:2:3:v moi:0:6:h mot:0:6:v foie:2:7:h
+491	F	srure	6	6	suer:2:0:v sur:1:1:h ruer:0:2:v user:4:2:v ruse:2:3:h ruser:0:5:h
+492	M	xerlie	6	10	lier:5:0:v elire:1:2:h exiler:1:2:v lie:0:4:h lire:3:5:v exil:1:6:h ile:5:7:v reel:2:8:h
+493	M	oucreg	9	9	orge:5:0:v grec:0:1:h courge:3:1:v recu:8:1:v grue:5:2:h cure:2:3:h orgue:1:5:h ogre:1:5:v euro:5:5:v cru:0:7:h
+494	C	oeclyta	9	9	cote:4:0:h cle:4:0:v cale:1:2:h acolyte:2:2:v tole:6:2:v lot:5:3:h lacte:2:5:h talc:5:5:v lac:0:6:v acte:0:7:h eclat:4:8:h
+495	M	donsre	8	10	rond:2:0:h nord:4:0:v rose:7:0:v dore:4:3:h onde:5:3:v oser:0:5:h ronde:3:5:v ose:3:6:h don:1:7:v sonder:0:8:h
+496	F	bluse	7	5	bus:2:0:h use:3:0:v ble:1:1:v blues:0:2:h sel:4:2:v elu:6:2:v bleu:3:4:h
+497	M	otionp	7	10	pot:0:0:h top:2:0:v potin:4:1:v pion:2:2:h option:1:3:v potion:1:4:h pont:0:7:h ton:3:7:v
+498	C	uaeurtf	9	10	fer:8:0:v etau:5:1:v fauteur:2:2:h fut:2:2:v rat:0:3:v art:0:4:h furet:4:4:h futur:4:4:v rate:6:4:v auteur:3:7:h rue:8:7:v are:6:9:h
+499	M	iafcso	6	10	fac:2:0:h cas:4:0:v fisc:2:2:h fiasco:2:2:v sofa:2:5:h foi:4:5:v sac:0:6:h soif:0:6:v fois:0:9:h
+500	M	uvcaea	8	8	caveau:6:0:v cuve:4:2:h cave:4:2:v aveu:2:4:v veau:4:4:h vue:2:5:h eau:0:7:h

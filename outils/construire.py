@@ -89,6 +89,7 @@ def texte_sens(mot, sens):
     # Une parenthèse qui répète le mot (« vaccin préventif ») est retirée plutôt que le sens.
     texte = re.sub(r"\s*\([^()]*\)", lambda m: "" if commun.contient_le_mot(m[0], mot) else m[0], texte)
     if (len(texte) < 4 or texte.endswith(":") or INCONVENANT.search(texte)
+            or re.search(r"Définition manquante|Étymologie manquante|cliquant ici", texte)
             or commun.contient_le_mot(texte, mot)
             or re.match(r"(Pluriel|Féminin|Variante|Ancienne orthographe|Orthographe|Synonyme|"
                         r"Antonyme|Diminutif|Abréviation)\b", texte)):
@@ -136,7 +137,7 @@ def definitions(mot, entrees, frequences):
     if niveau == 3:
         courantes, niveau = tous, min(c["rang"] for c in tous)
     utiles = [c for c in courantes if c["rang"] == niveau]
-    natures = sorted({c["nature"] for c in utiles}, key=lambda n: -frequences.get(n, 0))[:3]
+    natures = sorted({c["nature"] for c in utiles}, key=lambda n: (-frequences.get(n, 0), n))[:3]
     groupes = []
     for nature in natures:
         sens = sorted((c for c in utiles if c["nature"] == nature), key=lambda c: (-c["poids"], c["place"]))
