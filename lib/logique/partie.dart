@@ -1,11 +1,18 @@
 import 'grille.dart';
 
-enum Resultat { trouve, dejaTrouve, horsGrille }
+enum Resultat { trouve, dejaTrouve, bonus, dejaBonus, inconnu }
 
 /// L'état d'une grille en cours, sans rien d'affiché.
 class Partie {
-  Partie(this.grille, this.ecritures, {Iterable<String> trouves = const []}) {
+  Partie(
+    this.grille,
+    this.ecritures, {
+    required this.acceptes,
+    Iterable<String> trouves = const [],
+    Iterable<String> bonus = const [],
+  }) {
     _trouves.addAll(trouves.where(_cles.contains));
+    _bonus.addAll(bonus.where((cle) => !_cles.contains(cle)));
     _completer();
   }
 
@@ -13,12 +20,15 @@ class Partie {
   factory Partie.reprendre(
     Grille grille,
     Map<String, List<String>> ecritures,
-    Map<String, Object?> etat,
-  ) =>
+    Map<String, Object?> etat, {
+    required Set<String> acceptes,
+  }) =>
       Partie(
         grille,
         ecritures,
+        acceptes: acceptes,
         trouves: (etat['trouves']! as List<Object?>).cast<String>(),
+        bonus: (etat['bonus']! as List<Object?>).cast<String>(),
       );
 
   final Grille grille;
@@ -26,9 +36,16 @@ class Partie {
   /// Forme sans accent vers les écritures accentuées, la plus courante d'abord.
   final Map<String, List<String>> ecritures;
 
+  /// La liste large des mots acceptés, sans accent.
+  final Set<String> acceptes;
+
   final Set<String> _trouves = {};
+  final Set<String> _bonus = {};
 
   Set<String> get trouves => Set.unmodifiable(_trouves);
+
+  /// Les mots bonus déjà comptés sur cette grille.
+  Set<String> get bonus => Set.unmodifiable(_bonus);
 
   Set<String> get _cles => {for (final m in grille.mots) m.cle};
 
@@ -37,10 +54,14 @@ class Partie {
   Map<String, Object?> get etat => {
         'numero': grille.numero,
         'trouves': _trouves.toList(),
+        'bonus': _bonus.toList(),
       };
 
   Resultat proposer(String cle) {
-    if (!_cles.contains(cle)) return Resultat.horsGrille;
+    if (!_cles.contains(cle)) {
+      if (!acceptes.contains(cle)) return Resultat.inconnu;
+      return _bonus.add(cle) ? Resultat.bonus : Resultat.dejaBonus;
+    }
     if (_trouves.contains(cle)) return Resultat.dejaTrouve;
     _trouves.add(cle);
     _completer();

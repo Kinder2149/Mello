@@ -50,8 +50,11 @@ class _PremiereGrille extends StatefulWidget {
 }
 
 class _PremiereGrilleState extends State<_PremiereGrille> {
-  late final Partie _partie =
-      Partie(widget.donnees.grilles.first, widget.donnees.ecritures);
+  late final Partie _partie = Partie(
+    widget.donnees.grilles.first,
+    widget.donnees.ecritures,
+    acceptes: widget.donnees.acceptes,
+  );
 
   @override
   Widget build(BuildContext context) => EcranJeu(partie: _partie);

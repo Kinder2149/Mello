@@ -20,6 +20,24 @@ class EcranJeu extends StatefulWidget {
 class _EcranJeuState extends State<EcranJeu> {
   String _enCours = '';
 
+  /// Réponse au dernier mot, effacée dès que le doigt reprend la roue.
+  String _message = '';
+
+  void _changer(String mot) => setState(() {
+        _enCours = mot;
+        if (mot.isNotEmpty) _message = '';
+      });
+
+  void _proposer(String mot) => setState(() {
+        _message = switch (widget.partie.proposer(mot)) {
+          Resultat.trouve => '',
+          Resultat.dejaTrouve => 'Ce mot est déjà dans la grille.',
+          Resultat.bonus => 'Bravo, un mot bonus !',
+          Resultat.dejaBonus => 'Ce mot bonus est déjà compté.',
+          Resultat.inconnu => 'Je ne connais pas ce mot.',
+        };
+      });
+
   @override
   Widget build(BuildContext context) {
     final partie = widget.partie;
@@ -29,6 +47,18 @@ class _EcranJeuState extends State<EcranJeu> {
         padding: const EdgeInsets.all(8),
         child: Column(
           children: [
+            SizedBox(
+              height: 30,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Mots bonus : ${partie.bonus.length}',
+                    key: const ValueKey('compteur-bonus'),
+                  ),
+                ),
+              ),
+            ),
             Expanded(
               child: VueGrille(grille: partie.grille, lettres: partie.lettres),
             ),
@@ -37,15 +67,21 @@ class _EcranJeuState extends State<EcranJeu> {
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(
-                    _enCours.toUpperCase(),
-                    key: const ValueKey('mot-en-cours'),
-                    style: const TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 3,
-                    ),
-                  ),
+                  child: _message.isEmpty
+                      ? Text(
+                          _enCours.toUpperCase(),
+                          key: const ValueKey('mot-en-cours'),
+                          style: const TextStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 3,
+                          ),
+                        )
+                      : Text(
+                          _message,
+                          key: const ValueKey('message'),
+                          style: const TextStyle(fontSize: 24),
+                        ),
                 ),
               ),
             ),
@@ -53,8 +89,8 @@ class _EcranJeuState extends State<EcranJeu> {
               height: max(224, min(360, place.maxHeight * 0.42)),
               child: Roue(
                 lettres: partie.grille.roue,
-                surChangement: (mot) => setState(() => _enCours = mot),
-                surMot: (mot) => setState(() => partie.proposer(mot)),
+                surChangement: _changer,
+                surMot: _proposer,
               ),
             ),
           ],

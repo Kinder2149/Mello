@@ -4,18 +4,27 @@ import '../logique/grille.dart';
 
 /// Les fichiers embarqués, une fois lus.
 class Donnees {
-  const Donnees(this.grilles, this.ecritures);
+  const Donnees(this.grilles, this.ecritures, this.acceptes);
 
-  factory Donnees.lire(String grilles, String motsExiges) =>
-      Donnees(lireGrilles(grilles), lireEcritures(motsExiges));
+  factory Donnees.lire(
+          String grilles, String motsExiges, String motsAcceptes) =>
+      Donnees(
+        lireGrilles(grilles),
+        lireEcritures(motsExiges),
+        lireAcceptes(motsAcceptes),
+      );
 
   static Future<Donnees> charger(AssetBundle paquet) async => Donnees.lire(
         await paquet.loadString('assets/grilles.tsv'),
         await paquet.loadString('assets/mots_exiges.tsv'),
+        await paquet.loadString('assets/mots_acceptes.tsv'),
       );
 
   final List<Grille> grilles;
   final Map<String, List<String>> ecritures;
+
+  /// La liste large, sans accent : les mots comptés en bonus hors grille.
+  final Set<String> acceptes;
 }
 
 Iterable<List<String>> _champs(String texte) => texte
@@ -45,6 +54,9 @@ MotPlace _lireMot(String texte) {
     horizontal: p[3] == 'h',
   );
 }
+
+Set<String> lireAcceptes(String texte) =>
+    {for (final c in _champs(texte)) c.first};
 
 Map<String, List<String>> lireEcritures(String texte) {
   final lignes = _champs(texte).toList()

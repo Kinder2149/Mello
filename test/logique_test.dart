@@ -29,18 +29,21 @@ void main() {
   });
 
   test('un mot de la grille s\'inscrit avec ses accents', () {
-    final partie = Partie(donnees.grilles[1], donnees.ecritures);
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+          acceptes: donnees.acceptes);
     expect(partie.proposer('etau'), Resultat.trouve);
     final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
     expect([for (final c in mot.cases) partie.lettres[c]],
         ['é', 't', 'a', 'u']);
     expect(partie.proposer('etau'), Resultat.dejaTrouve);
-    expect(partie.proposer('zzz'), Resultat.horsGrille);
+    expect(partie.proposer(motInconnu(partie.grille, donnees)),
+        Resultat.inconnu);
   });
 
   test('l\'accent reste au croisement, quel que soit l\'ordre', () {
     for (final grille in donnees.grilles) {
       final partie = Partie(grille, donnees.ecritures,
+          acceptes: donnees.acceptes,
           trouves: [for (final m in grille.mots) m.cle]);
       final lettres = partie.lettres;
       for (final mot in grille.mots) {
@@ -54,9 +57,40 @@ void main() {
     }
   });
 
+  test('la liste large embarquée contient tous les mots des grilles', () {
+    for (final grille in donnees.grilles) {
+      for (final mot in grille.mots) {
+        expect(donnees.acceptes, contains(mot.cle));
+      }
+    }
+  });
+
+  test('un vrai mot hors grille compte en bonus, une seule fois', () {
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+        acceptes: donnees.acceptes);
+    final mot = motBonus(partie.grille, donnees);
+    expect(partie.proposer(mot), Resultat.bonus);
+    expect(partie.bonus, {mot});
+    expect(partie.proposer(mot), Resultat.dejaBonus);
+    expect(partie.bonus, hasLength(1));
+    expect(partie.trouves, isEmpty);
+  });
+
+  test('un mot inconnu ne change rien', () {
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+        acceptes: donnees.acceptes)
+      ..proposer('etau')
+      ..proposer(motBonus(donnees.grilles[1], donnees));
+    final avant = partie.etat;
+    expect(partie.proposer(motInconnu(partie.grille, donnees)),
+        Resultat.inconnu);
+    expect(partie.etat, avant);
+  });
+
   test('tous les mots trouvés terminent la partie', () {
     for (final grille in donnees.grilles) {
-      final partie = Partie(grille, donnees.ecritures);
+      final partie = Partie(grille, donnees.ecritures,
+          acceptes: donnees.acceptes);
       expect(partie.terminee, isFalse);
       for (final mot in grille.mots) {
         partie.proposer(mot.cle);
@@ -67,9 +101,14 @@ void main() {
 
   test('une partie enregistrée se reprend à l\'identique', () {
     final grille = donnees.grilles[1];
-    final partie = Partie(grille, donnees.ecritures)..proposer('bateau');
-    final reprise =
-        Partie.reprendre(grille, donnees.ecritures, partie.etat);
+    final partie = Partie(grille, donnees.ecritures,
+        acceptes: donnees.acceptes)
+      ..proposer('bateau')
+      ..proposer(motBonus(grille, donnees));
+    final reprise = Partie.reprendre(grille, donnees.ecritures, partie.etat,
+        acceptes: donnees.acceptes);
+    expect(reprise.bonus, partie.bonus);
+    expect(reprise.proposer(partie.bonus.single), Resultat.dejaBonus);
     expect(reprise.trouves, partie.trouves);
     expect(reprise.lettres, partie.lettres);
   });

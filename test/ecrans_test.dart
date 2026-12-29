@@ -65,7 +65,8 @@ void main() {
 
   testWidgets('glisser sur les lettres écrit le mot en cours', (tester) async {
     telephone(tester, const Size(360, 720));
-    final partie = Partie(donnees.grilles[1], donnees.ecritures);
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+          acceptes: donnees.acceptes);
     await ouvrir(tester, partie);
     final doigt = await glisser(tester, partie, 'eta');
     expect(enCours(tester), 'ETA');
@@ -76,14 +77,16 @@ void main() {
     expect(enCours(tester), 'ET');
     await doigt.up();
     await tester.pump();
-    expect(enCours(tester), '');
+    // Le mot en cours laisse la place à la réponse.
+    expect(find.text('ET'), findsNothing);
     expect(partie.trouves, isEmpty);
   });
 
   testWidgets('un mot de la grille s\'inscrit avec ses accents',
       (tester) async {
     telephone(tester, const Size(360, 720));
-    final partie = Partie(donnees.grilles[1], donnees.ecritures);
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+          acceptes: donnees.acceptes);
     await ouvrir(tester, partie);
     final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
     expect(dansLaCase(tester, mot.cases.first), isNull);
@@ -92,9 +95,52 @@ void main() {
         ['É', 'T', 'A', 'U']);
   });
 
+  String compteur(WidgetTester tester) => tester
+      .widget<Text>(find.byKey(const ValueKey('compteur-bonus')))
+      .data!;
+
+  testWidgets('un vrai mot hors grille fait monter le compteur, une seule fois',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+        acceptes: donnees.acceptes);
+    await ouvrir(tester, partie);
+    expect(compteur(tester), 'Mots bonus : 0');
+    final mot = motBonus(partie.grille, donnees);
+    await jouer(tester, partie, mot);
+    expect(compteur(tester), 'Mots bonus : 1');
+    expect(find.text('Bravo, un mot bonus !'), findsOneWidget);
+    await jouer(tester, partie, mot);
+    expect(compteur(tester), 'Mots bonus : 1');
+    expect(find.text('Ce mot bonus est déjà compté.'), findsOneWidget);
+  });
+
+  testWidgets('un mot inconnu : message doux et rien n\'est perdu',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+        acceptes: donnees.acceptes);
+    await ouvrir(tester, partie);
+    await jouer(tester, partie, 'etau');
+    await jouer(tester, partie, motBonus(partie.grille, donnees));
+    final trouves = partie.trouves;
+    final lettres = partie.lettres;
+    await jouer(tester, partie, motInconnu(partie.grille, donnees));
+    expect(find.text('Je ne connais pas ce mot.'), findsOneWidget);
+    expect(compteur(tester), 'Mots bonus : 1');
+    expect(partie.trouves, trouves);
+    expect(partie.lettres, lettres);
+    // Le message s'efface dès qu'on reprend la roue.
+    final doigt = await glisser(tester, partie, 'eta');
+    expect(find.byKey(const ValueKey('message')), findsNothing);
+    expect(enCours(tester), 'ETA');
+    await doigt.up();
+  });
+
   testWidgets('la grille complète affiche l\'écran de fin', (tester) async {
     telephone(tester, const Size(360, 720));
-    final partie = Partie(donnees.grilles[1], donnees.ecritures);
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+          acceptes: donnees.acceptes);
     await ouvrir(tester, partie);
     for (final mot in partie.grille.mots) {
       expect(find.text('Bravo !'), findsNothing);
@@ -112,7 +158,8 @@ void main() {
     // La plus haute et large des grilles, avec la roue la plus remplie.
     final grande = donnees.grilles.firstWhere(
         (g) => g.largeur == 9 && g.hauteur == 10 && g.roue.length == 7);
-    final partie = Partie(grande, donnees.ecritures);
+    final partie = Partie(grande, donnees.ecritures,
+          acceptes: donnees.acceptes);
     await ouvrir(tester, partie);
     const ecran = Rect.fromLTWH(0, 0, 320, 540);
     final jetons = <Rect>[
@@ -135,6 +182,9 @@ void main() {
         expect(carreau.width, greaterThan(20));
       }
     }
+    // Les messages et le compteur aussi.
+    await jouer(tester, partie, motInconnu(grande, donnees));
+    await jouer(tester, partie, motBonus(grande, donnees));
     await jouer(tester, partie, grande.mots.first.cle);
     expect(tester.takeException(), isNull);
     // L'écran de fin aussi.

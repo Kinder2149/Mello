@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 4 : mots bonus et mot inconnu
+
+**Type** : Fonctionnalité
+
+**Résumé** : La liste large des mots acceptés est embarquée dans l'application. Un vrai mot hors grille fait monter le compteur de bonus, une seule fois ; un mot inconnu affiche un message doux, sans rien perdre. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 4.
+
+---
+
 ## 2026-12-29 — Étape 3 : jouer une grille
 
 **Type** : Fonctionnalité
