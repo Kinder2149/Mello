@@ -31,6 +31,13 @@ void main() {
         Application(donnees: Future<Donnees>.value(donnees)),
       );
       await tester.pumpAndSettle();
+      // La partie gardée se lit sur l'appareil sans qu'aucune image ne soit
+      // demandée : pumpAndSettle ne l'attend pas.
+      for (var essai = 0;
+          essai < 100 && find.byKey(const ValueKey('jouer')).evaluate().isEmpty;
+          essai++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await appuyer('jouer');
     }
 
