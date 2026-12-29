@@ -86,3 +86,7 @@ La `cle` est la forme de la roue : minuscules, sans accent, `œ` en `oe`, `æ` e
 - Écritures accentuées : les lignes de `mots_exiges.tsv` ayant cette `cle` (parfois plusieurs, à montrer toutes) ; définitions : `definitions.tsv` par écriture.
 
 Page de relecture : `docs/grilles.html` (10 grilles de chaque niveau, réparties de la première à la dernière).
+
+## Signature de l'application (une seule fois)
+
+Kinder lance, dans son terminal Windows : `powershell -ExecutionPolicy Bypass -File outils\creer_cle.ps1`. Le script crée la clé dans `V:\DEV\keys\mello.jks`, écrit `android/key.properties` (ignoré par git) et ne remplace jamais une clé existante. Sans clé, la version « release » ne se fait pas (message clair) ; la version de développement marche.

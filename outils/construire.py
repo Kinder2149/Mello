@@ -280,7 +280,7 @@ def page(docs, exiges, formes, defs):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mots du Large : les mots du jeu</title>
+<title>Mello : les mots du jeu</title>
 <style>
 body {{ font: 18px/1.5 sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #12303f; background: #fdfaf2; }}
 ul {{ columns: 4 8rem; }}

@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 9 : page « Sources », nom affiché et signature
+
+**Type** : Fonctionnalité
+
+**Résumé** : Bouton « Sources » sous « Jouer » ouvrant une page défilable qui cite Lexique 4, le Wiktionnaire (kaikki.org) et la licence CC BY-SA 4.0. Nom « Mello » sur l'application (libellé Android) et dans les titres, la mention de source et les pages de relecture ; dossier et noms internes inchangés. Réglage de la signature : `outils/creer_cle.ps1` crée la clé une fois (Kinder le lance) ; sans clé, la version « release » s'arrête avec un message clair. Marine de l'accueil réduite pour tenir avec le texte agrandi. Tests verts (41), `flutter analyze` propre, capture `docs/captures/sources.png` regardée ; le script n'a pas été lancé.
+
+**Déclencheur** : mission « Première version », étape 9.
+
+---
+
 ## 2026-12-29 — Étape 8 : habillage bord de mer
 
 **Type** : Fonctionnalité

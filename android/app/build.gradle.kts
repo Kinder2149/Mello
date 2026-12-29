@@ -4,6 +4,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Signature de la version « release » : android/key.properties (jamais versionné).
+// Créé par outils/creer_cle.ps1. Sans lui, la version « release » ne se fait pas.
+val clesFichier = rootProject.file("key.properties")
+val cles = java.util.Properties().apply {
+    if (clesFichier.exists()) clesFichier.inputStream().use { load(it) }
+}
+
 android {
     namespace = "fr.motsdularge.jeu"
     compileSdk = flutter.compileSdkVersion
@@ -29,12 +36,32 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            if (clesFichier.exists()) {
+                keyAlias = cles.getProperty("keyAlias")
+                keyPassword = cles.getProperty("keyPassword")
+                storeFile = file(cles.getProperty("storeFile"))
+                storePassword = cles.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// Pas de signature de secours : la version « release » s'arrête avec un message clair.
+gradle.taskGraph.whenReady {
+    val demandeRelease = allTasks.any { it.name.contains("Release") }
+    if (demandeRelease && !clesFichier.exists()) {
+        throw GradleException(
+            "Pas de clé de signature : la version « release » ne se fait pas. " +
+                "Lancer outils\\creer_cle.ps1 une fois (voir outils/README.md), puis relancer."
+        )
     }
 }
 

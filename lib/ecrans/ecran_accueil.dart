@@ -7,9 +7,14 @@ import 'dessins.dart';
 
 /// Le nom du jeu et un seul bouton.
 class EcranAccueil extends StatelessWidget {
-  const EcranAccueil({super.key, required this.surJouer});
+  const EcranAccueil({
+    super.key,
+    required this.surJouer,
+    required this.surSources,
+  });
 
   final VoidCallback surJouer;
+  final VoidCallback surSources;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +34,7 @@ class EcranAccueil extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             SizedBox(
-              height: min(260, place.maxHeight * 0.4),
+              height: min(260, place.maxHeight * 0.3),
               child: const CustomPaint(painter: Marine()),
             ),
             const Spacer(),
@@ -39,6 +44,14 @@ class EcranAccueil extends StatelessWidget {
               action: surJouer,
               hauteur: 80,
               police: 32,
+            ),
+            const SizedBox(height: 16),
+            BoutonLarge(
+              'Sources',
+              key: const ValueKey('sources'),
+              action: surSources,
+              hauteur: 56,
+              police: 22,
             ),
             const Spacer(),
           ],

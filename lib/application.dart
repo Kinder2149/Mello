@@ -6,6 +6,7 @@ import 'ecrans/couleurs.dart';
 import 'ecrans/dessins.dart';
 import 'ecrans/ecran_accueil.dart';
 import 'ecrans/ecran_jeu.dart';
+import 'ecrans/ecran_sources.dart';
 import 'logique/partie.dart';
 
 class Application extends StatelessWidget {
@@ -88,7 +89,10 @@ class _JeuState extends State<_Jeu> {
     final partie = _partie;
     if (partie == null) return const SizedBox.expand();
     if (_accueil) {
-      return EcranAccueil(surJouer: () => setState(() => _accueil = false));
+      return EcranAccueil(
+        surJouer: () => setState(() => _accueil = false),
+        surSources: () => ouvrirSources(context),
+      );
     }
     return EcranJeu(
       partie: partie,

@@ -131,6 +131,9 @@ void main() {
       greaterThanOrEqualTo(56),
     );
     await vue('accueil');
+    await appuyer(tester, 'sources');
+    await vue('sources');
+    await appuyer(tester, 'retour');
     await appuyer(tester, 'jouer');
 
     for (final cle in [

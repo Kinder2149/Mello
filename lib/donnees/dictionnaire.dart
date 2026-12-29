@@ -11,7 +11,7 @@ class Fiche {
   final bool ecrite;
 
   String get source => ecrite
-      ? 'Source : texte écrit pour Mots du Large, licence CC BY-SA 4.0'
+      ? 'Source : texte écrit pour Mello, licence CC BY-SA 4.0'
       : 'Source : Wiktionnaire (fr.wiktionary.org), licence CC BY-SA 4.0';
 }
 
