@@ -1,0 +1,15 @@
+# Signature : secrets, jamais versionnés
+*.jks
+*.keystore
+key.properties
+# Sources téléchargées
+*.jsonl.gz
+*.zip
+# Générés
+build/
+.dart_tool/
+graphify-out/
+__pycache__/
+.idea/
+*.iml
+.claude/
