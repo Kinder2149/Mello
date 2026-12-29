@@ -14,11 +14,11 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 5/10 — Les trois aides — S — En cours
+ÉTAPE : 6/10 — Définitions — S — En cours
 REPRISE
-  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 4 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, mots bonus et mot inconnu, `flutter analyze` propre et `flutter test` 16/16, jamais essayé sur appareil)
-  Reste : étapes 5 à 10 ; à noter aussi en clôture : des suites comme « zzz », présentes dans la liste large, comptent en bonus ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. À noter en clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; définitions pas encore embarquées (étape 6) ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md)
-  Prochaine action : en mère du chantier (V:\DEV\METHODO\3_CHANTIER.md), confier l'étape 5 à executant-sonnet au format R14, critère 5 de la section 9
+  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 5 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, mots bonus et mot inconnu, les trois aides, `flutter analyze` propre et `flutter test` 24/24, jamais essayé sur appareil)
+  Reste : étapes 6 à 10 ; à l'étape 8 : sur petit écran et grande grille, cases d'environ 20 points (difficiles à viser pour « Une case »), texte « Mélanger » réduit, compteur « Bonus » dans un coin de la roue ; à noter aussi en clôture : des suites comme « zzz », présentes dans la liste large, comptent en bonus ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. À noter en clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; définitions pas encore embarquées (étape 6) ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md)
+  Prochaine action : en mère du chantier (V:\DEV\METHODO\3_CHANTIER.md), confier l'étape 6 à executant-sonnet au format R14, critère 6 de la section 9
   Branche : mission/premiere-version, dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; Kinder prévenu, ne rien créer sans sa demande)
   Date : 2026-12-29
 SERVICES : section 2
