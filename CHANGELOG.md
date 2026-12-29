@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Vérification finale de la première version
+
+**Type** : Clôture
+
+**Résumé** : Une session neuve a vérifié les dix critères : huit réussis, aucun échec ; la lisibilité (F9) et l’installation sur un vrai téléphone (F10) restent à constater par Kinder. Quatre défauts visuels non bloquants sont notés, dont des textes coupés sans signe qu’on peut faire défiler.
+
+**Déclencheur** : mission « Première version », clôture.
+
+---
+
 ## 2026-12-29 — Étape 10 : banc d'essai et fichier d'installation
 
 **Type** : Fonctionnalité

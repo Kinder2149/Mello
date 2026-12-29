@@ -14,12 +14,12 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 10/10 — Clôture — S — En cours
+ÉTAPE : 10/10 — Clôture — S — Vérification finale réussie, fusion à accorder
 REPRISE
-  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 9 closes, clé de signature créée par Kinder (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, bonus et mot inconnu, trois aides, définitions ; `flutter analyze` propre et `flutter test` 41/41, jamais essayé sur appareil)
-  Reste : étape 10 ; à noter pour la clôture : formule de citation propre à Lexique 4 non reprise sur la page « Sources » ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. Étape 8, à noter pour la clôture : cases d’environ 22 points en jeu normal sur la plus grande grille (« Une case » les agrandit), texte des boutons plafonné quand Android agrandit le texte, mot bonus « MADE » à la définition peu utile. Étape 9 : la page « Sources » reprend la mention « texte écrit pour Mots du Large, CC BY-SA 4.0 » des définitions rédigées par l'IA (accord de Kinder demandé au relais, non bloquant). Clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; suites comme « zzz » comptées en bonus ; formes bonus conjuguées ou plurielles sans définition ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md) ; réglages du poste à resynchroniser (V:\DEV\CLAUDE_CONFIG\installer_poste.ps1, proposé à Kinder)
-  Prochaine action : étape 10, clôture (V:\DEV\METHODO\3_CHANTIER.md §5), critère 10 de la section 9 (executant-sonnet), puis vérification finale par l’agent verificateur ; aucune IA ne lit la clé ni android/key.properties
-  Branche : mission/premiere-version, dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; Kinder prévenu, ne rien créer sans sa demande)
+  Fait : étapes 1 à 10 closes ; banc vert sur émulateur ; fichier d’installation signé (build\app\outputs\flutter-apk\app-release.apk) ; vérification finale : F1 à F8 réussis, F9 et F10 à constater par Kinder sur un vrai téléphone
+  Reste : accord écrit de fusion, puis test et validation écrite de Kinder. Retouches possibles (non bloquantes) : textes coupés sans signe qu’on peut faire défiler (Sources, définition, bonus) ; hiérarchie en texte doublé ; « Jouer » et « Sources » de même couleur ; lettres de grille petites sur petit écran. À noter : environ 1 définition sur 10 imparfaite ; injure à sens courant acceptée en bonus ; « zzz » compté en bonus ; bonus conjugués ou pluriels sans définition ; « MADE » peu utile ; formule de citation propre à Lexique 4 non reprise. Proposer /graphify et V:\DEV\CLAUDE_CONFIG\installer_poste.ps1
+  Prochaine action : obtenir l’accord de fusion de mission/premiere-version dans main, puis passer « En attente de ton test » ; aucune IA ne lit la clé ni android/key.properties
+  Branche : mission/premiere-version, dépôt local sans copie en ligne (ni envoi ni statut_github.py ; ne rien créer sans demande de Kinder)
   Date : 2026-12-29
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -80,7 +80,7 @@ Mots_du_Large/
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables**
-- aucune
+- aucune (la première version attend le test de Kinder)
 
 **🚧 En cours**
 - Première version (plan en section 9)
@@ -147,9 +147,9 @@ Mots_du_Large/
 
 ## 8. SESSION EN COURS
 
-**Graphify :** absent, projet sans code. À proposer à la fin de la première mission.
-**Objectif de la session :** phases 1 à 4 (réflexion, figeage, plan).
-**Résultat fin de session :** projet figé, plan validé par Kinder (« Je valide »), chantier prêt à partir.
+**Graphify :** absent. À proposer (Kinder décide).
+**Objectif de la session :** phases 5 et 6, étapes 7 à 10 et clôture.
+**Résultat fin de session :** fichier d’installation produit, vérification finale réussie (F9 et F10 à constater par Kinder), fusion à accorder.
 
 ---
 
