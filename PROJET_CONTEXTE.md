@@ -14,12 +14,12 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 2/10 — Fabrication des 500 grilles — S — En attente de la relecture de Kinder
+ÉTAPE : 3/10 — Jouer une grille — S — En cours
 REPRISE
-  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; étape 1 close (mots et définitions) ; étape 2 faite (500 grilles, contrôle vert)
-  Reste : relecture des 30 grilles, puis étapes 3 à 10
-  Prochaine action : retour de Kinder sur docs/grilles.html (mots ou définitions douteux), retrait par outils/refabriquer.py, puis étape 3 ; pas d'étape 3 avant ce retour
-  À signaler à la clôture : environ 1 définition sur 10 encore imparfaite (à demander à Kinder avec la relecture)
+  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; étape 1 close (mots et définitions) ; étape 2 close (500 grilles ; les 30 relues par Kinder : « Rien ne me gêne »)
+  Reste : étapes 3 à 10
+  Prochaine action : bilan de l'étape 3, puis étape 4
+  À signaler à la clôture : environ 1 définition sur 10 encore imparfaite (accepté à la relecture) ; une injure qui a aussi un sens courant reste acceptée en bonus
   Branche : mission/premiere-version, dépôt local sans copie en ligne
   Date : 2026-12-29
 SERVICES : section 2
