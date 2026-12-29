@@ -13,7 +13,7 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : aucune
+MISSION : Version famille — Cadrage
 REPRISE
   Fait : phases 1 et 2 de la mission « Version famille », plan et critères écrits en section 9, dossier assets/photos créé
   Reste : validation du plan par Kinder ; puis mise à jour des sections 4, 5 et 6, statut « Plan prêt » et prompt de chantier
