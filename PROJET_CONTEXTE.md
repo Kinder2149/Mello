@@ -13,11 +13,11 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : Version famille — Cadrage
+MISSION : Version famille — Plan prêt
 REPRISE
-  Fait : phases 1 et 2 de la mission « Version famille », plan et critères écrits en section 9, dossier assets/photos créé
-  Reste : validation du plan par Kinder ; puis mise à jour des sections 4, 5 et 6, statut « Plan prêt » et prompt de chantier
-  Prochaine action : demander à Kinder le « je valide » du plan de la section 9 ; critère : validation écrite
+  Fait : plan et critères de la mission « Version famille » validés par écrit par Kinder le 2026-12-30 ; maquette validée dans docs/maquette_version_famille.html
+  Reste : renommage du dossier par Kinder, puis les 9 étapes de la section 9
+  Prochaine action : ouvrir le chantier dans une conversation neuve, dossier déjà renommé Mello, et lancer l’étape 1 ; critère : celui de l’étape 1
   Branche : mission/version-famille, dépôt local Mots_du_Large sans copie en ligne (ne rien créer sans demande de Kinder)
   Date : 2026-12-30
 SERVICES : section 2
@@ -86,7 +86,7 @@ Mots_du_Large/
 - Jeu de lettres hors ligne : 500 grilles, mots bonus, trois aides, définitions, progression gardée, page « Sources »
 
 **🚧 En cours**
-- aucune
+- Version famille : chemin de niveaux, étoiles, photos de famille, style (plan en section 9)
 
 **❌ Bugs connus**
 - aucun
@@ -94,7 +94,7 @@ Mots_du_Large/
 **🔒 Hors scope** (ne jamais implémenter sans décision explicite)
 - Publicités, vidéos, sondages, achats, pièces
 - Tournois, ligues, équipes
-- Puzzle du jour, collection d'images, badges
+- Puzzle du jour, collection d'images, badges (exception : photos de famille en fond des niveaux 10, 20, 30..., version famille seulement)
 - Compte, connexion internet, envoi de données
 - Réglage de difficulté
 - Publication sur le Play Store, version iPhone
@@ -105,6 +105,9 @@ Mots_du_Large/
 
 - **Mots exigés dans une grille** : mots courants de 3 à 7 lettres, sous leur forme de base (nom au singulier, adjectif au masculin singulier, verbe à l'infinitif), avec une définition. Jamais de nom propre, de sigle, de mot grossier ou injurieux, ni de verbe conjugué.
 - **Mots acceptés en bonus** : liste large, formes conjuguées, féminins et pluriels compris. Un mot bonus ne compte qu'une fois par grille.
+- **Étoiles** : note du niveau, 3 au départ ; « Lettre » et « Case » en retirent une chacune, jamais sous 0, et restent possibles à 0 ; « Mélanger » est gratuit. Meilleur score gardé.
+- **Niveaux** : finir ou passer un niveau ouvre le suivant ; un niveau ouvert reste toujours jouable.
+- **Photos de famille** : dans `assets/photos/`, jamais versionnées, jamais décrites ni envoyées ailleurs, absentes de toute version publique.
 - **Mot inconnu** : message doux, aucune pénalité.
 - **Accents** : la roue est sans accent. Un mot trouvé s'affiche avec ses accents ; si plusieurs mots correspondent (pêche, péché), la définition les montre tous.
 - **Difficulté en vagues** : par série de 10 grilles, 2 faciles (roue de 5 lettres), 6 moyennes (6 lettres), 2 corsées (7 lettres, mots plus rares), jamais deux corsées à la suite. La rareté des mots monte légèrement toutes les 100 grilles.
@@ -134,6 +137,13 @@ Mots_du_Large/
 | 2026-12-29 | Paquet `shared_preferences` autorisé, seul paquet ajouté | Garder la progression sur le téléphone |
 | 2026-12-29 | Sources : Lexique 4 et Wiktionnaire (kaikki.org), citées dans une page « Sources » | Licence CC BY-SA 4.0 |
 | 2026-12-29 | Nom officiel « Mello », partout où un nom se voit ; dossier et noms internes inchangés ; univers bord de mer conservé | Choix de Kinder, remplace le nom « Mots du Large » de la décision du même jour |
+| 2026-12-30 | Le dossier du projet s'appelle `Mello` ; le nom interne du code et l'identifiant Android ne changent pas | Choix de Kinder, remplace « dossier et noms internes inchangés » de la décision du 2026-12-29 |
+| 2026-12-30 | Aides toujours illimitées et sans pièces ; « Lettre » et « Case » retirent chacune une étoile de la note du niveau | Choix de Kinder, remplace « Trois aides gratuites et illimitées » de la décision du 2026-12-29 |
+| 2026-12-30 | Étoiles : une note de 0 à 3 par niveau, aucune réserve à dépenser ; niveau rejouable, meilleur score gardé | Donner envie sans bloquer |
+| 2026-12-30 | « Jouer » mène à un chemin de niveaux ; un niveau peut être passé et repris plus tard | Jamais bloquée |
+| 2026-12-30 | Niveaux 10, 20, 30... : photo de famille en fond, puis en plein écran à la fin ; version famille seulement | Testeuse : la grand-mère de Kinder |
+| 2026-12-30 | La progression repart de zéro avec la version famille | Seul Kinder a testé |
+| 2026-12-30 | Direction visuelle : maquette `docs/maquette_version_famille.html` | Validée par Kinder |
 
 ---
 
@@ -151,21 +161,21 @@ Mots_du_Large/
 ## 8. SESSION EN COURS
 
 **Graphify :** absent. À proposer (Kinder décide).
-**Objectif de la session :** clôture de la première version.
-**Résultat fin de session :** mission close, validée par Kinder après son test.
+**Objectif de la session :** réflexion de la version famille.
+**Résultat fin de session :** plan et critères validés par Kinder, mission « Plan prêt ».
 
 ---
 
 ## 9. PLAN
 
-### Mission « Version famille » — PROPOSÉ, à valider par Kinder
+### Mission « Version famille » — plan et critères validés par Kinder le 2026-12-30
 
 > 9 étapes : 1 Haiku, 8 Sonnet, 0 Opus. Preuve N1 à chaque étape ; N3 une seule fois, à la clôture.
 > La part Haiku est sous le tiers visé : presque toutes les étapes créent un écran ou une règle de jeu.
 > Points d'intervention de Kinder, seuls arrêts prévus : renommer le dossier avant l'étape 1 ; relire 60 définitions à la fin de l'étape 2 ; déposer les photos dans `assets/photos/` avant la clôture.
-> Contexte et constats : `docs/reflexion_version_famille.md`.
+> Contexte et constats : `docs/reflexion_version_famille.md`. Maquette : `docs/maquette_version_famille.html`.
 
-**Règles du jeu proposées**
+**Règles du jeu**
 
 - **Étoiles** : une note par niveau, sans réserve. Un niveau part de 3 étoiles ; chaque « Lettre » ou « Case » utilisée en retire une, jamais sous 0. À 0, les aides marchent encore. « Mélanger » est gratuit. Les mots bonus ne changent pas les étoiles.
 - **Rejouer** : le niveau repart vide avec 3 étoiles ; le meilleur score est gardé.
@@ -213,8 +223,6 @@ Mots_du_Large/
 | F7 | Au niveau 2, « tua » est compté en bonus et s'explique par « tuer » |
 | F8 | Accueil, chemin, jeu, fin, définitions et Sources ont le même style, lisible avec le texte agrandi |
 | F9 | Fermer puis rouvrir garde les étoiles et le niveau actuel |
-
-**Décisions figées à mettre à jour à la validation** : « dossier et noms internes inchangés » (le dossier devient `Mello`) ; « trois aides gratuites et illimitées » (illimitées, mais « Lettre » et « Case » coûtent une étoile de note). Hors scope précisé : photos de famille admises en fond des niveaux spéciaux, version famille seulement ; publication toujours hors scope.
 
 ---
 

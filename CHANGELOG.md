@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Plan de la version famille validé
+
+**Type** : Décision
+
+**Résumé** : Kinder a validé par écrit le plan, ses critères et la maquette de la mission « Version famille » : chemin de niveaux, étoiles, niveaux passés, photos de famille, définitions des mots bonus et style. Deux décisions figées sont remplacées : le nom du dossier et la gratuité des aides (section 6 de la fiche). Le dossier `assets/photos/` est créé, son contenu reste hors du dépôt.
+
+**Déclencheur** : demande de Kinder, réflexion du 2026-12-30.
+
+---
+
 ## 2026-12-30 — Première version close
 
 **Type** : Clôture
