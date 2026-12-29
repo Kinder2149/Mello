@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 3 : jouer une grille
+
+**Type** : Fonctionnalité
+
+**Résumé** : Application Android créée (aucun paquet ajouté, widgets de base de Flutter). On glisse le doigt sur la roue, le mot trouvé s'inscrit dans la grille avec ses accents, et la grille complète affiche un écran de fin. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 3.
+
+---
+
 ## 2026-12-29 — Étape 2 : les 500 grilles
 
 **Type** : Fonctionnalité

@@ -13,3 +13,7 @@ __pycache__/
 .idea/
 *.iml
 .claude/
+# Flutter
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/

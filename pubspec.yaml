@@ -1,0 +1,24 @@
+name: mots_du_large
+description: "Jeu de lettres sans publicité : roue de lettres et grille croisée."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+# Aucun paquet extérieur (seul shared_preferences est autorisé, plus tard).
+# L'application n'utilise que les widgets de base de Flutter.
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: false
+  # Seuls les fichiers lus par l'application sont embarqués.
+  assets:
+    - assets/grilles.tsv
+    - assets/mots_exiges.tsv
