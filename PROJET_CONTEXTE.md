@@ -14,11 +14,12 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 1/10 — Base de mots et définitions — S — En cours
+ÉTAPE : 2/10 — Fabrication des 500 grilles — S — En cours
 REPRISE
-  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; chantier démarré
-  Reste : les 10 étapes du plan, dans l'ordre
-  Prochaine action : lire le bilan de l'étape 1 (executant-sonnet, critère 1 de la section 9), puis étape 2
+  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9) ; étape 1 close (mots et définitions)
+  Reste : étapes 2 à 10
+  Prochaine action : bilan de l'étape 2, puis relecture des 30 grilles (docs/grilles.html) par Kinder ; pas d'étape 3 avant son retour
+  À signaler à la clôture : environ 1 définition sur 10 encore imparfaite (à demander à Kinder avec la relecture)
   Branche : mission/premiere-version, dépôt local sans copie en ligne
   Date : 2026-12-29
 SERVICES : section 2
