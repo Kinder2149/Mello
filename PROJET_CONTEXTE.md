@@ -15,10 +15,10 @@
 STATUT DU PROJET : Actif
 MISSION : aucune
 REPRISE
-  Fait : première version validée par écrit par Kinder après son test (2026-12-30) ; détail dans archive/premiere_version.md
-  Reste : rien d’obligatoire ; retouches possibles en idées parquées
-  Prochaine action : À trancher par Kinder : ouvrir une nouvelle mission (retouches ou autre) ou s’arrêter là
-  Branche : main, dépôt local sans copie en ligne (ne rien créer sans demande de Kinder)
+  Fait : phase 1 (débroussaillage) de la mission « Version famille » (chemin de niveaux, étoiles, photos, style, définitions) ; tout est dans docs/reflexion_version_famille.md
+  Reste : phase 2, trancher les indécidés un par un et les contradictions avec la section 6 ; phase 3, figeage ; phase 4, plan et critères ; renommage du dossier en Mello, hors session ouverte dedans
+  Prochaine action : lire docs/reflexion_version_famille.md, puis poser à Kinder la question restée sans réponse : « Les étoiles servent-elles seulement de note au niveau, sans réserve à dépenser ? » ; critère : réponse notée dans ce fichier
+  Branche : mission/version-famille, dépôt local Mots_du_Large sans copie en ligne (ne rien créer sans demande de Kinder)
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
