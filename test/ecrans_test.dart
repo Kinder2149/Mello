@@ -105,13 +105,13 @@ void main() {
     final partie = Partie(donnees.grilles[1], donnees.ecritures,
         acceptes: donnees.acceptes);
     await ouvrir(tester, partie);
-    expect(compteur(tester), 'Mots bonus : 0');
+    expect(compteur(tester), 'Bonus\n0');
     final mot = motBonus(partie.grille, donnees);
     await jouer(tester, partie, mot);
-    expect(compteur(tester), 'Mots bonus : 1');
+    expect(compteur(tester), 'Bonus\n1');
     expect(find.text('Bravo, un mot bonus !'), findsOneWidget);
     await jouer(tester, partie, mot);
-    expect(compteur(tester), 'Mots bonus : 1');
+    expect(compteur(tester), 'Bonus\n1');
     expect(find.text('Ce mot bonus est déjà compté.'), findsOneWidget);
   });
 
@@ -127,7 +127,7 @@ void main() {
     final lettres = partie.lettres;
     await jouer(tester, partie, motInconnu(partie.grille, donnees));
     expect(find.text('Je ne connais pas ce mot.'), findsOneWidget);
-    expect(compteur(tester), 'Mots bonus : 1');
+    expect(compteur(tester), 'Bonus\n1');
     expect(partie.trouves, trouves);
     expect(partie.lettres, lettres);
     // Le message s'efface dès qu'on reprend la roue.
@@ -151,6 +151,122 @@ void main() {
     expect(find.text('Bravo !'), findsOneWidget);
     expect(find.text('La grille 2 est terminée.'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  Future<void> toucher(WidgetTester tester, String aide) async {
+    await tester.tap(find.byKey(ValueKey('aide-$aide')));
+    await tester.pump();
+  }
+
+  Future<void> toucherCase(WidgetTester tester, Case c) async {
+    await tester.tap(find.byKey(ValueKey('case-${c.colonne}-${c.ligne}')));
+    await tester.pump();
+  }
+
+  Partie nouvelle([int i = 1]) => Partie(donnees.grilles[i], donnees.ecritures,
+      acceptes: donnees.acceptes);
+
+  Set<Case> casesDe(Partie partie) =>
+      {for (final m in partie.grille.mots) ...m.cases};
+
+  String roueAffichee(WidgetTester tester, Partie partie) => [
+        for (var i = 0; i < partie.grille.roue.length; i++)
+          tester
+              .widget<Text>(find.descendant(
+                  of: find.byKey(ValueKey('roue-$i')),
+                  matching: find.byType(Text)))
+              .data!
+              .toLowerCase(),
+      ].join();
+
+  testWidgets('« Mélanger » change l\'ordre des lettres, sans limite',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    var avant = roueAffichee(tester, partie);
+    expect(avant, partie.grille.roue);
+    String triees(String s) => (s.split('')..sort()).join();
+    for (var n = 0; n < 30; n++) {
+      await toucher(tester, 'melanger');
+      final apres = roueAffichee(tester, partie);
+      expect(apres, isNot(avant));
+      expect(triees(apres), triees(avant));
+      avant = apres;
+    }
+    expect(partie.lettres, isEmpty);
+  });
+
+  testWidgets('« Une lettre » découvre une case à chaque appui, jusqu\'à la fin',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    var n = 0;
+    while (!partie.terminee) {
+      await toucher(tester, 'une-lettre');
+      n++;
+      expect(partie.lettres, hasLength(n));
+    }
+    expect(n, casesDe(partie).length);
+    expect(partie.trouves, {for (final m in partie.grille.mots) m.cle});
+    expect(find.text('Bravo !'), findsOneWidget);
+    expect(find.text('La grille 2 est terminée.'), findsOneWidget);
+  });
+
+  testWidgets('« Une case » découvre la case touchée', (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
+    // Sans « Une case », toucher la grille ne fait rien.
+    await toucherCase(tester, mot.cases.first);
+    expect(partie.lettres, isEmpty);
+    await toucher(tester, 'une-case');
+    expect(find.text('Touchez une case.'), findsOneWidget);
+    expect(find.text('Annuler'), findsOneWidget);
+    await toucherCase(tester, mot.cases.first);
+    expect(partie.revelees, {mot.cases.first});
+    expect(dansLaCase(tester, mot.cases.first), 'É');
+    expect(find.text('Touchez une case.'), findsNothing);
+    expect(find.text('Annuler'), findsNothing);
+    // Une case déjà pleine ne consomme pas la demande.
+    await toucher(tester, 'une-case');
+    await toucherCase(tester, mot.cases.first);
+    expect(find.text('Annuler'), findsOneWidget);
+    await toucherCase(tester, mot.cases[1]);
+    expect(partie.revelees, hasLength(2));
+  });
+
+  testWidgets('« Une case » s\'annule sans rien découvrir', (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    final c = partie.grille.mots.first.cases.first;
+    await toucher(tester, 'une-case');
+    await toucher(tester, 'une-case');
+    expect(find.text('Touchez une case.'), findsNothing);
+    await toucherCase(tester, c);
+    expect(partie.lettres, isEmpty);
+    // Reprendre la roue annule aussi.
+    await toucher(tester, 'une-case');
+    await jouer(tester, partie, motInconnu(partie.grille, donnees));
+    expect(find.text('Annuler'), findsNothing);
+    await toucherCase(tester, c);
+    expect(partie.lettres, isEmpty);
+  });
+
+  testWidgets('une grille finie case par case affiche l\'écran de fin',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    for (final c in casesDe(partie)) {
+      await toucher(tester, 'une-case');
+      await toucherCase(tester, c);
+    }
+    expect(partie.terminee, isTrue);
+    expect(find.text('Bravo !'), findsOneWidget);
   });
 
   testWidgets('petit téléphone et texte agrandi : tout tient', (tester) async {
@@ -182,6 +298,24 @@ void main() {
         expect(carreau.width, greaterThan(20));
       }
     }
+    // Les aides : assez grandes, dans l'écran, sans rien recouvrir.
+    final compteurVu =
+        tester.getRect(find.byKey(const ValueKey('compteur-bonus')));
+    for (final jeton in jetons) {
+      expect(compteurVu.overlaps(jeton), isFalse);
+    }
+    for (final nom in ['melanger', 'une-lettre', 'une-case']) {
+      final bouton = tester.getRect(find.byKey(ValueKey('aide-$nom')));
+      expect(ecran.expandToInclude(bouton), ecran);
+      expect(bouton.width, greaterThanOrEqualTo(56));
+      expect(bouton.height, greaterThanOrEqualTo(56));
+      for (final jeton in jetons) {
+        expect(bouton.overlaps(jeton), isFalse);
+      }
+    }
+    await toucher(tester, 'une-case');
+    expect(tester.takeException(), isNull);
+    await toucher(tester, 'une-case');
     // Les messages et le compteur aussi.
     await jouer(tester, partie, motInconnu(grande, donnees));
     await jouer(tester, partie, motBonus(grande, donnees));

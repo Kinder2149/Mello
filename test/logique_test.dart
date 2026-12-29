@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mots_du_large/donnees/donnees.dart';
@@ -97,6 +99,48 @@ void main() {
       }
       expect(partie.terminee, isTrue);
     }
+  });
+
+  test('les aides finissent chacune des 500 grilles, accents compris', () {
+    for (final grille in donnees.grilles) {
+      final partie = Partie(grille, donnees.ecritures,
+          acceptes: donnees.acceptes);
+      final hasard = Random(grille.numero);
+      while (!partie.terminee) {
+        final avant = partie.lettres.length;
+        partie.revelerAuHasard(hasard);
+        expect(partie.lettres.length, avant + 1);
+      }
+      final parMots = Partie(grille, donnees.ecritures,
+          acceptes: donnees.acceptes,
+          trouves: [for (final m in grille.mots) m.cle]);
+      expect(partie.lettres, parMots.lettres);
+    }
+  });
+
+  test('un mot entièrement découvert par les aides est trouvé', () {
+    final partie = Partie(donnees.grilles[1], donnees.ecritures,
+        acceptes: donnees.acceptes);
+    final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
+    for (final c in mot.cases) {
+      expect(partie.trouves, isNot(contains('etau')));
+      expect(partie.reveler(c), isTrue);
+    }
+    expect(partie.trouves, contains('etau'));
+    expect(partie.reveler(mot.cases.first), isFalse);
+    expect(partie.reveler((colonne: -1, ligne: -1)), isFalse);
+    expect(partie.proposer('etau'), Resultat.dejaTrouve);
+  });
+
+  test('les cases découvertes se reprennent', () {
+    final grille = donnees.grilles[1];
+    final partie = Partie(grille, donnees.ecritures,
+        acceptes: donnees.acceptes)
+      ..reveler(grille.mots.first.cases.first);
+    final reprise = Partie.reprendre(grille, donnees.ecritures, partie.etat,
+        acceptes: donnees.acceptes);
+    expect(reprise.revelees, partie.revelees);
+    expect(reprise.lettres, partie.lettres);
   });
 
   test('une partie enregistrée se reprend à l\'identique', () {

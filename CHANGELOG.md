@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 5 : les trois aides
+
+**Type** : Fonctionnalité
+
+**Résumé** : Trois boutons gratuits et sans limite : « Mélanger » change l'ordre des lettres, « Une lettre » découvre une case au hasard, « Une case » découvre la case touchée (le bouton devient « Annuler »). Un mot découvert par les aides compte comme trouvé. Le compteur de bonus passe dans un coin de la roue. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 5.
+
+---
+
 ## 2026-12-29 — Étape 4 : mots bonus et mot inconnu
 
 **Type** : Fonctionnalité

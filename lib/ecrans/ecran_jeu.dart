@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../logique/grille.dart';
 import '../logique/partie.dart';
+import 'couleurs.dart';
 import 'ecran_fin.dart';
 import 'roue.dart';
 import 'vue_grille.dart';
@@ -23,9 +25,59 @@ class _EcranJeuState extends State<EcranJeu> {
   /// Réponse au dernier mot, effacée dès que le doigt reprend la roue.
   String _message = '';
 
+  /// Vrai après « Une case », tant qu'aucune case n'a été touchée.
+  bool _choixCase = false;
+
+  /// L'ordre des lettres affiché sur la roue.
+  late String _roue = widget.partie.grille.roue;
+
+  final Random _hasard = Random();
+
+  @override
+  void didUpdateWidget(EcranJeu ancien) {
+    super.didUpdateWidget(ancien);
+    if (ancien.partie != widget.partie) {
+      _roue = widget.partie.grille.roue;
+      _enCours = _message = '';
+      _choixCase = false;
+    }
+  }
+
+  void _melanger() => setState(() {
+        final lettres = _roue.split('');
+        // Un mélange qui redonne le même ordre ne se verrait pas.
+        if (lettres.toSet().length > 1) {
+          do {
+            lettres.shuffle(_hasard);
+          } while (lettres.join() == _roue);
+        }
+        _roue = lettres.join();
+        _enCours = _message = '';
+        _choixCase = false;
+      });
+
+  void _uneLettre() => setState(() {
+        widget.partie.revelerAuHasard(_hasard);
+        _message = '';
+        _choixCase = false;
+      });
+
+  /// Demande une case, ou annule la demande.
+  void _uneCase() => setState(() {
+        _choixCase = !_choixCase;
+        _message = '';
+      });
+
+  void _toucher(Case c) => setState(() {
+        if (widget.partie.reveler(c)) _choixCase = false;
+      });
+
   void _changer(String mot) => setState(() {
         _enCours = mot;
-        if (mot.isNotEmpty) _message = '';
+        if (mot.isNotEmpty) {
+          _message = '';
+          _choixCase = false;
+        }
       });
 
   void _proposer(String mot) => setState(() {
@@ -42,32 +94,25 @@ class _EcranJeuState extends State<EcranJeu> {
   Widget build(BuildContext context) {
     final partie = widget.partie;
     if (partie.terminee) return EcranFin(numero: partie.grille.numero);
+    final message = _choixCase ? 'Touchez une case.' : _message;
     return LayoutBuilder(
       builder: (context, place) => Padding(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Column(
           children: [
-            SizedBox(
-              height: 30,
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'Mots bonus : ${partie.bonus.length}',
-                    key: const ValueKey('compteur-bonus'),
-                  ),
-                ),
+            Expanded(
+              child: VueGrille(
+                grille: partie.grille,
+                lettres: partie.lettres,
+                surCase: _choixCase ? _toucher : null,
               ),
             ),
-            Expanded(
-              child: VueGrille(grille: partie.grille, lettres: partie.lettres),
-            ),
             SizedBox(
-              height: 52,
+              height: 44,
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: _message.isEmpty
+                  child: message.isEmpty
                       ? Text(
                           _enCours.toUpperCase(),
                           key: const ValueKey('mot-en-cours'),
@@ -78,7 +123,7 @@ class _EcranJeuState extends State<EcranJeu> {
                           ),
                         )
                       : Text(
-                          _message,
+                          message,
                           key: const ValueKey('message'),
                           style: const TextStyle(fontSize: 24),
                         ),
@@ -87,13 +132,98 @@ class _EcranJeuState extends State<EcranJeu> {
             ),
             SizedBox(
               height: max(224, min(360, place.maxHeight * 0.42)),
-              child: Roue(
-                lettres: partie.grille.roue,
-                surChangement: _changer,
-                surMot: _proposer,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Roue(
+                      lettres: _roue,
+                      surChangement: _changer,
+                      surMot: _proposer,
+                    ),
+                  ),
+                  // Le compteur occupe un coin que le rond laisse libre.
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    width: 56,
+                    height: 44,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Bonus\n${partie.bonus.length}',
+                        key: const ValueKey('compteur-bonus'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 18, height: 1.1),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            SizedBox(
+              height: 56,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  _Aide('melanger', 'Mélanger', _melanger),
+                  _Aide('une-lettre', 'Une lettre', _uneLettre),
+                  _Aide(
+                    'une-case',
+                    _choixCase ? 'Annuler' : 'Une case',
+                    _uneCase,
+                    enfonce: _choixCase,
+                  ),
+                ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Le bouton d'une aide, gratuite et sans limite.
+class _Aide extends StatelessWidget {
+  const _Aide(this.nom, this.libelle, this.action, {this.enfonce = false});
+
+  final String nom;
+  final String libelle;
+  final VoidCallback action;
+  final bool enfonce;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          key: ValueKey('aide-$nom'),
+          behavior: HitTestBehavior.opaque,
+          onTap: action,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: enfonce ? Couleurs.blanc : Couleurs.mer,
+              border: Border.all(color: Couleurs.mer, width: 2),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  libelle,
+                  style: TextStyle(
+                    color: enfonce ? Couleurs.encre : Couleurs.blanc,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

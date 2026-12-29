@@ -7,10 +7,18 @@ import 'couleurs.dart';
 
 /// La grille croisée, à la plus grande taille qui tient dans la place donnée.
 class VueGrille extends StatelessWidget {
-  const VueGrille({super.key, required this.grille, required this.lettres});
+  const VueGrille({
+    super.key,
+    required this.grille,
+    required this.lettres,
+    this.surCase,
+  });
 
   final Grille grille;
   final Map<Case, String> lettres;
+
+  /// Présent quand on attend que la joueuse touche une case.
+  final ValueChanged<Case>? surCase;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +43,15 @@ class VueGrille extends StatelessWidget {
                     top: c.ligne * cote,
                     width: cote,
                     height: cote,
-                    child: _Carreau(lettre: lettres[c], cote: cote),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: surCase == null ? null : () => surCase!(c),
+                      child: _Carreau(
+                        lettre: lettres[c],
+                        cote: cote,
+                        aToucher: surCase != null,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -47,10 +63,17 @@ class VueGrille extends StatelessWidget {
 }
 
 class _Carreau extends StatelessWidget {
-  const _Carreau({required this.lettre, required this.cote});
+  const _Carreau({
+    required this.lettre,
+    required this.cote,
+    required this.aToucher,
+  });
 
   final String? lettre;
   final double cote;
+
+  /// Une case vide que l'on peut choisir de découvrir.
+  final bool aToucher;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +82,9 @@ class _Carreau extends StatelessWidget {
       margin: const EdgeInsets.all(1.5),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: pleine ? Couleurs.mer : Couleurs.blanc,
+        color: pleine
+            ? Couleurs.mer
+            : (aToucher ? Couleurs.aToucher : Couleurs.blanc),
         border: Border.all(color: Couleurs.mer, width: 1.5),
         borderRadius: BorderRadius.circular(cote * 0.15),
       ),

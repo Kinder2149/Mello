@@ -33,6 +33,17 @@ class _RoueState extends State<Roue> {
 
   String get _mot => [for (final i in _choisies) widget.lettres[i]].join();
 
+  @override
+  void didUpdateWidget(Roue ancienne) {
+    super.didUpdateWidget(ancienne);
+    // Lettres mélangées pendant un glissé : le mot commencé est abandonné.
+    if (ancienne.lettres != widget.lettres) {
+      _choisies.clear();
+      _pointeur = null;
+      _doigt = null;
+    }
+  }
+
   void _passer(Offset point, List<Offset> centres, double rayon) {
     for (var i = 0; i < centres.length; i++) {
       if ((point - centres[i]).distance > rayon) continue;

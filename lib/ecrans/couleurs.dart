@@ -6,4 +6,5 @@ abstract final class Couleurs {
   static const encre = Color(0xFF0B2A3C);
   static const mer = Color(0xFF0B5C7A);
   static const blanc = Color(0xFFFFFFFF);
+  static const aToucher = Color(0xFFF6DFA4);
 }
