@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'donnees/donnees.dart';
+import 'donnees/progression.dart';
 import 'ecrans/couleurs.dart';
 import 'ecrans/ecran_jeu.dart';
 import 'logique/partie.dart';
@@ -30,8 +31,7 @@ class Application extends StatelessWidget {
             builder: (context, lecture) {
               final lues = lecture.data;
               if (lues == null) return const SizedBox.expand();
-              // Enchaînement et reprise : étape 7.
-              return _PremiereGrille(donnees: lues);
+              return _Jeu(donnees: lues);
             },
           ),
         ),
@@ -40,23 +40,53 @@ class Application extends StatelessWidget {
   }
 }
 
-class _PremiereGrille extends StatefulWidget {
-  const _PremiereGrille({required this.donnees});
+/// Reprend la partie gardée, puis enchaîne les grilles.
+class _Jeu extends StatefulWidget {
+  const _Jeu({required this.donnees});
 
   final Donnees donnees;
 
   @override
-  State<_PremiereGrille> createState() => _PremiereGrilleState();
+  State<_Jeu> createState() => _JeuState();
 }
 
-class _PremiereGrilleState extends State<_PremiereGrille> {
-  late final Partie _partie = Partie(
-    widget.donnees.grilles.first,
-    widget.donnees.ecritures,
-    acceptes: widget.donnees.acceptes,
-  );
+class _JeuState extends State<_Jeu> {
+  Partie? _partie;
 
   @override
-  Widget build(BuildContext context) =>
-      EcranJeu(partie: _partie, dictionnaire: widget.donnees.dictionnaire);
+  void initState() {
+    super.initState();
+    _reprendre();
+  }
+
+  Future<void> _reprendre() async {
+    final partie = await Progression.lire(widget.donnees);
+    if (mounted) setState(() => _partie = partie);
+  }
+
+  /// La grille d'après ; après la dernière, la première.
+  void _suivante() {
+    final grilles = widget.donnees.grilles;
+    final i = grilles.indexOf(_partie!.grille);
+    final partie = Partie(
+      grilles[(i + 1) % grilles.length],
+      widget.donnees.ecritures,
+      acceptes: widget.donnees.acceptes,
+    );
+    Progression.garder(partie);
+    setState(() => _partie = partie);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final partie = _partie;
+    if (partie == null) return const SizedBox.expand();
+    return EcranJeu(
+      partie: partie,
+      dictionnaire: widget.donnees.dictionnaire,
+      derniere: partie.grille == widget.donnees.grilles.last,
+      surProgres: () => Progression.garder(partie),
+      surSuite: _suivante,
+    );
+  }
 }

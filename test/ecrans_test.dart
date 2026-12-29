@@ -2,14 +2,25 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mots_du_large/application.dart';
 import 'package:mots_du_large/donnees/donnees.dart';
+import 'package:mots_du_large/donnees/progression.dart';
 import 'package:mots_du_large/ecrans/ecran_jeu.dart';
 import 'package:mots_du_large/logique/grille.dart';
 import 'package:mots_du_large/logique/partie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+// Fournis par shared_preferences : une mémoire de téléphone simulée.
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'outillage.dart';
 
 void main() {
   final donnees = vraiesDonnees();
+
+  // Un téléphone neuf pour chaque test.
+  setUp(() => SharedPreferencesAsyncPlatform.instance =
+      InMemorySharedPreferencesAsync.empty());
 
   void telephone(WidgetTester tester, Size taille, {double texte = 1}) {
     tester.view.devicePixelRatio = 1;
@@ -27,8 +38,16 @@ void main() {
           settings: reglages,
           pageBuilder: (context, _, _) => page(context),
         ),
-        home: EcranJeu(partie: partie, dictionnaire: donnees.dictionnaire),
+        home: EcranJeu(
+          partie: partie,
+          dictionnaire: donnees.dictionnaire,
+          surProgres: () {},
+          surSuite: () {},
+        ),
       ));
+
+  Partie partieAffichee(WidgetTester tester) =>
+      tester.widget<EcranJeu>(find.byType(EcranJeu)).partie;
 
   String enCours(WidgetTester tester) =>
       tester.widget<Text>(find.byKey(const ValueKey('mot-en-cours'))).data!;
@@ -476,5 +495,131 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  /// Ferme l'application si elle est ouverte, puis la relance.
+  Future<Partie> lancer(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+        Application(donnees: Future<Donnees>.value(donnees)));
+    await tester.pumpAndSettle();
+    return partieAffichee(tester);
+  }
+
+  Future<void> finir(WidgetTester tester, Partie partie) async {
+    for (final mot in partie.grille.mots) {
+      if (!partie.trouves.contains(mot.cle)) {
+        await jouer(tester, partie, mot.cle);
+      }
+    }
+  }
+
+  testWidgets('finir une grille propose la suivante', (tester) async {
+    telephone(tester, const Size(360, 720));
+    var partie = await lancer(tester);
+    expect(find.byKey(const ValueKey('suite')), findsNothing);
+    await finir(tester, partie);
+    expect(find.text('Grille suivante'), findsOneWidget);
+    expect(tester.getSize(find.byKey(const ValueKey('suite'))).height,
+        greaterThanOrEqualTo(56));
+    // Fermée sur l'écran de fin, elle y revient.
+    partie = await lancer(tester);
+    expect(partie.grille.numero, 1);
+    expect(find.text('Grille suivante'), findsOneWidget);
+    await appuyer(tester, 'suite');
+    partie = partieAffichee(tester);
+    expect(partie.grille.numero, 2);
+    expect(partie.lettres, isEmpty);
+    expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
+    // La grille suivante est gardée avant même d'y avoir joué.
+    expect((await lancer(tester)).grille.numero, 2);
+  });
+
+  testWidgets('rouvrir ramène à la même grille, dans le même état',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    var partie = await lancer(tester);
+    await finir(tester, partie);
+    await appuyer(tester, 'suite');
+    partie = partieAffichee(tester);
+    // Chaque geste est gardé seul : on rouvre après chacun.
+    Future<void> rouvrirEtComparer() async {
+      final avant = partie;
+      partie = await lancer(tester);
+      expect(partie, isNot(same(avant)));
+      expect(partie.grille.numero, 2);
+      expect(partie.trouves, avant.trouves);
+      expect(partie.revelees, avant.revelees);
+      expect(partie.bonus, avant.bonus);
+      expect(partie.lettres, avant.lettres);
+    }
+
+    await jouer(tester, partie, 'etau');
+    await rouvrirEtComparer();
+    expect(partie.trouves, contains('etau'));
+    await jouer(tester, partie, motBonus(partie.grille, donnees));
+    await rouvrirEtComparer();
+    expect(compteur(tester), 'Bonus\n1');
+    await toucher(tester, 'une-lettre');
+    await rouvrirEtComparer();
+    expect(partie.revelees, hasLength(1));
+    final c = casesDe(partie).firstWhere((c) => partie.lettres[c] == null);
+    await toucher(tester, 'une-case');
+    await toucherCase(tester, c);
+    await rouvrirEtComparer();
+    expect(partie.revelees, contains(c));
+    expect(dansLaCase(tester, c), isNotNull);
+  });
+
+  testWidgets('après la grille 500 : félicitations et retour à la première',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    expect(donnees.grilles, hasLength(500));
+    final derniere = Partie(donnees.grilles.last, donnees.ecritures,
+        acceptes: donnees.acceptes);
+    await Progression.garder(derniere);
+    var partie = await lancer(tester);
+    expect(partie.grille.numero, 500);
+    await finir(tester, partie);
+    expect(find.text('Félicitations !'), findsOneWidget);
+    expect(find.text('Vous avez terminé les 500 grilles.'), findsOneWidget);
+    expect(find.text('Grille suivante'), findsNothing);
+    expect(find.text('Recommencer à la première'), findsOneWidget);
+    await appuyer(tester, 'suite');
+    partie = partieAffichee(tester);
+    expect(partie.grille.numero, 1);
+    expect(partie.lettres, isEmpty);
+    expect((await lancer(tester)).grille.numero, 1);
+  });
+
+  testWidgets('une progression illisible fait repartir proprement',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final memoire = SharedPreferencesAsync();
+    for (final abimee in [
+      '',
+      'n\'importe quoi',
+      '[1, 2]',
+      '{}',
+      '{"numero": 9999, "trouves": [], "bonus": [], "revelees": []}',
+      '{"numero": 2}',
+      '{"numero": 2, "trouves": [3], "bonus": [], "revelees": []}',
+      '{"numero": 2, "trouves": [], "bonus": [], "revelees": ["a"]}',
+      null, // une valeur d'un autre type
+    ]) {
+      if (abimee == null) {
+        await memoire.setInt(Progression.cle, 7);
+      } else {
+        await memoire.setString(Progression.cle, abimee);
+      }
+      final partie = await lancer(tester);
+      expect(partie.grille.numero, 1, reason: abimee);
+      expect(partie.lettres, isEmpty, reason: abimee);
+      expect(tester.takeException(), isNull, reason: abimee);
+    }
+    // Et la partie se garde de nouveau.
+    final partie = partieAffichee(tester);
+    await jouer(tester, partie, partie.grille.mots.first.cle);
+    expect((await lancer(tester)).trouves, partie.trouves);
   });
 }

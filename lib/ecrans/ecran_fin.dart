@@ -11,6 +11,8 @@ class EcranFin extends StatelessWidget {
     required this.mots,
     required this.surMot,
     this.surBonus,
+    required this.surSuite,
+    this.derniere = false,
   });
 
   final int numero;
@@ -20,6 +22,11 @@ class EcranFin extends StatelessWidget {
   /// Absent quand aucun mot bonus n'a été trouvé.
   final VoidCallback? surBonus;
 
+  final VoidCallback surSuite;
+
+  /// Vrai sur la dernière grille : on félicite et on propose de recommencer.
+  final bool derniere;
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -28,15 +35,22 @@ class EcranFin extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
-          const Text(
-            'Bravo !',
+          Text(
+            derniere ? 'Félicitations !' : 'Bravo !',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
           ),
           Text(
-            'La grille $numero est terminée.',
+            derniere
+                ? 'Vous avez terminé les $numero grilles.'
+                : 'La grille $numero est terminée.',
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 26, color: Couleurs.encre),
+          ),
+          BoutonLarge(
+            derniere ? 'Recommencer à la première' : 'Grille suivante',
+            key: const ValueKey('suite'),
+            action: surSuite,
           ),
           const Text(
             'Touchez un mot pour lire sa définition.',

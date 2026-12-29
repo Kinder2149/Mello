@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 7 : enchaînement et progression gardée
+
+**Type** : Fonctionnalité
+
+**Résumé** : L'écran de fin propose « Grille suivante » ; après la grille 500, il félicite et propose de recommencer à la première. La partie est gardée sur le téléphone à chaque geste (`shared_preferences`) : rouvrir ramène à la même grille, avec les mots trouvés, les cases révélées et les bonus (l'ordre mélangé de la roue n'est pas gardé). Une sauvegarde illisible fait repartir à la première grille. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 7.
+
+---
+
 ## 2026-12-29 — Nom officiel : Mello
 
 **Type** : Décision

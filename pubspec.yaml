@@ -6,11 +6,12 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.0
 
-# Aucun paquet extérieur (seul shared_preferences est autorisé, plus tard).
-# L'application n'utilise que les widgets de base de Flutter.
+# Seul paquet extérieur autorisé : shared_preferences (progression).
+# Pour l'affichage, l'application n'utilise que les widgets de base de Flutter.
 dependencies:
   flutter:
     sdk: flutter
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:

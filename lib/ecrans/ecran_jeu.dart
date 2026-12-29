@@ -14,11 +14,26 @@ import 'vue_grille.dart';
 
 /// Une grille à jouer : la grille, le mot en cours, la roue.
 class EcranJeu extends StatefulWidget {
-  const EcranJeu(
-      {super.key, required this.partie, required this.dictionnaire});
+  const EcranJeu({
+    super.key,
+    required this.partie,
+    required this.dictionnaire,
+    required this.surProgres,
+    required this.surSuite,
+    this.derniere = false,
+  });
 
   final Partie partie;
   final Dictionnaire dictionnaire;
+
+  /// Appelé quand la partie a changé et doit être gardée.
+  final VoidCallback surProgres;
+
+  /// Demandé depuis l'écran de fin : la grille suivante.
+  final VoidCallback surSuite;
+
+  /// Vrai sur la dernière grille du jeu.
+  final bool derniere;
 
   @override
   State<EcranJeu> createState() => _EcranJeuState();
@@ -63,6 +78,7 @@ class _EcranJeuState extends State<EcranJeu> {
 
   void _uneLettre() => setState(() {
         widget.partie.revelerAuHasard(_hasard);
+        widget.surProgres();
         _message = '';
         _choixCase = false;
       });
@@ -78,7 +94,10 @@ class _EcranJeuState extends State<EcranJeu> {
   void _toucher(Case c) {
     if (_choixCase) {
       setState(() {
-        if (widget.partie.reveler(c)) _choixCase = false;
+        if (widget.partie.reveler(c)) {
+          _choixCase = false;
+          widget.surProgres();
+        }
       });
       return;
     }
@@ -115,6 +134,7 @@ class _EcranJeuState extends State<EcranJeu> {
           Resultat.dejaBonus => 'Ce mot bonus est déjà compté.',
           Resultat.inconnu => 'Je ne connais pas ce mot.',
         };
+        widget.surProgres();
       });
 
   @override
@@ -129,6 +149,8 @@ class _EcranJeuState extends State<EcranJeu> {
         ],
         surMot: (cle) => _definir([cle]),
         surBonus: partie.bonus.isEmpty ? null : _voirBonus,
+        derniere: widget.derniere,
+        surSuite: widget.surSuite,
       );
     }
     final message = _choixCase ? 'Touchez une case.' : _message;
