@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Première version close
+
+**Type** : Clôture
+
+**Résumé** : Kinder a testé la première version et l’a validée par écrit. Mission close ; plan et critères rangés dans `archive/premiere_version.md`.
+
+**Déclencheur** : mission « Première version », validation de Kinder.
+
+---
+
 ## 2026-12-29 — Fusion de la première version
 
 **Type** : Clôture
