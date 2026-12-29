@@ -1,4 +1,4 @@
-# PROJET_CONTEXTE — Mots du Large
+# PROJET_CONTEXTE — Mello
 
 > Source de vérité absolue. Lire EN ENTIER avant toute action.
 > Toute décision qui contredit ce fichier est interdite.
@@ -14,7 +14,7 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 7/10 — Enchaînement et progression gardée — S — À faire
+ÉTAPE : 7/10 — Enchaînement et progression gardée — S — En cours
 REPRISE
   Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 6 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, bonus et mot inconnu, trois aides, définitions ; `flutter analyze` propre et `flutter test` 31/31, jamais essayé sur appareil)
   Reste : étapes 7 à 10 ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. Étape 8 : sur petit écran et grande grille, cases d'environ 20 points (difficiles à viser pour « Une case » et pour toucher un mot), texte « Mélanger » réduit, compteur « Bonus » dans un coin de la roue. Étape 9 : la page « Sources » reprend la mention « texte écrit pour Mots du Large, CC BY-SA 4.0 » des définitions rédigées par l'IA (accord de Kinder demandé au relais, non bloquant). Clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; suites comme « zzz » comptées en bonus ; formes bonus conjuguées ou plurielles sans définition ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md) ; réglages du poste à resynchroniser (V:\DEV\CLAUDE_CONFIG\installer_poste.ps1, proposé à Kinder)
@@ -32,7 +32,7 @@ IDÉES PARQUÉES :
 
 | Champ | Valeur |
 |---|---|
-| Nom | Mots du Large |
+| Nom | Mello (dossier et noms internes : Mots_du_Large) |
 | Famille | Perso |
 | Type | Mobile (jeu) |
 | Objectif (1 phrase) | Offrir à la grand-mère de Kinder un jeu de lettres sans publicité, centré sur le plaisir des mots, à la place de « Jardin des Mots ». |
@@ -130,6 +130,7 @@ Mots_du_Large/
 | 2026-12-29 | Nom « Mots du Large », univers bord de mer calme (disponibilité du nom non vérifiée) | Rappelle les vagues, loin du jeu d'origine |
 | 2026-12-29 | Paquet `shared_preferences` autorisé, seul paquet ajouté | Garder la progression sur le téléphone |
 | 2026-12-29 | Sources : Lexique 4 et Wiktionnaire (kaikki.org), citées dans une page « Sources » | Licence CC BY-SA 4.0 |
+| 2026-12-29 | Nom officiel « Mello », partout où un nom se voit ; dossier et noms internes inchangés ; univers bord de mer conservé | Choix de Kinder, remplace le nom « Mots du Large » de la décision du même jour |
 
 ---
 
@@ -181,7 +182,7 @@ Mots_du_Large/
 6. **Définitions.** Toucher un mot trouvé ouvre sa définition et sa source. Depuis l'écran de fin, tous les mots de la grille sont consultables, dernier compris. Un mot bonus sans définition l'indique simplement. (N1)
 7. **Enchaînement et progression gardée.** Finir une grille propose la suivante. Fermer puis rouvrir l'application ramène à la même grille, avec les mots trouvés, les cases révélées et les bonus. Après la grille 500, le jeu félicite et propose de recommencer à la première. (N1)
 8. **Habillage bord de mer.** Accueil, jeu, fin de grille et définition portent la direction visuelle et respectent les tailles et contrastes de la section 5, texte agrandi d'Android compris. L'accueil mène au jeu en un seul appui. Une capture par écran, un seul tour de correction. (N1 et captures)
-9. **Page « Sources », nom affiché et signature.** La page cite Lexique 4, le Wiktionnaire, kaikki.org et la licence, avec le texte fourni par la mère. Le téléphone affiche « Mots du Large ». **Kinder crée la clé de signature avec la commande qu'on lui donne** ; aucune IA ne la lit. (N1)
+9. **Page « Sources », nom affiché et signature.** La page cite Lexique 4, le Wiktionnaire, kaikki.org et la licence, avec le texte fourni par la mère. Le téléphone affiche « Mello », et plus aucun écran ni document de relecture ne porte l’ancien nom (mention de source des définitions comprise). **Kinder crée la clé de signature avec la commande qu'on lui donne** ; aucune IA ne la lit. (N1)
 10. **Clôture.** Le parcours complet passe sur l'émulateur, le fichier d'installation est produit, la vérification finale est faite par une session neuve. (N3)
 
 **Critères de fin de mission** (vérifiables à l'écran, par le test de Kinder)

@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Nom officiel : Mello
+
+**Type** : Décision
+
+**Résumé** : Kinder fixe le nom officiel du jeu : « Mello », à la place de « Mots du Large ». Le changement à l’écran se fait à l’étape 9 ; dossier et noms internes inchangés.
+
+**Déclencheur** : demande de Kinder.
+
+---
+
 ## 2026-12-29 — Étape 6 : les définitions
 
 **Type** : Fonctionnalité
