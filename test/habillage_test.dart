@@ -1,0 +1,255 @@
+import 'dart:math';
+import 'dart:ui' as ui;
+import 'dart:io';
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mots_du_large/application.dart';
+import 'package:mots_du_large/donnees/donnees.dart';
+import 'package:mots_du_large/donnees/progression.dart';
+import 'package:mots_du_large/ecrans/couleurs.dart';
+import 'package:mots_du_large/ecrans/dessins.dart';
+import 'package:mots_du_large/logique/partie.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+import 'outillage.dart';
+
+/// Avec `--dart-define=IMAGES=true`, écrit docs/captures/ et les icônes.
+const images = bool.fromEnvironment('IMAGES');
+
+double contraste(Color a, Color b) {
+  final x = a.computeLuminance(), y = b.computeLuminance();
+  return (max(x, y) + 0.05) / (min(x, y) + 0.05);
+}
+
+/// La police du téléphone, prise dans Flutter, pour des captures lisibles.
+Future<void> chargerPolice() async {
+  final dossier =
+      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts';
+  final police = FontLoader('Roboto');
+  for (final nom in ['Regular', 'Bold']) {
+    final octets = File('$dossier/Roboto-$nom.ttf').readAsBytesSync();
+    police.addFont(Future.value(ByteData.sublistView(octets)));
+  }
+  await police.load();
+}
+
+Future<void> ecrire(ui.Image image, String chemin) async {
+  final png = await image.toByteData(format: ui.ImageByteFormat.png);
+  File(chemin)
+    ..createSync(recursive: true)
+    ..writeAsBytesSync(png!.buffer.asUint8List());
+}
+
+void main() {
+  final donnees = vraiesDonnees();
+
+  setUpAll(() async {
+    if (images) await chargerPolice();
+  });
+  setUp(
+    () => SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty(),
+  );
+
+  test('chaque couple texte et fond dépasse 4,5 pour 1', () {
+    for (final fond in [
+      Couleurs.fond,
+      Couleurs.ciel,
+      Couleurs.vague,
+      Couleurs.sable,
+      Couleurs.blanc,
+      Couleurs.aToucher,
+    ]) {
+      expect(contraste(Couleurs.encre, fond), greaterThanOrEqualTo(4.5));
+    }
+    expect(contraste(Couleurs.blanc, Couleurs.mer), greaterThanOrEqualTo(4.5));
+    expect(contraste(Couleurs.mer, Couleurs.blanc), greaterThanOrEqualTo(4.5));
+  });
+
+  final cadre = GlobalKey();
+
+  Future<void> capturer(WidgetTester tester, String nom) async {
+    expect(tester.takeException(), isNull, reason: nom);
+    if (!images) return;
+    await tester.runAsync(() async {
+      final rendu =
+          cadre.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      await ecrire(
+        await rendu.toImage(pixelRatio: 2),
+        'docs/captures/$nom.png',
+      );
+    });
+  }
+
+  Future<void> appuyer(WidgetTester tester, String cle) async {
+    final cible = find.byKey(ValueKey(cle));
+    await tester.ensureVisible(cible);
+    await tester.pumpAndSettle();
+    await tester.tap(cible);
+    await tester.pumpAndSettle();
+  }
+
+  /// Parcourt tous les écrans sur un petit téléphone, la plus grande grille.
+  Future<void> parcourir(
+    WidgetTester tester, {
+    required double texte,
+    String? suffixe,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 540);
+    tester.platformDispatcher.textScaleFactorTestValue = texte;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    Future<void> vue(String nom) async {
+      if (suffixe != null) await capturer(tester, '$nom$suffixe');
+      expect(tester.takeException(), isNull, reason: nom);
+    }
+
+    final grande = donnees.grilles.firstWhere(
+      (g) => g.largeur == 9 && g.hauteur == 10 && g.roue.length == 7,
+    );
+    final debut = Partie(grande, donnees.ecritures, acceptes: donnees.acceptes)
+      ..proposer(grande.mots[0].cle)
+      ..proposer(grande.mots[1].cle)
+      ..proposer(motBonus(grande, donnees));
+    await Progression.garder(debut);
+
+    Widget appli() => RepaintBoundary(
+      key: cadre,
+      child: Application(donnees: Future<Donnees>.value(donnees)),
+    );
+    await tester.pumpWidget(appli());
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSize(find.byKey(const ValueKey('jouer'))).height,
+      greaterThanOrEqualTo(56),
+    );
+    await vue('accueil');
+    await appuyer(tester, 'jouer');
+
+    for (final cle in [
+      'voir-bonus',
+      'aide-melanger',
+      'aide-une-lettre',
+      'aide-une-case',
+    ]) {
+      final taille = tester.getSize(find.byKey(ValueKey(cle)));
+      expect(taille.shortestSide, greaterThanOrEqualTo(56), reason: cle);
+    }
+    for (var i = 0; i < 7; i++) {
+      final jeton = find.byKey(ValueKey('roue-$i'));
+      expect(tester.getSize(jeton).width, greaterThanOrEqualTo(55.99));
+      final lettre = tester.widget<Text>(
+        find.descendant(of: jeton, matching: find.byType(Text)),
+      );
+      expect(lettre.style!.fontSize, greaterThanOrEqualTo(32));
+    }
+    await vue('jeu');
+
+    final c = grande.mots.first.cases.first;
+    final carreau = find.byKey(ValueKey('case-${c.colonne}-${c.ligne}'));
+    final avant = tester.getSize(carreau).width;
+    await appuyer(tester, 'aide-une-case');
+    expect(tester.getSize(carreau).width, greaterThan(avant * 1.4));
+    await vue('jeu-une-case');
+    await appuyer(tester, 'aide-une-case');
+
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    await vue('definition');
+    await appuyer(tester, 'retour');
+    await appuyer(tester, 'voir-bonus');
+    await vue('mots-bonus');
+    await appuyer(tester, 'retour');
+
+    Future<void> finir(Partie partie, String nom) async {
+      for (final mot in partie.grille.mots) {
+        partie.proposer(mot.cle);
+      }
+      await Progression.garder(partie);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(appli());
+      await tester.pumpAndSettle();
+      await appuyer(tester, 'jouer');
+      expect(
+        tester.getSize(find.byKey(const ValueKey('suite'))).height,
+        greaterThanOrEqualTo(56),
+      );
+      await vue(nom);
+    }
+
+    await finir(debut, 'fin-de-grille');
+    await finir(
+      Partie(
+        donnees.grilles.last,
+        donnees.ecritures,
+        acceptes: donnees.acceptes,
+      ),
+      'felicitations',
+    );
+  }
+
+  testWidgets('tous les écrans, texte normal', (tester) async {
+    await parcourir(tester, texte: 1, suffixe: '');
+  });
+
+  testWidgets('tous les écrans, texte agrandi deux fois', (tester) async {
+    await parcourir(tester, texte: 2, suffixe: images ? '-texte-x2' : null);
+  });
+
+  testWidgets('toucher juste à côté d\'un mot trouvé ouvre sa définition', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 720);
+    addTearDown(tester.view.reset);
+    final partie = Partie(
+      donnees.grilles[1],
+      donnees.ecritures,
+      acceptes: donnees.acceptes,
+    )..proposer('etau');
+    await Progression.garder(partie);
+    await tester.pumpWidget(
+      Application(donnees: Future<Donnees>.value(donnees)),
+    );
+    await tester.pumpAndSettle();
+    await appuyer(tester, 'jouer');
+    final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
+    Rect carreau(int i) => tester.getRect(
+      find.byKey(
+        ValueKey('case-${mot.cases[i].colonne}-${mot.cases[i].ligne}'),
+      ),
+    );
+    final bord = mot.horizontal
+        ? carreau(1).topCenter - const Offset(0, 8)
+        : carreau(1).centerLeft - const Offset(8, 0);
+    await tester.tapAt(bord);
+    await tester.pumpAndSettle();
+    expect(find.text('ÉTAU'), findsOneWidget);
+  });
+
+  testWidgets('icône du jeu', (tester) async {
+    if (!images) return;
+    await tester.runAsync(() async {
+      for (final (densite, cote) in [
+        ('mdpi', 48),
+        ('hdpi', 72),
+        ('xhdpi', 96),
+        ('xxhdpi', 144),
+        ('xxxhdpi', 192),
+      ]) {
+        final trace = ui.PictureRecorder();
+        const Marine().paint(Canvas(trace), Size.square(cote.toDouble()));
+        await ecrire(
+          await trace.endRecording().toImage(cote, cote),
+          'android/app/src/main/res/mipmap-$densite/ic_launcher.png',
+        );
+      }
+    });
+  });
+}

@@ -64,30 +64,30 @@ class _EcranJeuState extends State<EcranJeu> {
   }
 
   void _melanger() => setState(() {
-        final lettres = _roue.split('');
-        // Un mélange qui redonne le même ordre ne se verrait pas.
-        if (lettres.toSet().length > 1) {
-          do {
-            lettres.shuffle(_hasard);
-          } while (lettres.join() == _roue);
-        }
-        _roue = lettres.join();
-        _enCours = _message = '';
-        _choixCase = false;
-      });
+    final lettres = _roue.split('');
+    // Un mélange qui redonne le même ordre ne se verrait pas.
+    if (lettres.toSet().length > 1) {
+      do {
+        lettres.shuffle(_hasard);
+      } while (lettres.join() == _roue);
+    }
+    _roue = lettres.join();
+    _enCours = _message = '';
+    _choixCase = false;
+  });
 
   void _uneLettre() => setState(() {
-        widget.partie.revelerAuHasard(_hasard);
-        widget.surProgres();
-        _message = '';
-        _choixCase = false;
-      });
+    widget.partie.revelerAuHasard(_hasard);
+    widget.surProgres();
+    _message = '';
+    _choixCase = false;
+  });
 
   /// Demande une case, ou annule la demande.
   void _uneCase() => setState(() {
-        _choixCase = !_choixCase;
-        _message = '';
-      });
+    _choixCase = !_choixCase;
+    _message = '';
+  });
 
   /// Après « Une case », découvre la case ; sinon ouvre la définition des mots
   /// trouvés qui passent par elle (deux à un croisement).
@@ -101,41 +101,40 @@ class _EcranJeuState extends State<EcranJeu> {
       });
       return;
     }
-    final cles = [
-      for (final m in widget.partie.grille.mots)
-        if (widget.partie.trouves.contains(m.cle) && m.cases.contains(c)) m.cle,
-    ];
+    final cles = _motsTrouves(c);
     if (cles.isNotEmpty) _definir(cles);
   }
 
-  void _definir(List<String> cles, {String? titre}) => ouvrirDefinitions(
-        context,
-        widget.dictionnaire,
-        cles,
-        titre: titre,
-      );
+  /// Les mots trouvés qui passent par cette case.
+  List<String> _motsTrouves(Case c) => [
+    for (final m in widget.partie.grille.mots)
+      if (widget.partie.trouves.contains(m.cle) && m.cases.contains(c)) m.cle,
+  ];
+
+  void _definir(List<String> cles, {String? titre}) =>
+      ouvrirDefinitions(context, widget.dictionnaire, cles, titre: titre);
 
   void _voirBonus() =>
       _definir(widget.partie.bonus.toList(), titre: 'Mots bonus');
 
   void _changer(String mot) => setState(() {
-        _enCours = mot;
-        if (mot.isNotEmpty) {
-          _message = '';
-          _choixCase = false;
-        }
-      });
+    _enCours = mot;
+    if (mot.isNotEmpty) {
+      _message = '';
+      _choixCase = false;
+    }
+  });
 
   void _proposer(String mot) => setState(() {
-        _message = switch (widget.partie.proposer(mot)) {
-          Resultat.trouve => '',
-          Resultat.dejaTrouve => 'Ce mot est déjà dans la grille.',
-          Resultat.bonus => 'Bravo, un mot bonus !',
-          Resultat.dejaBonus => 'Ce mot bonus est déjà compté.',
-          Resultat.inconnu => 'Je ne connais pas ce mot.',
-        };
-        widget.surProgres();
-      });
+    _message = switch (widget.partie.proposer(mot)) {
+      Resultat.trouve => '',
+      Resultat.dejaTrouve => 'Ce mot est déjà dans la grille.',
+      Resultat.bonus => 'Bravo, un mot bonus !',
+      Resultat.dejaBonus => 'Ce mot bonus est déjà compté.',
+      Resultat.inconnu => 'Je ne connais pas ce mot.',
+    };
+    widget.surProgres();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +155,7 @@ class _EcranJeuState extends State<EcranJeu> {
     final message = _choixCase ? 'Touchez une case.' : _message;
     return LayoutBuilder(
       builder: (context, place) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         child: Column(
           children: [
             Expanded(
@@ -165,10 +164,11 @@ class _EcranJeuState extends State<EcranJeu> {
                 lettres: partie.lettres,
                 surCase: _toucher,
                 choix: _choixCase,
+                lisible: (c) => _motsTrouves(c).isNotEmpty,
               ),
             ),
             SizedBox(
-              height: 44,
+              height: 40,
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -190,54 +190,64 @@ class _EcranJeuState extends State<EcranJeu> {
                 ),
               ),
             ),
-            SizedBox(
-              height: max(224, min(360, place.maxHeight * 0.42)),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Roue(
-                      lettres: _roue,
-                      surChangement: _changer,
-                      surMot: _proposer,
+            // Pour choisir une case, la roue s'efface : la grille prend sa
+            // place et ses cases grandissent.
+            if (!_choixCase)
+              SizedBox(
+                height: (place.maxHeight * 0.36).clamp(200, 340),
+                child: Row(
+                  children: [
+                    // Deux marges égales : la roue reste au milieu.
+                    const SizedBox(width: 56),
+                    Expanded(
+                      child: Roue(
+                        lettres: _roue,
+                        surChangement: _changer,
+                        surMot: _proposer,
+                      ),
                     ),
-                  ),
-                  // Le compteur occupe un coin que le rond laisse libre.
-                  Positioned(
-                    left: 0,
-                    top: 0,
-                    width: 56,
-                    height: 56,
-                    child: Bouton(
-                      key: const ValueKey('voir-bonus'),
-                      action: _voirBonus,
-                      plein: false,
-                      marge: 2,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          'Bonus\n${partie.bonus.length}',
-                          key: const ValueKey('compteur-bonus'),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 18, height: 1.1),
+                    SizedBox(
+                      width: 56,
+                      height: 72,
+                      child: Bouton(
+                        key: const ValueKey('voir-bonus'),
+                        action: _voirBonus,
+                        plein: false,
+                        marge: 4,
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              'Bonus\n${partie.bonus.length}',
+                              key: const ValueKey('compteur-bonus'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                height: 1.3,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
             const SizedBox(height: 4),
             SizedBox(
-              height: 56,
+              height: 64,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 8,
+                spacing: 6,
                 children: [
-                  _Aide('melanger', 'Mélanger', _melanger),
-                  _Aide('une-lettre', 'Une lettre', _uneLettre),
+                  if (!_choixCase) ...[
+                    _Aide('melanger', 'Mélanger', _melanger, largeur: 4),
+                    _Aide('une-lettre', 'Une\nlettre', _uneLettre),
+                  ],
                   _Aide(
                     'une-case',
-                    _choixCase ? 'Annuler' : 'Une case',
+                    _choixCase ? 'Annuler' : 'Une\ncase',
                     _uneCase,
                     enfonce: _choixCase,
                   ),
@@ -253,28 +263,46 @@ class _EcranJeuState extends State<EcranJeu> {
 
 /// Le bouton d'une aide, gratuite et sans limite.
 class _Aide extends StatelessWidget {
-  const _Aide(this.nom, this.libelle, this.action, {this.enfonce = false});
+  const _Aide(
+    this.nom,
+    this.libelle,
+    this.action, {
+    this.enfonce = false,
+    this.largeur = 3,
+  });
 
   final String nom;
   final String libelle;
   final VoidCallback action;
   final bool enfonce;
 
+  /// Part de la rangée : « Mélanger », d'un seul tenant, en demande plus.
+  final int largeur;
+
   @override
   Widget build(BuildContext context) {
     return Expanded(
+      flex: largeur,
       child: Bouton(
         key: ValueKey('aide-$nom'),
         action: action,
         plein: !enfonce,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            libelle,
-            style: TextStyle(
-              color: enfonce ? Couleurs.encre : Couleurs.blanc,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+        marge: 1,
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              libelle,
+              textAlign: TextAlign.center,
+              // Au-delà, le texte ne tiendrait plus dans le bouton.
+              textScaler: MediaQuery.textScalerOf(context)
+                  .clamp(maxScaleFactor: 1.3),
+              style: TextStyle(
+                color: enfonce ? Couleurs.encre : Couleurs.blanc,
+                fontSize: 20,
+                height: 1.1,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),

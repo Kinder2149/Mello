@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'donnees/donnees.dart';
 import 'donnees/progression.dart';
 import 'ecrans/couleurs.dart';
+import 'ecrans/dessins.dart';
+import 'ecrans/ecran_accueil.dart';
 import 'ecrans/ecran_jeu.dart';
 import 'logique/partie.dart';
 
@@ -14,17 +16,20 @@ class Application extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WidgetsApp(
-      title: 'Mots du Large',
+      title: 'Mello',
       color: Couleurs.mer,
       debugShowCheckedModeBanner: false,
-      textStyle: const TextStyle(color: Couleurs.encre, fontSize: 20),
+      textStyle: const TextStyle(
+        color: Couleurs.encre,
+        fontSize: 20,
+        fontFamily: 'Roboto',
+      ),
       pageRouteBuilder: <T>(RouteSettings reglages, WidgetBuilder page) =>
           PageRouteBuilder<T>(
-        settings: reglages,
-        pageBuilder: (context, _, _) => page(context),
-      ),
-      home: ColoredBox(
-        color: Couleurs.fond,
+            settings: reglages,
+            pageBuilder: (context, _, _) => page(context),
+          ),
+      home: Decor(
         child: SafeArea(
           child: FutureBuilder<Donnees>(
             future: donnees,
@@ -40,7 +45,7 @@ class Application extends StatelessWidget {
   }
 }
 
-/// Reprend la partie gardée, puis enchaîne les grilles.
+/// Reprend la partie gardée, l'ouvre depuis l'accueil, enchaîne les grilles.
 class _Jeu extends StatefulWidget {
   const _Jeu({required this.donnees});
 
@@ -52,6 +57,7 @@ class _Jeu extends StatefulWidget {
 
 class _JeuState extends State<_Jeu> {
   Partie? _partie;
+  bool _accueil = true;
 
   @override
   void initState() {
@@ -81,6 +87,9 @@ class _JeuState extends State<_Jeu> {
   Widget build(BuildContext context) {
     final partie = _partie;
     if (partie == null) return const SizedBox.expand();
+    if (_accueil) {
+      return EcranAccueil(surJouer: () => setState(() => _accueil = false));
+    }
     return EcranJeu(
       partie: partie,
       dictionnaire: widget.donnees.dictionnaire,

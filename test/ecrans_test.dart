@@ -269,12 +269,11 @@ void main() {
     expect(find.text('Touchez une case.'), findsNothing);
     await toucherCase(tester, c);
     expect(partie.lettres, isEmpty);
-    // Reprendre la roue annule aussi.
+    // Pendant le choix, la roue laisse la place à la grille, puis revient.
     await toucher(tester, 'une-case');
-    await jouer(tester, partie, motInconnu(partie.grille, donnees));
-    expect(find.text('Annuler'), findsNothing);
-    await toucherCase(tester, c);
-    expect(partie.lettres, isEmpty);
+    expect(find.byKey(const ValueKey('roue-0')), findsNothing);
+    await toucher(tester, 'une-case');
+    expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
   });
 
   testWidgets('une grille finie case par case affiche l\'écran de fin',
@@ -493,6 +492,11 @@ void main() {
     await tester.pumpWidget(
         Application(donnees: Future<Donnees>.value(donnees)));
     await tester.pumpAndSettle();
+    expect(find.text('Mello'), findsOneWidget);
+    expect(find.byKey(const ValueKey('roue-0')), findsNothing);
+    // Un seul appui.
+    await tester.tap(find.byKey(const ValueKey('jouer')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -502,6 +506,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
         Application(donnees: Future<Donnees>.value(donnees)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('jouer')));
     await tester.pumpAndSettle();
     return partieAffichee(tester);
   }

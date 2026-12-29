@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'bouton.dart';
 import 'couleurs.dart';
+import 'dessins.dart';
 
 /// Affiché quand la grille est complète, avec ses mots à consulter.
 class EcranFin extends StatelessWidget {
@@ -35,10 +36,16 @@ class EcranFin extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
-          Text(
-            derniere ? 'Félicitations !' : 'Bravo !',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
+          SizedBox(
+            height: derniere ? 180 : 100,
+            child: const CustomPaint(painter: Marine()),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              derniere ? 'Félicitations !' : 'Bravo !',
+              style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
+            ),
           ),
           Text(
             derniere

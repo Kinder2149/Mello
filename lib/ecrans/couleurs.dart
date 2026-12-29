@@ -1,8 +1,12 @@
 import 'package:flutter/widgets.dart';
 
-/// Couleurs provisoires, à fort contraste (habillage à l'étape 8).
+/// Le bord de mer : ciel, eau, sable, et l'encre des textes.
 abstract final class Couleurs {
   static const fond = Color(0xFFE8F4F8);
+  static const ciel = Color(0xFFC9E6F2);
+  static const vague = Color(0xFFB5DDE3);
+  static const sable = Color(0xFFF4E3B8);
+  static const soleil = Color(0xFFF7C948);
   static const encre = Color(0xFF0B2A3C);
   static const mer = Color(0xFF0B5C7A);
   static const blanc = Color(0xFFFFFFFF);

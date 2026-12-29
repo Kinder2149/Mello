@@ -39,15 +39,26 @@ class Bouton extends StatelessWidget {
 
 /// Un bouton sur toute la largeur, qui grandit avec le texte.
 class BoutonLarge extends StatelessWidget {
-  const BoutonLarge(this.libelle, {super.key, required this.action});
+  const BoutonLarge(
+    this.libelle, {
+    super.key,
+    required this.action,
+    this.hauteur = 56,
+    this.police = 22,
+  });
 
   final String libelle;
   final VoidCallback action;
+  final double hauteur;
+  final double police;
 
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 56, minWidth: double.infinity),
+      constraints: BoxConstraints(
+        minHeight: hauteur,
+        minWidth: double.infinity,
+      ),
       child: Bouton(
         action: action,
         marge: 10,
@@ -56,9 +67,12 @@ class BoutonLarge extends StatelessWidget {
           child: Text(
             libelle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            // Au-delà, un mot long serait coupé en deux.
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.6),
+            style: TextStyle(
               color: Couleurs.blanc,
-              fontSize: 22,
+              fontSize: police,
               fontWeight: FontWeight.bold,
             ),
           ),

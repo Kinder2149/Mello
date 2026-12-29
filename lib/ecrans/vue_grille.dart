@@ -13,6 +13,7 @@ class VueGrille extends StatelessWidget {
     required this.lettres,
     required this.surCase,
     this.choix = false,
+    required this.lisible,
   });
 
   final Grille grille;
@@ -23,6 +24,29 @@ class VueGrille extends StatelessWidget {
   /// Vrai quand on attend que la joueuse choisisse une case à découvrir.
   final bool choix;
 
+  /// Les cases qui ouvrent une définition : un doigt tombé juste à côté
+  /// les atteint quand même.
+  final bool Function(Case) lisible;
+
+  /// La case visée par un appui en [point], compté depuis le coin de la grille.
+  void _viser(Offset point, double cote, Set<Case> cases) {
+    final dessous = (
+      colonne: (point.dx / cote).floor(),
+      ligne: (point.dy / cote).floor(),
+    );
+    final dedans = cases.contains(dessous);
+    if (dedans && (choix || lisible(dessous))) return surCase(dessous);
+    if (choix) return;
+    double ecart(Case c) =>
+        (Offset((c.colonne + 0.5) * cote, (c.ligne + 0.5) * cote) - point)
+            .distance;
+    final proches = cases.where(lisible).toList()
+      ..sort((a, b) => ecart(a).compareTo(ecart(b)));
+    if (proches.isNotEmpty && ecart(proches.first) <= 28) {
+      surCase(proches.first);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final cases = {for (final mot in grille.mots) ...mot.cases};
@@ -30,33 +54,39 @@ class VueGrille extends StatelessWidget {
       builder: (context, place) {
         final cote = min(
           48.0,
-          min(place.maxWidth / grille.largeur,
-              place.maxHeight / grille.hauteur),
+          min(
+            place.maxWidth / grille.largeur,
+            place.maxHeight / grille.hauteur,
+          ),
         );
-        return Center(
-          child: SizedBox(
-            width: cote * grille.largeur,
-            height: cote * grille.hauteur,
-            child: Stack(
-              children: [
-                for (final c in cases)
-                  Positioned(
-                    key: ValueKey('case-${c.colonne}-${c.ligne}'),
-                    left: c.colonne * cote,
-                    top: c.ligne * cote,
-                    width: cote,
-                    height: cote,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => surCase(c),
+        final coin = Offset(
+          (place.maxWidth - cote * grille.largeur) / 2,
+          (place.maxHeight - cote * grille.hauteur) / 2,
+        );
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: (appui) => _viser(appui.localPosition - coin, cote, cases),
+          child: Center(
+            child: SizedBox(
+              width: cote * grille.largeur,
+              height: cote * grille.hauteur,
+              child: Stack(
+                children: [
+                  for (final c in cases)
+                    Positioned(
+                      key: ValueKey('case-${c.colonne}-${c.ligne}'),
+                      left: c.colonne * cote,
+                      top: c.ligne * cote,
+                      width: cote,
+                      height: cote,
                       child: _Carreau(
                         lettre: lettres[c],
                         cote: cote,
                         aToucher: choix,
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         );
@@ -82,7 +112,7 @@ class _Carreau extends StatelessWidget {
   Widget build(BuildContext context) {
     final pleine = lettre != null;
     return Container(
-      margin: const EdgeInsets.all(1.5),
+      margin: const EdgeInsets.all(1),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: pleine

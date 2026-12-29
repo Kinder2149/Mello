@@ -50,8 +50,7 @@ class _RoueState extends State<Roue> {
       if (!_choisies.contains(i)) {
         _choisies.add(i);
         widget.surChangement(_mot);
-      } else if (_choisies.length > 1 &&
-          _choisies[_choisies.length - 2] == i) {
+      } else if (_choisies.length > 1 && _choisies[_choisies.length - 2] == i) {
         // Revenir sur la lettre précédente efface la dernière.
         _choisies.removeLast();
         widget.surChangement(_mot);
@@ -112,25 +111,27 @@ class _RoueState extends State<Roue> {
             child: SizedBox.square(
               dimension: taille,
               child: CustomPaint(
-                painter: _Trait(
-                  [for (final i in _choisies) centres[i]],
-                  _choisies.isEmpty ? null : _doigt,
-                ),
-                child: Stack(
-                  children: [
-                    for (var i = 0; i < centres.length; i++)
-                      Positioned.fromRect(
-                        key: ValueKey('roue-$i'),
-                        rect: Rect.fromCircle(
-                          center: centres[i],
-                          radius: diametre / 2,
+                painter: const _Galet(),
+                child: CustomPaint(
+                  painter: _Trait([
+                    for (final i in _choisies) centres[i],
+                  ], _choisies.isEmpty ? null : _doigt),
+                  child: Stack(
+                    children: [
+                      for (var i = 0; i < centres.length; i++)
+                        Positioned.fromRect(
+                          key: ValueKey('roue-$i'),
+                          rect: Rect.fromCircle(
+                            center: centres[i],
+                            radius: diametre / 2,
+                          ),
+                          child: _Jeton(
+                            lettre: widget.lettres[i],
+                            choisie: _choisies.contains(i),
+                          ),
                         ),
-                        child: _Jeton(
-                          lettre: widget.lettres[i],
-                          choisie: _choisies.contains(i),
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -139,6 +140,21 @@ class _RoueState extends State<Roue> {
       },
     );
   }
+}
+
+/// Le disque de sable sous les lettres.
+class _Galet extends CustomPainter {
+  const _Galet();
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawCircle(
+    size.center(Offset.zero),
+    size.shortestSide / 2,
+    Paint()..color = Couleurs.sable,
+  );
+
+  @override
+  bool shouldRepaint(_Galet ancien) => false;
 }
 
 class _Jeton extends StatelessWidget {

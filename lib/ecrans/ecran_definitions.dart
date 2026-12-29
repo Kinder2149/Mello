@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../donnees/dictionnaire.dart';
 import 'bouton.dart';
 import 'couleurs.dart';
+import 'dessins.dart';
 
 /// Ouvre la page des définitions ; « Retour » (ou le retour d'Android) revient.
 void ouvrirDefinitions(
@@ -11,12 +12,14 @@ void ouvrirDefinitions(
   List<String> cles, {
   String? titre,
 }) {
-  Navigator.of(context).push(PageRouteBuilder<void>(
-    pageBuilder: (context, _, _) => EcranDefinitions(
-      titre: titre,
-      fiches: [for (final cle in cles) ...dictionnaire.fiches(cle)],
+  Navigator.of(context).push(
+    PageRouteBuilder<void>(
+      pageBuilder: (context, _, _) => EcranDefinitions(
+        titre: titre,
+        fiches: [for (final cle in cles) ...dictionnaire.fiches(cle)],
+      ),
     ),
-  ));
+  );
 }
 
 class EcranDefinitions extends StatelessWidget {
@@ -27,8 +30,7 @@ class EcranDefinitions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: Couleurs.fond,
+    return Decor(
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -43,11 +45,15 @@ class EcranDefinitions extends StatelessWidget {
                       if (titre != null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),
-                          child: Text(
-                            titre!,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 30, fontWeight: FontWeight.bold),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              titre!,
+                              style: const TextStyle(
+                                fontSize: 34,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         ),
                       if (fiches.isEmpty)
@@ -82,14 +88,27 @@ class _VueFiche extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numeroter = fiche.definitions.length > 1;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Couleurs.blanc,
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            fiche.ecriture.toUpperCase(),
-            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              fiche.ecriture.toUpperCase(),
+              style: const TextStyle(
+                color: Couleurs.mer,
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           if (fiche.definitions.isEmpty)
             const Text('Pas de définition pour ce mot.')

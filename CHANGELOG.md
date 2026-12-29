@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 8 : habillage bord de mer
+
+**Type** : Fonctionnalité
+
+**Résumé** : Accueil « Mello » avec un seul bouton « Jouer », décor ciel, eau et sable, voilier et icône dessinés par le code. « Une case » agrandit la grille en masquant la roue ; toucher juste à côté d'un mot trouvé ouvre sa définition ; « Bonus » est à côté de la roue ; « Mélanger » n'est plus réduit. Captures de chaque écran dans `docs/captures/` (un tour de correction : bouton coupé avec le texte agrandi). Parcours complet écrit dans `integration_test/`, pas encore joué. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 8.
+
+---
+
 ## 2026-12-29 — Étape 7 : enchaînement et progression gardée
 
 **Type** : Fonctionnalité
