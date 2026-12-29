@@ -14,11 +14,11 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Première version — En cours
-ÉTAPE : 6/10 — Définitions — S — En cours
+ÉTAPE : 7/10 — Enchaînement et progression gardée — S — À faire
 REPRISE
-  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 5 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, mots bonus et mot inconnu, les trois aides, `flutter analyze` propre et `flutter test` 24/24, jamais essayé sur appareil)
-  Reste : étapes 6 à 10 ; à l'étape 8 : sur petit écran et grande grille, cases d'environ 20 points (difficiles à viser pour « Une case »), texte « Mélanger » réduit, compteur « Bonus » dans un coin de la roue ; à noter aussi en clôture : des suites comme « zzz », présentes dans la liste large, comptent en bonus ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. À noter en clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; définitions pas encore embarquées (étape 6) ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md)
-  Prochaine action : en mère du chantier (V:\DEV\METHODO\3_CHANTIER.md), confier l'étape 6 à executant-sonnet au format R14, critère 6 de la section 9
+  Fait : plan et critères validés par Kinder (section 9), usage des agents executant-* compris ; étapes 1 à 6 closes (mots, 500 grilles relues par Kinder : « Rien ne me gêne », jouer une grille, bonus et mot inconnu, trois aides, définitions ; `flutter analyze` propre et `flutter test` 31/31, jamais essayé sur appareil)
+  Reste : étapes 7 à 10 ; arrêt à l'étape 9 (Kinder crée la clé avec la commande fournie, aucune IA ne la lit) ; fusion sur accord écrit seulement. Étape 8 : sur petit écran et grande grille, cases d'environ 20 points (difficiles à viser pour « Une case » et pour toucher un mot), texte « Mélanger » réduit, compteur « Bonus » dans un coin de la roue. Étape 9 : la page « Sources » reprend la mention « texte écrit pour Mots du Large, CC BY-SA 4.0 » des définitions rédigées par l'IA (accord de Kinder demandé au relais, non bloquant). Clôture : environ 1 définition sur 10 imparfaite (accepté) ; injure ayant aussi un sens courant acceptée en bonus ; suites comme « zzz » comptées en bonus ; formes bonus conjuguées ou plurielles sans définition ; proposer /graphify ; reporter en section 10 les commandes N1 (`flutter analyze`, `flutter test`, contrôles `python -I` de outils/README.md) ; réglages du poste à resynchroniser (V:\DEV\CLAUDE_CONFIG\installer_poste.ps1, proposé à Kinder)
+  Prochaine action : en mère du chantier (V:\DEV\METHODO\3_CHANTIER.md), confier l'étape 7 à executant-sonnet au format R14, critère 7 de la section 9
   Branche : mission/premiere-version, dépôt local V:\DEV\PROJETS\applications_mobile\Mots_du_Large sans copie en ligne (ni envoi ni statut_github.py ; Kinder prévenu, ne rien créer sans sa demande)
   Date : 2026-12-29
 SERVICES : section 2
