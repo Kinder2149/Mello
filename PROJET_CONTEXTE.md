@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : Idée
-MISSION : Première version — Cadrage
+MISSION : Première version — Plan prêt
 ÉTAPE : 1/10 — Base de mots et définitions — S — À faire
 REPRISE
-  Fait : phases 1 à 3 (choix validés par Kinder le 2026-12-29) ; plan écrit en section 9
-  Reste : validation du plan et de ses critères par Kinder, puis le chantier
-  Prochaine action : À trancher par Kinder : valides-tu le plan et tous ses critères (section 9) ?
+  Fait : phases 1 à 4 ; plan et critères validés par écrit par Kinder le 2026-12-29 (section 9)
+  Reste : les 10 étapes du plan, dans l'ordre
+  Prochaine action : lancer l'étape 1 (base de mots et définitions) chez executant-sonnet, critère 1 de la section 9
   Branche : main, dépôt local sans copie en ligne
   Date : 2026-12-29
 SERVICES : section 2
@@ -128,6 +128,7 @@ Mots_du_Large/
 | 2026-12-29 | Android, hors ligne, sans compte, progression sur le téléphone ; socle Mobile Flutter | Simple et privé |
 | 2026-12-29 | Installation directe par fichier, sans Play Store | Usage familial |
 | 2026-12-29 | Nom « Mots du Large », univers bord de mer calme (disponibilité du nom non vérifiée) | Rappelle les vagues, loin du jeu d'origine |
+| 2026-12-29 | Paquet `shared_preferences` autorisé, seul paquet ajouté | Garder la progression sur le téléphone |
 | 2026-12-29 | Sources : Lexique 4 et Wiktionnaire (kaikki.org), citées dans une page « Sources » | Licence CC BY-SA 4.0 |
 
 ---
@@ -147,7 +148,7 @@ Mots_du_Large/
 
 **Graphify :** absent, projet sans code. À proposer à la fin de la première mission.
 **Objectif de la session :** phases 1 à 4 (réflexion, figeage, plan).
-**Résultat fin de session :** projet figé, plan écrit, en attente de validation.
+**Résultat fin de session :** projet figé, plan validé par Kinder (« Je valide »), chantier prêt à partir.
 
 ---
 
