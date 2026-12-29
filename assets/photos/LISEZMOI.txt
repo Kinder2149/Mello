@@ -1,0 +1,3 @@
+Déposer ici les photos de famille (JPG ou PNG).
+Elles s'affichent dans l'ordre alphabétique des noms : 01.jpg, 02.jpg, 03.jpg...
+Ces photos restent sur ce PC : elles ne sont jamais enregistrées dans le dépôt. Garder les originaux ailleurs.

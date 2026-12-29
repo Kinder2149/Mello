@@ -39,3 +39,12 @@ Proposition : oui. Chaque niveau part de 3 étoiles, « Une lettre » et « Une 
 4. Niveaux au-delà du niveau actuel : libres, ou ouverts seulement en finissant ou en sautant ?
 5. Progression actuelle de la testeuse : la conserver, et avec combien d'étoiles pour les niveaux déjà finis ?
 6. Renommage : dossier seul, ou aussi les noms internes ? L'identifiant Android ne doit pas changer, sinon la progression installée est perdue.
+
+## Réponses de Kinder (2026-12-30, phase 2)
+- Étoiles : seulement une note au niveau, aucune réserve à dépenser.
+- Un niveau peut être sauté, pour ne jamais être bloqué.
+- Aucune progression à conserver : c'est Kinder qui teste pour l'instant.
+- Photos : Kinder les dépose dans `assets/photos/` (dossier créé, contenu exclu du dépôt).
+- La réflexion continue dans la même conversation jusqu'au plan figé, malgré le seuil de contexte.
+- Photos : niveaux 10, 20, 30... seulement ; affichées en plein écran quand la grille spéciale est finie.
+- Plan proposé : section 9 de `PROJET_CONTEXTE.md`.
