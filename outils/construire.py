@@ -19,13 +19,30 @@ FREQ_SANS_PREVALENCE = 10.0  # mot non mesuré : seulement s'il est très couran
 LONGUEUR_DEF = 150
 SECONDAIRE = re.compile(r"^(De la couleur|Couleur|Ancien|Autrefois)|ancienne Grèce|\bautrefois\b|selon les chrétiens|\bX(V|VI|VII|VIII|IX)\b")
 
-SENS_ECARTES = {"vulgar", "offensive", "slang", "obsolete", "archaic", "dated", "rare", "pejorative", "familiar"}
+# Sens hors d'usage, argotiques ou péjoratifs : jamais pour un mot exigé.
+SENS_ECARTES = {"vulgar", "offensive", "slang", "obsolete", "archaic", "dated", "rare", "pejorative",
+                "very-familiar", "poetic"}
 CATEGORIES_ECARTEES = ("vulgaires", "argotiques", "argot", "Insultes", "vieillis", "désuets",
-                       "archaïques", "rares", "péjoratifs", "familiers", "Sexualité")
+                       "archaïques", "rares", "péjoratifs", "Sexualité", "Régionalismes", "Français d",
+                       "Français en usage", "injurieux")
+# Mentions entre parenthèses du Wiktionnaire : régions et usages passés.
+MENTIONS_ECARTEES = re.compile(
+    r"Québec|Suisse|Canada|Belgique|Régional|Lorraine|Normandie|Occitanie|Provence|Lyonnais|Réunion|Savoie|"
+    r"Ivoire|Acadie|Louisiane|Bourgogne|Bretagne|Calédonie|Afrique|Poitou|Comté|Auvergne|Ardennes|gaga|"
+    r"Picardie|Antilles|Vosges|Aoste|Congo|Champagne|Nord|Centre|Dauphiné|Vendée|Cameroun|Guyane|Guadeloupe|"
+    r"Haïti|Sénégal|Anjou|Alsace|Marseille|Languedoc|Berry|Wallonie|Jura|Touraine|Missouri|Terre-Neuve|"
+    r"Maurice|Martinique|Bourbonnais|Aunis|Maroc|Algérie|Tunisie|Maghreb|Mali|Aquitaine|Rhône|Amérique|TAAF|"
+    r"rare|Archaïque|Vieux|Vieilli|Désuet|Autrefois|Ancien|Histoire|Droit féodal|Peu usité|avant 1835|"
+    r"plaisanterie|Quelquefois|Parfois|LGBTQ|Drogue|Prison|verlan|Mythologie")
+# Mentions qui ne signalent pas un vocabulaire de spécialiste.
+MENTIONS_ORDINAIRES = {"Absolument", "Au masculin", "Au féminin", "Surtout au pluriel", "Au pluriel",
+                       "Affectueux", "Aujourd’hui", "Antéposé", "Postposé", "Mélioratif", "Avec le",
+                       "Familier", "Plus courant", "Puériculture"}
+TRADUCTIONS_SPECIALITE = 8   # un sens de spécialité reste courant s'il est autant traduit
 # Sens jamais affichés, même si aucun autre n'existe.
 INCONVENANT = re.compile(
     r"\b(sexe|sexuel\w*|pénis|vulve|vagin\w*|testicules?|coït|copuler|prostitu\w*|masturb\w*|"
-    r"fellation|sodom\w*|menstru\w*|excréments?|caca|derrière humain|fesses)\b", re.IGNORECASE)
+    r"fellation|sodom\w*|menstru\w*|excréments?|caca|derrière humain)\b", re.IGNORECASE)
 
 
 def nettoyer(texte):
@@ -52,43 +69,109 @@ def raccourcir(texte):
 
 
 def rang_sens(sens):
-    """1 : sens courant ; 3 : repli (vieilli, argotique…) ; None : jamais."""
+    """1 : usuel ; 2 : familier ou de spécialité ; 3 : hors d'usage ou régional ; None : jamais."""
     if commun.est_renvoi(sens) or commun.sens_grossier(sens) or not sens.get("glosses"):
         return None
+    tags = set(sens.get("tags", []))
+    mentions = sens.get("raw_tags", [])
     cats = commun.categories_sens(sens)
-    if set(sens.get("tags", [])) & SENS_ECARTES or any(c in cats for c in CATEGORIES_ECARTEES):
+    if (tags & SENS_ECARTES or any(c in cats for c in CATEGORIES_ECARTEES)
+            or "France" not in mentions and any(MENTIONS_ECARTEES.search(m) for m in mentions)):
         return 3
+    if ("familiar" in tags or sens.get("topics") or set(mentions) - MENTIONS_ORDINAIRES
+            or SECONDAIRE.search(sens["glosses"][-1])):
+        return 2
     return 1
 
 
-def definitions(mot, entrees):
-    """1 à 3 sens usuels, en alternant les entrées (pêche : le fruit, la pêche)."""
-    choix = []
+def texte_sens(mot, sens):
+    texte = nettoyer(sens["glosses"][-1])
+    # Une parenthèse qui répète le mot (« vaccin préventif ») est retirée plutôt que le sens.
+    texte = re.sub(r"\s*\([^()]*\)", lambda m: "" if commun.contient_le_mot(m[0], mot) else m[0], texte)
+    if (len(texte) < 4 or texte.endswith(":") or INCONVENANT.search(texte)
+            or commun.contient_le_mot(texte, mot)
+            or re.match(r"(Pluriel|Féminin|Variante|Ancienne orthographe|Orthographe|Synonyme|"
+                        r"Antonyme|Diminutif|Abréviation)\b", texte)):
+        return None
+    return raccourcir(texte)
+
+
+def poids(sens, ordre):
+    """Signes qu'un sens est courant : traductions, exemples, place dans la page."""
+    return sens.get("traductions", 0) + 2 * sens.get("exemples", 0) + max(0, 4 - ordre)
+
+
+def candidats(mot, entrees):
+    liste = []
     for paquet, e in enumerate(entrees):
-        tour = 0
         for ordre, s in enumerate(e.get("senses", [])):
             rang = rang_sens(s)
-            if rang is None:
-                continue
-            texte = nettoyer(s["glosses"][-1])
-            if (len(texte) < 4 or texte.endswith(":") or INCONVENANT.search(texte)
-                    or commun.contient_le_mot(texte, mot)
-                    or re.match(r"(Pluriel|Féminin|Variante|Ancienne orthographe|Orthographe|Synonyme|"
-                                r"Antonyme|Diminutif|Abréviation)\b", texte)):
-                continue
-            # Sens spécialisé, historique ou simple couleur : après les sens courants.
-            principal = paquet == 0 and ordre == 0
-            if rang == 1 and (SECONDAIRE.search(texte) or not principal and (s.get("topics") or s.get("raw_tags"))):
-                rang = 2
-            choix.append((rang, tour, paquet, raccourcir(texte)))
-            tour += 1
-    if any(c[0] < 3 for c in choix):
-        choix = [c for c in choix if c[0] < 3]
+            texte = rang and texte_sens(mot, s)
+            if texte:
+                liste.append({"rang": rang, "poids": poids(s, ordre), "place": (paquet, ordre),
+                              "nature": e["pos"], "familier": "familiar" in s.get("tags", []), "texte": texte, "traductions": s.get("traductions", 0)})
+    meilleur = max((c["poids"] for c in liste if c["rang"] < 3), default=0)
+    for c in liste:
+        # En tête de page, familier ou spécialisé (papa, l'ours) : c'est le sens principal.
+        # Spécialité très traduite (la souris de l'ordinateur) : devenue courante.
+        if c["rang"] == 2 and not SECONDAIRE.search(c["texte"]) and (
+                c["place"][1] == 0
+                or not c["familier"] and c["traductions"] >= TRADUCTIONS_SPECIALITE and c["poids"] >= meilleur / 4):
+            c["rang"] = 1
+    return liste
+
+
+def definitions(mot, entrees, frequences):
+    """Renvoie (1 à 3 définitions, vrai si elles sont d'un usage actuel).
+
+    Natures : de la plus fréquente à la moins fréquente, les rares (moins du cinquième
+    de la principale) seulement faute de mieux. Dans une nature : le premier sens
+    du Wiktionnaire, puis les mieux attestés (traductions, exemples)."""
+    tous = candidats(mot, entrees)
+    if not tous:
+        return [], False
+    plafond = max(frequences.values())
+    courantes = [c for c in tous if frequences.get(c["nature"], 0) >= plafond / 5] or tous
+    niveau = min(c["rang"] for c in courantes)
+    if niveau == 3:
+        courantes, niveau = tous, min(c["rang"] for c in tous)
+    utiles = [c for c in courantes if c["rang"] == niveau]
+    natures = sorted({c["nature"] for c in utiles}, key=lambda n: -frequences.get(n, 0))[:3]
+    groupes = []
+    for nature in natures:
+        sens = sorted((c for c in utiles if c["nature"] == nature), key=lambda c: (-c["poids"], c["place"]))
+        seuil = max(6, sens[0]["poids"] / 5)
+        # Le premier sens d'une page passe devant, sauf s'il est bien moins attesté (« train »).
+        tete = [c for c in sens if c["place"][1] == 0 and c["poids"] >= sens[0]["poids"] / 4]
+        principal = min(tete, key=lambda c: c["place"]) if tete else sens[0]
+        groupes.append([principal] + [c for c in sens if c is not principal and c["poids"] >= seuil])
+    places = [1] * len(groupes)
+    for i, g in enumerate(groupes):
+        places[i] += min(len(g) - 1, 3 - sum(places))
     resultat = []
-    for *_, texte in sorted(choix):
-        if texte not in resultat:
-            resultat.append(texte)
-    return resultat[:3]
+    for g, n in zip(groupes, places):
+        for c in g[:1] + sorted(g[1:n], key=lambda c: c["place"]):
+            if c["texte"] not in resultat:
+                resultat.append(c["texte"])
+    return resultat, niveau < 3
+
+
+def mots_crus(wikt, formes, lemmes):
+    """Injures et mots crus les plus nets : aucun sens qui ne soit marqué grossier ou
+    injurieux, puis leurs formes (pluriels, conjugaisons) qui ne renvoient qu'à eux."""
+    def propres(mot):
+        return [s for e in wikt.get(mot, []) for s in e.get("senses", []) if not commun.est_renvoi(s)]
+
+    def renvois(mot):
+        vises = {r["word"] for e in wikt.get(mot, []) for s in e.get("senses", [])
+                 for r in s.get("form_of", []) + s.get("alt_of", []) if r.get("word")}
+        return vises | lemmes.get(mot, set())
+
+    # Un mot qui renvoie aussi à un mot ordinaire (« bridée », « faciale ») reste accepté.
+    autres = {m: renvois(m) - {m} for m in formes}
+    crus = {m for m in formes if propres(m) and all(map(commun.sens_grossier, propres(m)))}
+    crus = {m for m in crus if autres[m] <= crus}
+    return crus | {m for m in formes if not propres(m) and autres[m] and autres[m] <= crus}
 
 
 def ecrire(chemin, entete, lignes):
@@ -100,11 +183,13 @@ def ecrire(chemin, entete, lignes):
 def main(lexique, extrait, racine):
     exclus = commun.lire_exclus(os.path.join(os.path.dirname(os.path.abspath(__file__)), "exclus.txt"))
     formes, natures, bases = set(), collections.defaultdict(dict), collections.defaultdict(dict)
+    lemmes = collections.defaultdict(set)
     for l in commun.lire_lexique(lexique):
         mot = l["Mot"]
         if not commun.jouable(mot):
             continue
         formes.add(mot)
+        lemmes[mot].add(l["Lemme"])
         freq = float(l["FreqLemme"] or 0)
         if commun.forme_de_base(l):
             nature = commun.POS_WIKT[l["Cgram"]]
@@ -127,18 +212,27 @@ def main(lexique, extrait, racine):
         formes.add(mot)
         wikt[mot].append(e)
 
-    defs = {}
+    corrections = dict(commun.lire_tsv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.tsv")))
+    defs, actuels = {}, set()
     for mot, lex in bases.items():
         entrees = [e for e in wikt.get(mot, []) if e.get("pos") in lex]
         entrees.sort(key=lambda e: -lex[e["pos"]])
-        d = definitions(mot, entrees)
+        d, actuel = definitions(mot, entrees, lex)
+        if mot in corrections:
+            d, actuel = corrections[mot].split("|"), True
         if d:
             defs[mot] = d
+        if actuel:
+            actuels.add(mot)
+
+    crus = mots_crus(wikt, formes, lemmes)
+    formes -= crus
+    defs = {m: d for m, d in defs.items() if m not in crus}
 
     exiges = {}
     for mot, lex in natures.items():
         principales = [e for e in wikt.get(mot, []) if e.get("pos") in bases[mot]]
-        if (mot in exclus or mot in sigles or mot not in defs or not re.search("[aeiouy]", cle(mot))
+        if (mot in exclus or mot in sigles or mot not in actuels or mot in crus or not re.search("[aeiouy]", cle(mot))
                 or commun.mot_marque(principales)):
             continue
         exiges[mot] = max(lex.values())
@@ -160,6 +254,7 @@ def main(lexique, extrait, racine):
             "Source : Wiktionnaire en français (fr.wiktionary.org), via kaikki.org, CC BY-SA 4.0"],
            (f"{m}\t{'|'.join(defs[m])}" for m in sorted(defs)))
     page(os.path.join(racine, "docs"), exiges, formes, defs)
+    print(f"mots crus retirés ({len(crus)}) : {', '.join(sorted(crus))}")
     print(f"exigés : {len(exiges)} ; acceptés : {len(formes)} ; définitions : {len(defs)}")
 
 

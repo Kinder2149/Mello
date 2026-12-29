@@ -19,7 +19,7 @@ python -I outils/controle.py %S%/lexique/Lexique4.tsv %S%/kaikki/raw-wiktextract
 python -I outils/test_controle.py
 ```
 
-`extraire.py` n'est à relancer que si la source change. Ajouter un mot à `exclus.txt` demande de relancer `construire.py` puis `controle.py`.
+`extraire.py` n'est à relancer que si la source ou ses champs gardés changent. Ajouter un mot à `exclus.txt` demande de relancer `construire.py` puis `controle.py`.
 
 ## Choix des mots exigés
 
@@ -27,6 +27,18 @@ python -I outils/test_controle.py
 - Fréquence du lemme d'au moins 1 par million et prévalence (part des personnes qui connaissent le mot) d'au moins 90 %. Sans prévalence mesurée : fréquence d'au moins 10.
   Sur échantillon, entre 0,5 et 4 par million avec 90 % de prévalence les mots restent familiers (oursin, colibri, mouette) ; le seuil de 1 en garde environ 4 700, de quoi varier 500 grilles.
 - « Marqué grossier ou injurieux » : le premier sens d'une entrée l'est, ou au moins la moitié de ses sens. Un sens injurieux secondaire (vache, âne) ne suffit pas ; `exclus.txt` complète.
+
+## Choix des définitions
+
+- Natures de la plus fréquente à la moins fréquente (Lexique) ; une nature cinq fois plus rare que la principale est laissée.
+- Sens vieillis, rares, argotiques, péjoratifs, injurieux ou régionaux : écartés. Sens de spécialité ou familiers : seulement s'ils ouvrent la page du Wiktionnaire, sont très traduits, ou faute de mieux.
+- Le premier sens du Wiktionnaire passe devant, sauf s'il est bien moins attesté ; les suivants doivent l'être assez (traductions et exemples).
+- Un mot qui n'a que des sens hors d'usage n'est pas exigé (il reste accepté).
+- `corrections.tsv` remplace à la main quelques définitions, avec leur source.
+
+## Mots crus
+
+Retirés des mots acceptés quand tous leurs sens sont marqués grossiers ou injurieux, avec les formes qui ne renvoient qu'à eux. Un mot qui a aussi un sens ordinaire reste accepté.
 
 ## Format des fichiers de `assets/`
 

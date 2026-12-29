@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 1, complément : définitions usuelles
+
+**Type** : Correction
+
+**Résumé** : Nouvelle règle de choix des définitions (sens courant d'abord, sens vieillis, rares, régionaux et argotiques écartés), trois corrections à la main dans `outils/corrections.tsv`, injures les plus nettes retirées des mots acceptés. Une partie des définitions reste imparfaite (environ 1 sur 10 sur l'échantillon relu).
+
+**Déclencheur** : mission « Première version », complément de l'étape 1.
+
+---
+
 ## 2026-12-29 — Étape 1 : base de mots et définitions
 
 **Type** : Fonctionnalité

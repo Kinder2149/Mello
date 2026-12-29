@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import construire
 import controle
 
 COLONNES = ["Mot", "Lemme", "Cgram", "Genre", "Nombre", "InfoVER", "IsLem"]
@@ -61,6 +62,43 @@ class Controle(unittest.TestCase):
 
     def test_sigle(self):
         self.assertIn("nom propre ou sigle", self.lancer("sncf"))
+
+
+def sens(texte, exemples=0, traductions=0, **marques):
+    return {"glosses": [texte], "exemples": exemples, "traductions": traductions, **marques}
+
+
+class Selection(unittest.TestCase):
+    def definir(self, mot, *natures, freq=None):
+        entrees = [{"word": mot, "pos": pos, "senses": list(s)} for pos, *s in natures]
+        return construire.definitions(mot, entrees, freq or {pos: 1 for pos, *_ in natures})
+
+    def test_specialite_tres_traduite(self):
+        d, _ = self.definir("souris", ("noun", sens("Petit rongeur.", 4, 139),
+                                       sens("Commande d’ordinateur.", 1, 38, topics=["computing"]),
+                                       sens("Cartilage du naseau.", 1, raw_tags=["Vétérinaire"])))
+        self.assertEqual(d, ["Petit rongeur.", "Commande d’ordinateur."])
+
+    def test_sens_vieilli_et_regional_ecartes(self):
+        d, _ = self.definir("rôle", ("noun", sens("Rouleau de papier.", 0, 17, raw_tags=["Autrefois"]),
+                                     sens("Sens local.", 9, raw_tags=["Québec"]),
+                                     sens("Personnage joué.", 3, 10)))
+        self.assertEqual(d, ["Personnage joué."])
+
+    def test_nature_rare_apres(self):
+        d, _ = self.definir("mignon", ("adj", sens("Gracieux.", 4)), ("noun", sens("Race de canard.", 3)),
+                            freq={"adj": 50, "noun": 2})
+        self.assertEqual(d, ["Gracieux."])
+
+    def test_seulement_hors_d_usage(self):
+        _, actuel = self.definir("lice", ("noun", sens("Vieux sens.", tags=["obsolete"])))
+        self.assertFalse(actuel)
+
+    def test_injure_nette_et_ses_formes(self):
+        wikt = {"putain": [{"senses": [sens("x", tags=["vulgar"])]}],
+                "vache": [{"senses": [sens("Animal."), sens("x", tags=["offensive"])]}]}
+        formes = {"putain", "putains", "vache"}
+        self.assertEqual(construire.mots_crus(wikt, formes, {"putains": {"putain"}}), {"putain", "putains"})
 
 
 if __name__ == "__main__":

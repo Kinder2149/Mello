@@ -36,7 +36,6 @@ acceder	accéder	16.48
 accent	accent	15.81
 acces	accès	48.21
 accord	accord	979.76
-accorde	accordé	2.67
 accro	accro	9.45
 accroc	accroc	2.17
 accueil	accueil	16.95
@@ -502,7 +501,6 @@ blouson	blouson	3.94
 blues	blues	5.77
 bluff	bluff	3.26
 bluffer	bluffer	7.52
-bobard	bobard	2.53
 bobine	bobine	3.14
 bocal	bocal	3.86
 boire	boire	266.66
@@ -632,13 +630,11 @@ cabaret	cabaret	2.92
 cabine	cabine	19.28
 cabinet	cabinet	30.37
 cable	câble	19.44
-cabot	cabot	1.52
 cacao	cacao	1.57
 cache	cache	4.04
 cache	caché	13.13
 cacher	cacher	207.84
 cachet	cachet	10.46
-cachot	cachot	2.58
 cactus	cactus	2.52
 caddie	caddie	1.82
 cadeau	cadeau	116.31
@@ -1109,7 +1105,6 @@ crime	crime	123.90
 crique	crique	1.69
 crise	crise	54.39
 crisper	crisper	1.34
-cristal	cristal	11.20
 critere	critère	4.51
 crochet	crochet	8.82
 croire	croire	1612.50
@@ -1166,6 +1161,7 @@ dalle	dalle	10.66
 dame	dame	84.17
 dancing	dancing	2.03
 danger	danger	84.57
+danois	danois	2.10
 dansant	dansant	1.93
 danse	danse	48.62
 danser	danser	105.12
@@ -1561,6 +1557,7 @@ envers	envers	12.53
 envier	envier	12.98
 envoi	envoi	6.28
 envol	envol	1.73
+envoler	envoler	19.65
 envoye	envoyé	4.26
 envoyer	envoyer	395.33
 epais	épais	8.42
@@ -1656,6 +1653,7 @@ etudier	étudier	64.33
 etui	étui	2.95
 euro	euro	11.51
 evacuer	évacuer	19.84
+evader	évader	11.05
 evaluer	évaluer	9.68
 evasif	évasif	1.18
 evasion	évasion	10.70
@@ -2036,7 +2034,6 @@ gene	gêne	3.51
 gene	gêné	4.38
 gener	gêner	40.84
 general	général	85.16
-generer	générer	5.17
 genial	génial	206.30
 genie	génie	40.83
 genital	génital	2.57
@@ -2045,7 +2042,6 @@ genou	genou	43.19
 genre	genre	306.61
 gens	gens	623.49
 gentil	gentil	173.46
-geolier	geôlier	1.36
 gerant	gérant	7.30
 gerber	gerber	3.99
 gerer	gérer	71.64
@@ -2160,7 +2156,6 @@ guider	guider	22.78
 guignol	guignol	1.77
 guise	guise	6.05
 guitare	guitare	16.34
-gus	gus	15.91
 gym	gym	11.39
 gymnase	gymnase	4.94
 habile	habile	4.52
@@ -2769,7 +2764,6 @@ mercure	mercure	2.29
 mere	mère	408.30
 merite	mérite	9.69
 meriter	mériter	116.33
-merle	merle	2.34
 mesquin	mesquin	3.36
 message	message	145.84
 messe	messe	8.20
@@ -3084,7 +3078,6 @@ oublie	oublie	14.43
 oublier	oublier	410.87
 ouest	ouest	26.14
 ouie	ouïe	2.20
-ouir	ouïr	3.71
 ouragan	ouragan	6.93
 ours	ours	27.52
 ourson	ourson	2.47
@@ -4586,7 +4579,6 @@ video	vidéo	56.38
 vider	vider	29.36
 videur	videur	2.19
 vie	vie	1015.44
-vieil	vieil	33.91
 vierge	vierge	14.34
 vieux	vieux	246.07
 vif	vif	14.49
