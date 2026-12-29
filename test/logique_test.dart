@@ -156,4 +156,23 @@ void main() {
     expect(reprise.trouves, partie.trouves);
     expect(reprise.lettres, partie.lettres);
   });
+
+  test('chaque mot des 500 grilles a sa définition', () {
+    for (final grille in donnees.grilles) {
+      for (final mot in grille.mots) {
+        for (final fiche in donnees.dictionnaire.fiches(mot.cle)) {
+          expect(fiche.definitions, isNotEmpty, reason: mot.cle);
+        }
+      }
+    }
+  });
+
+  test('les mots de même forme sont tous montrés, chacun avec sa source', () {
+    expect([for (final f in donnees.dictionnaire.fiches('peche')) f.ecriture],
+        containsAll(['pêche', 'péché']));
+    expect(donnees.dictionnaire.fiches('the').single.source,
+        contains('Wiktionnaire'));
+    expect(donnees.dictionnaire.fiches('bateau').single.source,
+        isNot(contains('Wiktionnaire')));
+  });
 }

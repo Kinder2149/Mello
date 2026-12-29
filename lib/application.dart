@@ -57,5 +57,6 @@ class _PremiereGrilleState extends State<_PremiereGrille> {
   );
 
   @override
-  Widget build(BuildContext context) => EcranJeu(partie: _partie);
+  Widget build(BuildContext context) =>
+      EcranJeu(partie: _partie, dictionnaire: widget.donnees.dictionnaire);
 }

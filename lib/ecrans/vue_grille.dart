@@ -11,14 +11,17 @@ class VueGrille extends StatelessWidget {
     super.key,
     required this.grille,
     required this.lettres,
-    this.surCase,
+    required this.surCase,
+    this.choix = false,
   });
 
   final Grille grille;
   final Map<Case, String> lettres;
 
-  /// Présent quand on attend que la joueuse touche une case.
-  final ValueChanged<Case>? surCase;
+  final ValueChanged<Case> surCase;
+
+  /// Vrai quand on attend que la joueuse choisisse une case à découvrir.
+  final bool choix;
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +48,11 @@ class VueGrille extends StatelessWidget {
                     height: cote,
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: surCase == null ? null : () => surCase!(c),
+                      onTap: () => surCase(c),
                       child: _Carreau(
                         lettre: lettres[c],
                         cote: cote,
-                        aToucher: surCase != null,
+                        aToucher: choix,
                       ),
                     ),
                   ),

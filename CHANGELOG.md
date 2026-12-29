@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 6 : les définitions
+
+**Type** : Fonctionnalité
+
+**Résumé** : Les définitions sont embarquées. Toucher un mot trouvé dans la grille ouvre sa définition et sa source (les deux mots à un croisement, et toutes les écritures comme « pêche, péché »). L'écran de fin liste tous les mots ; le compteur « Bonus » devient un bouton qui montre les mots bonus, avec « Pas de définition pour ce mot » quand il n'y en a pas. Les définitions écrites à la main ne sont pas attribuées au Wiktionnaire. Analyse et tests verts ; pas encore essayée sur un appareil.
+
+**Déclencheur** : mission « Première version », étape 6.
+
+---
+
 ## 2026-12-29 — Étape 5 : les trois aides
 
 **Type** : Fonctionnalité

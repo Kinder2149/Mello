@@ -213,7 +213,11 @@ def main(lexique, extrait, racine):
         formes.add(mot)
         wikt[mot].append(e)
 
-    corrections = dict(commun.lire_tsv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.tsv")))
+    corrections, ecrites = {}, set()
+    for champs in commun.lire_tsv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.tsv")):
+        corrections[champs[0]] = champs[1]
+        if champs[2:] == ["écrit"]:
+            ecrites.add(champs[0])
     defs, actuels = {}, set()
     for mot, lex in bases.items():
         entrees = [e for e in wikt.get(mot, []) if e.get("pos") in lex]
@@ -251,9 +255,9 @@ def main(lexique, extrait, racine):
             "Sources : Lexique 4 (lexique.org) et Wiktionnaire (kaikki.org), CC BY-SA 4.0"],
            (k if v == [k] else f"{k}\t{','.join(v)}" for k, v in sorted(groupes.items())))
     ecrire(os.path.join(assets, "definitions.tsv"),
-           ["mot\tdefinitions séparées par |",
+           ["mot\tdefinitions séparées par |, puis « écrit » si le texte n'est pas celui du Wiktionnaire",
             "Source : Wiktionnaire en français (fr.wiktionary.org), via kaikki.org, CC BY-SA 4.0"],
-           (f"{m}\t{'|'.join(defs[m])}" for m in sorted(defs)))
+           (f"{m}\t{'|'.join(defs[m])}" + ("\técrit" if m in ecrites else "") for m in sorted(defs)))
     page(os.path.join(racine, "docs"), exiges, formes, defs)
     print(f"mots crus retirés ({len(crus)}) : {', '.join(sorted(crus))}")
     print(f"exigés : {len(exiges)} ; acceptés : {len(formes)} ; définitions : {len(defs)}")

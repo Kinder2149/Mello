@@ -8,6 +8,7 @@ Donnees vraiesDonnees() => Donnees.lire(
       File('assets/grilles.tsv').readAsStringSync(),
       File('assets/mots_exiges.tsv').readAsStringSync(),
       File('assets/mots_acceptes.tsv').readAsStringSync(),
+      File('assets/definitions.tsv').readAsStringSync(),
     );
 
 /// Toutes les suites d'au moins deux lettres que la roue permet de glisser.

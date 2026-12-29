@@ -1,4 +1,4 @@
-# mot	definitions séparées par |
+# mot	definitions séparées par |, puis « écrit » si le texte n'est pas celui du Wiktionnaire
 # Source : Wiktionnaire en français (fr.wiktionary.org), via kaikki.org, CC BY-SA 4.0
 aas	Formation glaciaire, provenant de dépôts sédimentaires dans le réseau de circulation des eaux sous-glaciaires…
 aba	Manteau de laine en usage en Turquie et dans l’ancienne Perse.
@@ -25,7 +25,7 @@ abbé	Moine supérieur d’une abbaye.
 abc	Petit livret contenant l’alphabet et la combinaison des lettres pour enseigner à lire.
 abcès	Poche de pus dans une cavité formée aux dépens des tissus environnants.
 abdo	Muscle abdominal.
-abdomen	Ventre.|Partie arrière du corps des insectes.
+abdomen	Ventre.|Partie arrière du corps des insectes.	écrit
 abeille	Insecte hyménoptère ailé, appartenant à la super-famille des apoïdes, important pollinisateur qui se nourrit généralement de nectar.
 aber	Vallée d’un petit fleuve côtier envahie par la mer.
 abhorré	Qui est considéré comme une horreur.
@@ -42,7 +42,7 @@ aboi	Cris de la meute qui entoure la bête chassée dans une chasse à courre.
 aboli	Mis hors d’usage ; réduit à néant.
 abolir	Mettre hors d’usage, anéantir, supprimer, abroger.|Faire disparaître.
 abonder	Avoir en quantité plus que suffisante, en grande quantité.|Être en grande quantité.
-abonner	Souscrire un abonnement pour quelqu’un, par exemple à un journal.
+abonner	Souscrire un abonnement pour quelqu’un, par exemple à un journal.	écrit
 abonné	Personne qui a contracté un abonnement.
 abord	Accueil fait par quelqu’un.|Accès.|Espace entourant un lieu.
 aborder	Arriver au bord, prendre terre.|S’approcher de.|Entrer en collision avec (un navire).
@@ -634,7 +634,7 @@ angéite	Inflammation des vaisseaux sanguins ou lymphatiques.
 angélus	Prière en l’honneur du mystère de l’incarnation, qui commence par le mot « Angelus » et qui se fait trois fois le jour, le matin, à midi et le soir.|Sonnerie de cloche qui se fait au moment de cette prière.
 anhydre	Qui ne contient pas d’eau.
 aniline	Composé organique aromatique de formule brute C₆H₅NH₂, appartenant à la classe des amines.
-animal	Être vivant capable de sentir et de se déplacer.|Bête, par opposition à l’homme.
+animal	Être vivant capable de sentir et de se déplacer.|Bête, par opposition à l’homme.	écrit
 anime	Petite cuirasse composée de lames de métal, utilisée au Moyen Âge.|Dessin animé japonais.
 animer	Douer de vie un corps organisé.|Douer de vivacité, de mouvement, d’une sorte de vie.|Donner de la force et de la chaleur à un ouvrage d’esprit, à un discours, soit par les traits vifs et brillants que l’on y jette…
 animus	Intention de possession d’un bien.
@@ -871,7 +871,7 @@ arum	Plante dont la fleur est formée d’une spathe en forme de cornet s’éle
 arvale	Prêtre du culte des moissons et récoltes dans la Rome antique.
 aryen	Relatif à la race supérieure blanche.
 arçon	Une des deux pièces de bois cintrées qui forment le corps de la selle.
-arène	Espace recouvert de sable où avaient lieu les combats et les jeux.|Lieu d’affrontement.
+arène	Espace recouvert de sable où avaient lieu les combats et les jeux.|Lieu d’affrontement.	écrit
 aréna	Enceinte couverte pouvant accueillir des spectacles, des concerts ou des évènements sportifs.
 aréole	Petite aire, petite surface.|Disque plus ou moins coloré et grenu qui entoure le mamelon du sein.
 arête	Os long, mince et pointu qui se trouve dans la chair de certains poissons.|Squelette entier du poisson.|Ligne formée par la réunion de deux surfaces inclinées l’une sur l’autre.
@@ -1320,7 +1320,7 @@ baobab	Arbre de grande taille de la famille des Malvacées poussant dans les pay
 baou	Rocher escarpé, en Provence et sur la Côte d’Azur.
 baptême	Immersion rituelle par laquelle on est initié à la vie spirituelle.
 baquet	Petit cuvier, généralement de bois, dont les bords sont assez bas.
-bar	Débit de boissons.|Poisson de mer à la chair délicate, aussi appelé loup.
+bar	Débit de boissons.|Poisson de mer à la chair délicate, aussi appelé loup.	écrit
 bara	Travail, boulot.|Arnaque faite par un brouteur, arnaque sur Internet.
 barai	Langue koiariane parlée en Papouasie-Nouvelle-Guinée.
 baraka	Bénédiction ou protection divine.|Chance ; veine.
@@ -1426,7 +1426,7 @@ batal	Bateau.
 batard	Ver rouge, capturé dans les rochers côtiers, pour amorcer.
 batave	Relatif à la région ou à la population germanique de Batavie, région de la Germanie inférieure située au nord du Rhin à l’époque romaine.
 batavia	Laitue craquante et tendre, dotée d'une grosse pomme vert clair ou vert jaune, gaufrée, avec les bords découpés, au goût légèrement sucré.
-bateau	Embarcation qui sert à naviguer.
+bateau	Embarcation qui sert à naviguer.	écrit
 bath	Super ; bon ; agréable.
 batik	Technique d’impression des étoffes à l’aide de cire qui permet de réserver des zones de décor qui ne seront pas imprégnées lors des passages dans les…
 batiste	Espèce de toile de lin ou de chanvre très fine et d’un tissu très serré.
@@ -1764,7 +1764,7 @@ blesser	Se faire du mal à soi-même par accident, par mégarde ou à dessein.
 blessé	Qui a subi une ou des blessures.|Qui est atteint dans son honneur, dans son orgueil.|Personne qui a subi une ou des blessures.
 blet	Dont la chair s’est ramollie et tachée, sans être encore gâtée, en parlant des fruits.
 blette	Nom de différentes plantes potagères cultivées pour leurs larges feuilles.|Nom donné à des rejetons de châtaigniers employés en tonnellerie.
-bleu	La couleur du ciel par beau temps.|Marque laissée sur la peau par un choc.
+bleu	La couleur du ciel par beau temps.|Marque laissée sur la peau par un choc.	écrit
 bleuet	Centaurée annuelle dont les inflorescences sont bleues et qui croît dans les blés.|Cette plante elle-même.
 bleui	Qui est devenu bleu.
 bleuir	Rendre bleu.|Devenir bleu.
@@ -1860,7 +1860,7 @@ boiter	Clocher, incliner à chaque pas son corps plus d’un côté que de l’a
 boiteux	Qui boite.|Personne qui boite.
 boitier	Coffret à plusieurs compartiments.
 boitte	Appât pour pêcher la morue.
-bol	Récipient rond et creux, sans anse, où l’on boit ou mange.
+bol	Récipient rond et creux, sans anse, où l’on boit ou mange.	écrit
 bola	Instrument constitué par un ensemble de cordes auxquelles sont attachées des boules, que l’on lance pour attraper un animal.|Langue burmique (lolo-birmane) parlée dans l’ouest du Yunnan en Chine.|Langue de l’Ouest de l’Afrique, aussi connue sous le nom de mancagne. Son code ISO 639-3 est knf.
 bolcho	Bolchevique.
 boldo	Nom usuel de Peumus boldus, arbuste à feuilles ((pérenne))s de la famille des Monimiacées (Monimiaceae), endémique du Chili…
@@ -1900,7 +1900,7 @@ bonir	Autre orthographe de bonnir.
 bonite	Poisson de mer de la même famille que les thons, présent dans les tropiques et les régions limitrophes.
 bonjour	Salutation.
 bonnard	Sympathique, de caractère agréable, bon enfant. En parlant d’une chose : sans problème, qui se déroule bien.
-bonne	Employée de maison.
+bonne	Employée de maison.	écrit
 bonnet	Coiffure faite ordinairement de tissu, de tricot ou de peau et dont la forme varie.
 bonobo	Espèce de singe anthropoïde arboricole africain, moins grand que le chimpanzé commun et à la face foncée.
 bonsaï	Arbre cultivé en pot auquel des soins particuliers sont apportés en vue de lui conserver des proportions considérablement réduites par rapport à…
@@ -2182,7 +2182,7 @@ brisoir	Instrument qui sert à briser certaines choses et principalement le chan
 brisque	Chevron d’ancienneté d’un soldat rengagé.
 bristol	Sorte de papier assez fort, fabriqué à l'origine par la superposition de papiers plus fins, employé pour le dessin…|Invitation imprimée sur du papier luxueux.
 brisure	Partie brisée, cassée.|Rupture de quelque chose de matériel.|Partie d’un ouvrage de menuiserie ou de serrurerie qui se replie les unes sur les autres au moyen de charnières.
-brisé	Cassé, mis en pièces.
+brisé	Cassé, mis en pièces.	écrit
 brisée	Branche que le piqueur rompt à un arbre ou un arbuste et qu’il place dans son chemin pour reconnaître l’endroit où est la bête et où il l’a…
 britva	Rasoir.
 brize	Nom usuel des plantes du genre Briza de la famille des Poacées (Poaceae).
@@ -2883,7 +2883,7 @@ cautère	Instrument qui sert à brûler les tissus.
 cavale	Jument.|Évasion, fuite d’une personne détenue en prison.
 cavaler	Courir en tous sens, ne jamais être immobile, ne pas avoir de repos.|Être en cavale, en fuite.|Partir, filer, prendre la fuite, se sauver, s’évader.
 cave	Étage souterrain.
-caveau	Petite cave.|Construction souterraine servant de tombeau.
+caveau	Petite cave.|Construction souterraine servant de tombeau.	écrit
 caver	Creuser, miner. (sur le massif Alpin on dit chaver ou tchaver)
 caverne	Cavité naturelle dans des rochers, dans des montagnes, sous terre.
 cavet	Moulure concave dont le profil est d’un quart de cercle, il est spécifique de l’ordre dorique
@@ -3718,7 +3718,7 @@ cor	Callosité douloureuse qui affecte le pied et ordinairement causé par la co
 corah	Foulard d’Inde en pure soie, écrue ou imprimée
 corail	Animal marin, microscopique et symbiotique vivant en colonie et construisant le récif corallien.|Récif constitué par les colonies de coraux ou leurs restes.
 corbac	Corbeau.
-corbeau	Grand oiseau au plumage noir.
+corbeau	Grand oiseau au plumage noir.	écrit
 corbin	Ancien synonyme de corbeau ou de grand corbeau (oiseau).
 cordage	Corde de dimension plus ou moins grande qui sert au gréement et à la manœuvre d’un navire.
 corde	Tortis fait ordinairement de chanvre et quelquefois de coton, de laine, de soie, d’écorce d’arbres, de poil, de crin…|Câble tendu en l’air et attaché par les deux bouts, sur lequel certains bateleurs dansent.|Fil de boyau ou de métal, etc., que l’on tend sur certains instruments de musique et que l’on fait résonner avec les doigts, ou avec un archet…
@@ -3836,7 +3836,7 @@ country	Style de musique étatsunien à la rythmique traînante, sentimentale ou
 coup	Impression que fait un corps sur un autre en le frappant.|Se dit en parlant des choses qui nuisent, qui causent un sentiment pénible, etc.|Décharge et bruit que font les armes à feu lorsqu’on les tire.
 coupage	Action de mêler une liqueur avec une autre liqueur plus ou moins forte.
 coupant	Qui coupe.
-coupe	Verre à pied large et peu profond.|Trophée remis au vainqueur d’une compétition.|Manière de tailler les cheveux ou un vêtement.
+coupe	Verre à pied large et peu profond.|Trophée remis au vainqueur d’une compétition.|Manière de tailler les cheveux ou un vêtement.	écrit
 coupeau	Copeau de métal que le graveur fait tomber avec son burin.|Sommet, cime d’une montagne.
 couper	Diviser un corps continu, avec quelque chose de tranchant.|Tailler suivant les règles de l’art.|Interrompre, arrêter, faire cesser.
 coupet	Coquille univalve du genre cône.
@@ -3848,7 +3848,7 @@ coupoir	Instrument dont on se sert dans la fabrication des monnaies et dans diff
 coupole	Voûte hémisphérique ou engendrée par une demi-ellipse.
 coupon	Ce qui reste d’une pièce d’étoffe ou de toile qu’on a débitée.|Billet joint à un titre et qu’on en détachait pour toucher l’intérêt de ce titre quand il était échu.
 coupure	Séparation ou division faite en tranchant dans un corps continu.|Fragment.
-coupé	Tranché, divisé en morceaux.|Voiture à deux portes.
+coupé	Tranché, divisé en morceaux.|Voiture à deux portes.	écrit
 coupée	Coupure du pont d’un navire de commerce dont l’arrière est exhaussé pour donner aux cabines plus d’élévation.
 couque	Brioche, petit pistolet, biscuit, pain d'épice ou viennoiserie, nom générique donné aux pâtisseries.|Biscuit, de différentes formes (sapins et père Noël, fleurs, etc.) que l’on déguste surtout au temps des fêtes.
 cour	Espace découvert qui dépend d’une maison, d’un hôtel, etc., et qui est entouré de murs ou de bâtiments.|Le souverain et ses ministres ; le gouvernement d’une monarchie.|Tribunal supérieur.
@@ -5581,7 +5581,7 @@ fausser	Rendre faux, déformer la réalité, la vérité ou l'exactitude de quel
 fausset	Petite cheville de bois servant à boucher le trou que l’on fait à un tonneau pour en goûter le contenu.|Technique vocale utilisant le registre le plus aigu.|Voix très aiguë.
 faute	Manquement plus ou moins grave à un devoir, à une loi, à une règle, à un usage, à une convenance.|Manquement contre les règles de l'art ; imperfection dans un ouvrage.|Manque ; manque de vivres, disette.
 fauter	Commettre une faute, se tromper.
-fauteur	Personne qui provoque ou favorise un désordre.
+fauteur	Personne qui provoque ou favorise un désordre.	écrit
 fautif	Qui est sujet à faillir, à faire défaut, à faire erreur.|Qui a commis une faute.|Qui représente une faute, qui contient une faute, en parlant des choses.
 fautre	Se dit des pièces de grosse étoffe de laine, qui servent à éponger les feuilles.
 fauve	Animal féroce, dangereux, avec un comportement de prédateur.
@@ -5629,12 +5629,12 @@ fenouil	Plante aromatique, de la famille des Apiacées, qui porte des fleurs jau
 fente	Division en long pratiquée à un corps, à une masse quelconque.|Petite ouverture en long.
 fenton	Tige de fer de forme carrée, ayant 10 ou 15 mm de section, qui peut-être transformée en divers objets.
 fenêtre	Ouverture dans la platine d’une montre.
-fer	Métal gris, très employé, qui rouille à l’humidité.
+fer	Métal gris, très employé, qui rouille à l’humidité.	écrit
 ferlage	Action de plier une voile sur sa vergue.
 ferler	Relever une voile pli par pli, sur la vergue, après l’avoir carguée, et l’attacher au moyen de rubans.
 fermage	Mode d’exploitation agricole louant un domaine rural à un fermier qui cultive les terres en échange d’une rente payable en argent et invariable pour…
 fermant	Qui se ferme.
-ferme	Exploitation agricole : les bâtiments et les terres d’un agriculteur.|Qui a de la consistance, qui offre une certaine résistance.
+ferme	Exploitation agricole : les bâtiments et les terres d’un agriculteur.|Qui a de la consistance, qui offre une certaine résistance.	écrit
 ferment	Ensemble d’êtres microscopiques vivant et se développant aux dépens de certaines matières organiques dont ils provoquent la destruction moléculaire.|Ce qui fait naître ou entretient un sentiment ou un état.
 fermer	Clore ce qui était ouvert, par une porte, un couvercle, une trappe, etc.|Boucher une ouverture, une entrée, un passage et se dit en parlant des objets qui servent à la clôture.
 fermeté	État de ce qui est ferme, difficile à ébranler, de ce qui ne chancelle point.|Vigueur, force.|Assurance, en parlant de la Manière d’agir ou de parler.
@@ -8918,7 +8918,7 @@ maid	Servant·e, bonne, soubrette, généralement une femme.
 maie	Pétrin de boulanger.|Huche à pain, servant à le pétrir et le ranger.
 maigre	Qui contient peu ou pas de graisse ou de liant.|Qui a un manque de chair par rapport à sa taille, à son ossature, en parlant d'un être vivant.|Qui est faible dans son genre, en parlant d'une chose.
 maigrir	Devenir maigre.|Faire paraître maigre.
-mail	Message envoyé par Internet.|Allée bordée d’arbres, où l’on se promène.
+mail	Message envoyé par Internet.|Allée bordée d’arbres, où l’on se promène.	écrit
 mailer	Envoyer par courrier électronique.
 mailing	Prospection, démarchage ou vente par voie postale ou électronique.
 maille	Chacune des boucles que forment des fils croisés ou noués en un point et qui constituent un tissu plus ou moins lâche.|Nœuds faits de corde, de fil, etc., dans les filets. Trame d’un filet.|Ouverture que les nœuds d’un tricot ou d’un filet laissent entre eux.
@@ -8944,7 +8944,7 @@ makala	Charbon de bois.|Beignet.
 makhzen	Gouvernement chérifien.
 maki	Espèce de la famille des lémuridés vivant à Madagascar et dans l’archipel des Comores, à museau allongé…
 makrout	Pâtisserie maghrébine à base de semoule de blé dur et de pâte de dattes, de figues ou d’amandes, roulée…
-mal	Douleur, maladie.|Ce qui est contraire au bien.
+mal	Douleur, maladie.|Ce qui est contraire au bien.	écrit
 malabar	Personnage costaud.
 malade	Dont la santé est altérée.|Personne en mauvaise santé.|Personne faisant l'objet des soins d'un médecin ou d'un établissement de santé. (syn. : patient)
 maladie	Problème de santé chez un être vivant qui se traduit par une baisse des capacités physiques ou par un dysfonctionnement…
@@ -8964,7 +8964,7 @@ mali	Somme déficitaire sur la dépense faite.
 malice	Inclination à nuire, à mal faire, à causer de la peine.|Finesse, habileté, subtilité.
 malien	Qui se rapporte au Mali, à ses habitants.
 malik	Régent, dirigeant.
-malin	Rusé, débrouillard.|Qui prend plaisir à nuire.
+malin	Rusé, débrouillard.|Qui prend plaisir à nuire.	écrit
 malique	Qualifie un acide organique, de formule brute C₄H₆O₅, présent dans les fruits.
 malle	Coffre dont on se sert en voyage pour le transport de ses effets.|Coffre de voiture.
 malm	Partie supérieure du Jurassique, dite aussi jurassique blanc.
@@ -9512,7 +9512,7 @@ moghol	Langue mongole parlée dans la province de Hérât, en Afghanistan par de
 mohair	Laine provenant du poil des chèvres de race angora et permettant la confection d’étoffes soyeuses et légères.
 mohave	Langue parlée en Amérique du Nord, appartenant au groupe linguistique Yuman-Cochimí.
 mohican	Dernier représentant de quelque chose.
-moi	Pronom qui désigne la personne qui parle.
+moi	Pronom qui désigne la personne qui parle.	écrit
 moie	Petite meule de blé ou de seigle.
 moignon	Ce qui reste d’un bras, d’une jambe, d’une cuisse coupée.|Ce qui reste d’une grosse branche d’arbre qui a été coupée ou brisée.
 moindre	Comparatif de petit : Plus petit.|Superlatif de petit : Le plus petit.
@@ -9639,7 +9639,7 @@ morve	Humeur qui découle des narines.|Maladie bactérienne grave, avec fièvre,
 morveux	Qui a la morve au nez.
 mosan	De la Meuse, du bassin de la Meuse.
 mosquée	Édifice où les musulmans s’assemblent pour la prière.
-mot	Suite de sons ou de lettres qui a un sens.
+mot	Suite de sons ou de lettres qui a un sens.	écrit
 motard	Motocycliste de l’armée ou de la gendarmerie.|Motocycliste.
 motel	Hôtel situé au bord d’une route accueillant principalement des automobilistes qui peuvent parfois garer leur automobile juste devant leur porte de…
 motet	Psaume ou autres paroles latines mises en musique pour être chantées à l’église et qui ne font pas partie de l’office divin.
@@ -9823,7 +9823,7 @@ mâchage	Action de mâcher.
 mâche	Nom vulgaire de Valerianella locusta, plante potagère de la famille des Caprifoliaceae (caprifoliacées) que l'on mange en salade.|Tanin du vin.
 mâcher	Broyer un aliment ou un objet à l’aide des dents et de la mâchoire.
 mâcheur	Celui qui mâche.
-mâle	Homme, ou animal du sexe masculin.
+mâle	Homme, ou animal du sexe masculin.	écrit
 mânes	Nom que les anciens Romains donnaient aux âmes des défunts.
 mât	Pièce (de bois, de tôle ou d’acier, d'aluminium ou de fibre de carbone), longue, ronde et droite…|Pièce de bois servant à porter des drapeaux, des oriflammes, comme une grande hampe.
 mâter	Garnir un navire de ses mâts.
@@ -10154,7 +10154,7 @@ noircir	Rendre noir, passer au noir.
 noise	Style musical qui consiste à ajouter du bruit sur une bande son originale.
 noix	Fruit charnu produit par le noyer (Juglans).|Graine oléagineuse comestible contenue dans la coque.
 noliser	Affréter, fréter un navire, une embarcation.
-nom	Mot qui sert à désigner une personne, un animal ou une chose.
+nom	Mot qui sert à désigner une personne, un animal ou une chose.	écrit
 nomade	Membre d’un peuple qui n’a pas d’habitation fixe.|Celui ou celle qui change souvent de pays, d’habitation.|Qui est errant, itinérant ; qui n’a pas d’habitation fixe, surtout en parlant des nations, des tribus, des peuplades.
 nombre	Objet de base des mathématiques, que l’on peut rapporter aux notions de pluralité, d’ensemble, de correspondance…|Quantité indéterminée.|Multitude.
 nombrer	Supputer combien il y a d’unités dans une quantité.
@@ -10567,7 +10567,7 @@ ostéine	Substance du tissu osseux.
 ostéite	Inflammation du tissu osseux.
 ostéo	Ostéopathe.
 ostéome	Tumeur formée de tissu osseux , hors du lieu où siègent normalement les os .
-osé	Hardi, audacieux.
+osé	Hardi, audacieux.	écrit
 otage	Personne livrée ou prise afin de garantir des accords entre ennemis.|Personne prise pour faire pression sur quelqu’un, un groupe, ou un État, afin d’obtenir quelque chose d’eux.
 otaku	Personne qui se consacre de façon obsessionnelle à un loisir d’intérieur (littéralement, un loisir pratiqué dans sa maison), tel que les mangas…
 otalgie	Douleur d’oreille.
@@ -10711,7 +10711,7 @@ palan	Assemblage de poulies et de cordages, dont on se sert soit pour exécuter 
 palapa	Grand parasol fixe qui a du chaume ou des feuilles de palmiers en lieu de toile.|Petite paillote sans mur, au toit de chaume ou de feuilles de palmier que l’on retrouve dans certains pays chauds.
 palatin	Relatif au palais.|Relatif au Palatinat, à la Rhénanie-Palatinat en Allemagne.|Dialecte allemand parlé dans la vallée du Rhin, dans le Land de Rhénanie-Palatinat, entre les villes de Deux-Ponts, Kaiserslautern, Alzey, Worms…
 palazzo	Pantalon qui s’évase très largement en partant de la ceinture vers le bas…
-pale	Partie plate d’une hélice ou d’un aviron.
+pale	Partie plate d’une hélice ou d’un aviron.	écrit
 paleron	Partie de l’épaule des équins ou des bovins, qui est plate et charnue.
 palet	Pierre plate et ronde.|Disque dur et épais en caoutchouc qui sert au jeu de hockey sur glace.
 paletot	Vêtement qui se porte par-dessus les autres vêtements.
@@ -11691,7 +11691,7 @@ potée	Grande quantité.
 pou	Très petit insecte parasite sans ailes qui s’attache à plusieurs espèces d’animaux dont l’humain…
 pouacre	Personnage sale, vilain ou malpropre.
 poucave	Mouchard ; personne qui dénonce ; balance.
-pouce	Le plus gros et le plus court des doigts de la main.|Ancienne unité de longueur, d’environ 2,7 centimètres.
+pouce	Le plus gros et le plus court des doigts de la main.|Ancienne unité de longueur, d’environ 2,7 centimètres.	écrit
 poucet	Petit enfant.
 pouche	Sac.
 pouchka	Arme à feu.
@@ -13438,7 +13438,7 @@ sayon	Sorte de casaque ouverte que portaient anciennement les paysans, les solda
 saz	Sorte de luth à manche long ou court d’origine persane, rencontré en Turquie, en Grèce, en Arménie et en Azerbaïdjan.
 saï	Nom vernaculaire de certains singes d’Amérique centrale et d’Amérique du Sud appartenant à la famille des cébidés, également nommés capucins…|Trident japonais non tranchant.
 saïga	Espèce d’antilope eurasienne qu’on trouve encore dans les steppes arides d’Asie centrale (Russie, Kazakstan, Mongolie, etc.)…
-sbire	Homme de main au service de quelqu’un.
+sbire	Homme de main au service de quelqu’un.	écrit
 scaber	Espèce de champignon, de nom scientifique Leccinum scabrum.
 scalp	Cuir chevelu, chevelure détachée du crâne avec la peau.
 scalpel	Sorte de couteau pointu, à lame fixe, à un ou deux tranchants, dont on se sert pour disséquer.
@@ -14975,7 +14975,7 @@ tome	Division intellectuelle d’un ouvrage, correspondant ou pas avec un volume
 tomer	Diviser en différents tomes.
 tomme	Fromage de montagne au lait de vache ou de chèvre, existant en plusieurs variétés : pâte molle, persillée ou pressée non cuite.
 tommy	Soldat de l’armée britannique.
-ton	Hauteur ou inflexion de la voix.|Nuance d’une couleur.
+ton	Hauteur ou inflexion de la voix.|Nuance d’une couleur.	écrit
 tonal	Qui se rapporte au ton, à la hauteur du son. Qui possède des tons.
 tondeur	Celui qui tond.|Celui qui tondait les draps et les étoffes.
 tondre	Couper à ras la laine ou le poil des bêtes.|Couper ras de la végétation.
@@ -16458,7 +16458,7 @@ zêta	Ζ, Ζ, sixième lettre et quatrième consonne de l’alphabet grec.
 élixir	Liqueur spiritueuse qui résulte du mélange de certains sirops avec de l’alcool.|Liqueur réputée dotée d’effets magiques.
 éloge	Discours à la louange de quelqu’un ou de quelque chose.|Louange.
 éloigné	Qui est loin.
-élu	Personne choisie par un vote.
+élu	Personne choisie par un vote.	écrit
 éluder	Éviter avec adresse par désir de se dérober.
 élusif	Qui élude, qui se dérobe, qui esquive ou escamote, qui détourne ou contourne avec adresse, insaisissable.
 élution	Séparation de deux substances adsorbées, entrainées par un solvant.
@@ -16621,7 +16621,7 @@ zêta	Ζ, Ζ, sixième lettre et quatrième consonne de l’alphabet grec.
 étançon	Grosse pièce de bois qu’on met sous un mur, sous une charpente, sous un navire en construction, sous des terres minées, pour les soutenir.|Pièce servant à relier le sep à l'age d'une charrue.
 étape	Lieux d'arrêt et de repos le long d'un trajet.|Lieu où l’on s'arrête dans le cours d’un déplacement successif, tel que colonisation, acclimatement, etc.|Partie de la période d'une évolution, d'une transformation, d'une mutation, etc.
 état	Disposition dans laquelle se trouve une personne, une chose, une affaire.|Profession, condition.
-étau	Outil à deux mâchoires qui serre et maintient une pièce.
+étau	Outil à deux mâchoires qui serre et maintient une pièce.	écrit
 étayage	Action d’étayer ou état de ce qui est étayé.
 étayer	Appuyer, soutenir une structure avec un ou des étais.|Ajouter de la crédibilité à un discours, une thèse.
 éteint	Qui ne se consume plus, en parlant d’un feu.|En situation de non-fonctionnement, en parlant d’un appareil mécanique ou électrique (en particulier une lampe).

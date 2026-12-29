@@ -46,7 +46,7 @@ Retirer un mot refabrique toutes les grilles : celles déjà relues changent. Co
 - Sens vieillis, rares, argotiques, péjoratifs, injurieux ou régionaux : écartés. Sens de spécialité ou familiers : seulement s'ils ouvrent la page du Wiktionnaire, sont très traduits, ou faute de mieux.
 - Le premier sens du Wiktionnaire passe devant, sauf s'il est bien moins attesté ; les suivants doivent l'être assez (traductions et exemples).
 - Un mot qui n'a que des sens hors d'usage n'est pas exigé (il reste accepté).
-- `corrections.tsv` remplace à la main quelques définitions, avec leur source.
+- `corrections.tsv` remplace à la main quelques définitions, avec leur source ; `écrit` en troisième champ quand le texte n'est pas celui du Wiktionnaire.
 
 ## Mots crus
 
@@ -61,7 +61,7 @@ La `cle` est la forme de la roue : minuscules, sans accent, `œ` en `oe`, `æ` e
 |---|---|---|
 | `mots_exiges.tsv` | `cle`, `mot`, fréquence par million | une ligne par écriture : `pecher` a deux lignes (pêcher, pécher) |
 | `mots_acceptes.tsv` | `cle`, puis les écritures séparées par `,` | second champ absent si la seule écriture est la `cle` |
-| `definitions.tsv` | `mot`, 1 à 3 définitions séparées par `\|` | couvre les mots exigés et les mots de base acceptés ; source : Wiktionnaire. Absent = pas de définition |
+| `definitions.tsv` | `mot`, 1 à 3 définitions séparées par `\|`, `écrit` éventuel | couvre les mots exigés et les mots de base acceptés ; source : Wiktionnaire. Absent = pas de définition |
 
 ## Grilles
 

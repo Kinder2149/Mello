@@ -20,12 +20,14 @@ void main() {
   }
 
   Future<void> ouvrir(WidgetTester tester, Partie partie) =>
-      tester.pumpWidget(Directionality(
-        textDirection: TextDirection.ltr,
-        child: MediaQuery.fromView(
-          view: tester.view,
-          child: EcranJeu(partie: partie),
+      tester.pumpWidget(WidgetsApp(
+        color: const Color(0xFF000000),
+        pageRouteBuilder: <T>(RouteSettings reglages, WidgetBuilder page) =>
+            PageRouteBuilder<T>(
+          settings: reglages,
+          pageBuilder: (context, _, _) => page(context),
         ),
+        home: EcranJeu(partie: partie, dictionnaire: donnees.dictionnaire),
       ));
 
   String enCours(WidgetTester tester) =>
@@ -321,13 +323,150 @@ void main() {
     await jouer(tester, partie, motBonus(grande, donnees));
     await jouer(tester, partie, grande.mots.first.cle);
     expect(tester.takeException(), isNull);
-    // L'écran de fin aussi.
+    // L'écran de fin et les définitions aussi.
     for (final mot in grande.mots) {
-      partie.proposer(mot.cle);
+      if (!partie.trouves.contains(mot.cle)) {
+        await jouer(tester, partie, mot.cle);
+      }
     }
-    await ouvrir(tester, partie);
-    await tester.pump();
     expect(tester.takeException(), isNull);
+    for (final mot in grande.mots) {
+      final bouton = find.byKey(ValueKey('mot-${mot.cle}'));
+      await tester.ensureVisible(bouton);
+      await tester.pump();
+      expect(tester.getSize(bouton).height, greaterThanOrEqualTo(56));
+      await tester.tap(bouton);
+      await tester.pumpAndSettle();
+      final retour = tester.getRect(find.byKey(const ValueKey('retour')));
+      expect(ecran.expandToInclude(retour), ecran);
+      expect(retour.height, greaterThanOrEqualTo(56));
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('retour')));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  Future<void> appuyer(WidgetTester tester, String cle) async {
+    final cible = find.byKey(ValueKey(cle));
+    await tester.ensureVisible(cible);
+    await tester.pump();
+    await tester.tap(cible);
+    await tester.pumpAndSettle();
+  }
+
+  Finder sources() => find.textContaining('CC BY-SA 4.0');
+
+  testWidgets('toucher un mot trouvé ouvre sa définition et sa source',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
+    final c = mot.cases.first;
+    // Rien à lire tant que le mot n'est pas trouvé.
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    expect(sources(), findsNothing);
+    await jouer(tester, partie, 'etau');
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    expect(find.text('ÉTAU'), findsOneWidget);
+    expect(
+        find.textContaining(
+            donnees.dictionnaire.fiches('etau').first.definitions.first),
+        findsOneWidget);
+    expect(sources(), findsOneWidget);
+    await appuyer(tester, 'retour');
+    expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
+    // Le retour d'Android referme aussi la définition.
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(sources(), findsNothing);
+  });
+
+  testWidgets('à un croisement, les deux mots sont accessibles',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    final mots = partie.grille.mots;
+    final (a, b, c) = [
+      for (final a in mots)
+        for (final b in mots)
+          if (a.horizontal && !b.horizontal)
+            for (final c in a.cases)
+              if (b.cases.contains(c)) (a, b, c),
+    ].first;
+    await jouer(tester, partie, a.cle);
+    await jouer(tester, partie, b.cle);
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    for (final m in [a, b]) {
+      for (final fiche in donnees.dictionnaire.fiches(m.cle)) {
+        expect(find.text(fiche.ecriture.toUpperCase()), findsOneWidget);
+      }
+    }
+  });
+
+  testWidgets('« Une case » découvre sans ouvrir de définition',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    await jouer(tester, partie, 'etau');
+    final c = partie.grille.mots.firstWhere((m) => m.cle == 'etau').cases.first;
+    await toucher(tester, 'une-case');
+    await appuyer(tester, 'case-${c.colonne}-${c.ligne}');
+    expect(sources(), findsNothing);
+    expect(find.text('Annuler'), findsOneWidget);
+  });
+
+  testWidgets('écran de fin : tous les mots se consultent, dernier compris',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    for (final mot in partie.grille.mots) {
+      if (!partie.trouves.contains(mot.cle)) {
+        await jouer(tester, partie, mot.cle);
+      }
+    }
+    for (final mot in partie.grille.mots) {
+      await appuyer(tester, 'mot-${mot.cle}');
+      for (final fiche in donnees.dictionnaire.fiches(mot.cle)) {
+        expect(find.text(fiche.ecriture.toUpperCase()), findsOneWidget);
+        expect(fiche.definitions, isNotEmpty);
+      }
+      expect(sources(), findsWidgets);
+      await appuyer(tester, 'retour');
+    }
+    expect(find.byKey(const ValueKey('fin-bonus')), findsNothing);
+  });
+
+  testWidgets('les mots bonus se consultent, avec ou sans définition',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    await appuyer(tester, 'voir-bonus');
+    expect(find.text('Pas encore de mot bonus.'), findsOneWidget);
+    await appuyer(tester, 'retour');
+    final sans = suites(partie.grille.roue).firstWhere((s) =>
+        s.length > 2 &&
+        donnees.acceptes.contains(s) &&
+        partie.grille.mots.every((m) => m.cle != s) &&
+        donnees.dictionnaire.fiches(s).first.definitions.isEmpty);
+    await jouer(tester, partie, sans);
+    await appuyer(tester, 'voir-bonus');
+    expect(find.text('Pas de définition pour ce mot.'), findsOneWidget);
+    expect(sources(), findsNothing);
+    await appuyer(tester, 'retour');
+    // Depuis l'écran de fin aussi.
+    for (final mot in partie.grille.mots) {
+      if (!partie.trouves.contains(mot.cle)) {
+        await jouer(tester, partie, mot.cle);
+      }
+    }
+    await appuyer(tester, 'fin-bonus');
+    expect(find.text('Pas de définition pour ce mot.'), findsOneWidget);
   });
 
   testWidgets('l\'application s\'ouvre sur la première grille', (tester) async {

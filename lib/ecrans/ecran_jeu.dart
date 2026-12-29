@@ -2,18 +2,23 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../donnees/dictionnaire.dart';
 import '../logique/grille.dart';
 import '../logique/partie.dart';
+import 'bouton.dart';
 import 'couleurs.dart';
+import 'ecran_definitions.dart';
 import 'ecran_fin.dart';
 import 'roue.dart';
 import 'vue_grille.dart';
 
 /// Une grille à jouer : la grille, le mot en cours, la roue.
 class EcranJeu extends StatefulWidget {
-  const EcranJeu({super.key, required this.partie});
+  const EcranJeu(
+      {super.key, required this.partie, required this.dictionnaire});
 
   final Partie partie;
+  final Dictionnaire dictionnaire;
 
   @override
   State<EcranJeu> createState() => _EcranJeuState();
@@ -68,9 +73,31 @@ class _EcranJeuState extends State<EcranJeu> {
         _message = '';
       });
 
-  void _toucher(Case c) => setState(() {
+  /// Après « Une case », découvre la case ; sinon ouvre la définition des mots
+  /// trouvés qui passent par elle (deux à un croisement).
+  void _toucher(Case c) {
+    if (_choixCase) {
+      setState(() {
         if (widget.partie.reveler(c)) _choixCase = false;
       });
+      return;
+    }
+    final cles = [
+      for (final m in widget.partie.grille.mots)
+        if (widget.partie.trouves.contains(m.cle) && m.cases.contains(c)) m.cle,
+    ];
+    if (cles.isNotEmpty) _definir(cles);
+  }
+
+  void _definir(List<String> cles, {String? titre}) => ouvrirDefinitions(
+        context,
+        widget.dictionnaire,
+        cles,
+        titre: titre,
+      );
+
+  void _voirBonus() =>
+      _definir(widget.partie.bonus.toList(), titre: 'Mots bonus');
 
   void _changer(String mot) => setState(() {
         _enCours = mot;
@@ -93,7 +120,17 @@ class _EcranJeuState extends State<EcranJeu> {
   @override
   Widget build(BuildContext context) {
     final partie = widget.partie;
-    if (partie.terminee) return EcranFin(numero: partie.grille.numero);
+    if (partie.terminee) {
+      return EcranFin(
+        numero: partie.grille.numero,
+        mots: [
+          for (final m in partie.grille.mots)
+            (cle: m.cle, libelle: partie.ecritures[m.cle]!.join(', ')),
+        ],
+        surMot: (cle) => _definir([cle]),
+        surBonus: partie.bonus.isEmpty ? null : _voirBonus,
+      );
+    }
     final message = _choixCase ? 'Touchez une case.' : _message;
     return LayoutBuilder(
       builder: (context, place) => Padding(
@@ -104,7 +141,8 @@ class _EcranJeuState extends State<EcranJeu> {
               child: VueGrille(
                 grille: partie.grille,
                 lettres: partie.lettres,
-                surCase: _choixCase ? _toucher : null,
+                surCase: _toucher,
+                choix: _choixCase,
               ),
             ),
             SizedBox(
@@ -146,14 +184,20 @@ class _EcranJeuState extends State<EcranJeu> {
                     left: 0,
                     top: 0,
                     width: 56,
-                    height: 44,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        'Bonus\n${partie.bonus.length}',
-                        key: const ValueKey('compteur-bonus'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 18, height: 1.1),
+                    height: 56,
+                    child: Bouton(
+                      key: const ValueKey('voir-bonus'),
+                      action: _voirBonus,
+                      plein: false,
+                      marge: 2,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          'Bonus\n${partie.bonus.length}',
+                          key: const ValueKey('compteur-bonus'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 18, height: 1.1),
+                        ),
                       ),
                     ),
                   ),
@@ -197,31 +241,18 @@ class _Aide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Semantics(
-        button: true,
-        child: GestureDetector(
-          key: ValueKey('aide-$nom'),
-          behavior: HitTestBehavior.opaque,
-          onTap: action,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: enfonce ? Couleurs.blanc : Couleurs.mer,
-              border: Border.all(color: Couleurs.mer, width: 2),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  libelle,
-                  style: TextStyle(
-                    color: enfonce ? Couleurs.encre : Couleurs.blanc,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+      child: Bouton(
+        key: ValueKey('aide-$nom'),
+        action: action,
+        plein: !enfonce,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            libelle,
+            style: TextStyle(
+              color: enfonce ? Couleurs.encre : Couleurs.blanc,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ),
