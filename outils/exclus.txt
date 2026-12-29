@@ -1,0 +1,26 @@
+# Mots jamais demandés dans une grille (ils restent acceptés en bonus).
+# Un ou plusieurs mots par ligne, avec leurs accents ; ce qui suit « # » est ignoré.
+
+# Sexe et corps intime
+anal anus bander baiser baise bite bitte bordel boxon branler chatte clito coït con cochonne couille cul
+enculer éjaculer érotique érotisme fellation fesse gland gode gouine lubrique luxure nichon nique niquer
+nymphe orgasme orgie pénis peloter pine pipe porno porn putain pute queue sexe sexuel sexy sodomie sperme
+string téton vagin viol violer violeur vulve zizi zob partouze tapin michton gigolo maquereau nibard
+pénétrer jouir branleur bandant capote stérilet inceste pédophile lesbien gay homo travelo trans
+# Injures, grossièretés, excréments
+abruti andouille bâtard batard beauf bigleux boche boudin bougnoul chiant chier chieur chiotte connard
+conne connerie couillon crétin débile emmerder enfoiré foutre foutu garce gogol gueule merde merder merdeux
+mongol morue nabot nègre négro pédale pédé pétasse pisse pisser pissoir salaud salope saloperie tapette
+tarlouze pouffe poufiasse traînée youpin bicot raton crouille métèque chinetoque rital péquenot plouc
+ordure fumier raclure taré tarer minable débilité crotte crotter péter pet rot roter dégueu dégueulis vomi vomir
+# Sujets pénibles
+suicide nazi nazisme génocide
+# Argot et abréviations peu lisibles
+svp max math pro expo indic flic keuf meuf keum teuf ouf zarbi chelou vénère relou barjo bibine
+# Relecture des échantillons
+cocu rob
+cocaïne ecstasy opium avorter égorger étriper torture torturé torturer lyncher scalper sadique
+puceau pubien mamelon nudité obscène uriner morve morveux herpès hard playboy toxico glande
+branlée bougre défoncé fourrer enflure came nase morfler kleenex
+# Mots trop obscurs repérés à la relecture de la liste entière
+finn for ais lacs

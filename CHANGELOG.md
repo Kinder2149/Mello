@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 1 : base de mots et définitions
+
+**Type** : Fonctionnalité
+
+**Résumé** : Listes des mots demandés et acceptés, définitions, page de relecture `docs/mots.html` et contrôle automatique des règles (vert, avec son test des cas fautifs). Sources : Lexique 4 et Wiktionnaire.
+
+**Déclencheur** : mission « Première version », étape 1.
+
+---
+
 ## 2026-12-29 — Plan prêt : mission « Première version »
 
 **Type** : Plan
