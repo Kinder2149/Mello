@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -7,7 +9,7 @@ plugins {
 // Signature de la version « release » : android/key.properties (jamais versionné).
 // Créé par outils/creer_cle.ps1. Sans lui, la version « release » ne se fait pas.
 val clesFichier = rootProject.file("key.properties")
-val cles = java.util.Properties().apply {
+val cles = Properties().apply {
     if (clesFichier.exists()) clesFichier.inputStream().use { load(it) }
 }
 
