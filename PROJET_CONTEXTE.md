@@ -204,8 +204,11 @@ Mots_du_Large/
 
 ## 10. TESTS ET BANC D'ESSAI
 
-- Commandes N1, N2, N3 : à écrire par la mission (N1 : contrôles de `outils/`, `flutter analyze`, `flutter test`).
-- Résumé du dernier N3 de `main` : aucun
-- Rouges connus : aucun, projet sans code
-- Émulateur : un appareil de test réservé au projet, dans `G:\DEV_RAPIDE\android-avd`
-- Ouvrir en mode démonstration : à écrire par la mission
+- N1, depuis la racine : `flutter analyze`, `flutter test`, et les contrôles de `outils/` en `python -I` (liste dans `outils/README.md` : `controle.py`, `controle_grilles.py`, `test_controle.py`, `test_grilles.py`).
+- N2 : aucun.
+- N3 : `python -I outils/banc.py` (démarre l'émulateur du projet, lance `integration_test/parcours_test.dart`, écrit `docs/banc.md`, arrête l'émulateur qu'il a démarré).
+- Résumé du dernier N3 de `main` : aucun (dernier N3 de la branche : `docs/banc.md`, vert, version 5dc20a9)
+- Rouges connus : aucun
+- Émulateur : `Mello_Test`, réservé au projet, dans `G:\DEV_RAPIDE\android-avd` (créé par le banc avec l'image déjà installée)
+- Ouvrir en mode démonstration : `python -I outils/banc.py demo` (première grille, deux mots déjà trouvés ; l'émulateur reste ouvert, fermer sa fenêtre pour l'arrêter)
+- Fichier d'installation : `flutter build apk --release`, produit `build/app/outputs/flutter-apk/app-release.apk` (clé lue seule par Gradle)

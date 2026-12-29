@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-29 — Étape 10 : banc d'essai et fichier d'installation
+
+**Type** : Fonctionnalité
+
+**Résumé** : Banc `outils/banc.py` (parcours complet sur l'émulateur réservé, résumé dans `docs/banc.md`, mode démonstration). Parcours complet vert. Fichier d'installation produit (41,2 Mo), signé par la clé de Kinder, sans permission Internet, nommé « Mello », installé et ouvert sur l'émulateur en mode avion. Deux défauts corrigés : le réglage de signature ne compilait pas ; le parcours n'attendait pas la lecture de la partie gardée. Prompt de vérification dans `docs/verification_finale.md`.
+
+**Déclencheur** : mission « Première version », étape 10.
+
+---
+
 ## 2026-12-29 — Étape 9 : page « Sources », nom affiché et signature
 
 **Type** : Fonctionnalité
