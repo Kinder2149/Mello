@@ -13,7 +13,7 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : Version famille — Plan prêt
+MISSION : Version famille — En chantier
 REPRISE
   Fait : plan et critères de la mission « Version famille » validés par écrit par Kinder le 2026-12-30 ; maquette validée dans docs/maquette_version_famille.html
   Reste : renommage du dossier par Kinder, puis les 9 étapes de la section 9
@@ -35,7 +35,7 @@ IDÉES PARQUÉES :
 
 | Champ | Valeur |
 |---|---|
-| Nom | Mello (dossier et noms internes : Mots_du_Large) |
+| Nom | Mello (dossier : Mello ; noms internes : Mots_du_Large) |
 | Famille | Perso |
 | Type | Mobile (jeu) |
 | Objectif (1 phrase) | Offrir à la grand-mère de Kinder un jeu de lettres sans publicité, centré sur le plaisir des mots, à la place de « Jardin des Mots ». |
@@ -69,7 +69,7 @@ Pas de ligne « Profil de design » : la compétence `conception` ne se charge p
 ## 3. ARCHITECTURE
 
 ```
-Mots_du_Large/
+Mello/
   outils/        scripts Python : mots, grilles, contrôle
   assets/        grilles, mots acceptés, définitions
   lib/           application : écrans / logique du jeu / données

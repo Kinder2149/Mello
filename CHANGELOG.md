@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Remise en route après renommage du dossier
+
+**Type** : Technique
+
+**Résumé** : Le projet vit dans le dossier `Mello`. La fiche PROJET_CONTEXTE cite le nouveau dossier (identité et architecture) ; les noms internes du code et l'identifiant Android ne changent pas. Fichiers générés régénérés (`flutter clean`, `flutter pub get`). Tests verts : analyse, tests Flutter, les 4 contrôles Python.
+
+**Déclencheur** : mission « Version famille », étape 1.
+
+---
+
 ## 2026-12-30 — Plan de la version famille validé
 
 **Type** : Décision
