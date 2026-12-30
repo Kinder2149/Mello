@@ -109,7 +109,7 @@ Mello/
 - **Mots acceptés en bonus** : liste large, formes conjuguées, féminins et pluriels compris. Un mot bonus ne compte qu'une fois par grille.
 - **Étoiles** : note du niveau, 3 au départ ; « Lettre » et « Case » en retirent une chacune, jamais sous 0, et restent possibles à 0 ; « Mélanger » est gratuit. Meilleur score gardé.
 - **Niveaux** : finir ou passer un niveau ouvre le suivant ; un niveau ouvert reste toujours jouable.
-- **Photos de famille** : dans `assets/photos/`, jamais versionnées, jamais décrites ni envoyées ailleurs, absentes de toute version publique.
+- **Photos de famille** : dans `assets/photos/`, jamais versionnées, jamais décrites ni envoyées ailleurs, absentes de toute version publique. Une seule exception (accord écrit de Kinder, 2026-12-30) : l'APK famille, qui les contient, est déposé dans son dossier Drive « Appli 🚀 ».
 - **Mot inconnu** : message doux, aucune pénalité.
 - **Accents** : la roue est sans accent. Un mot trouvé s'affiche avec ses accents ; si plusieurs mots correspondent (pêche, péché), la définition les montre tous.
 - **Difficulté en vagues** : par série de 10 grilles, 2 faciles (roue de 5 lettres), 6 moyennes (6 lettres), 2 corsées (7 lettres, mots plus rares), jamais deux corsées à la suite. La rareté des mots monte légèrement toutes les 100 grilles.
