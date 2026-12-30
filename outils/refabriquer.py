@@ -17,7 +17,9 @@ def main(sources):
     brut = os.path.join(sources, "kaikki", "raw-wiktextract-data.jsonl.gz")
     assets = os.path.join(RACINE, "assets")
     for script, *arguments in (("construire.py", lexique, extrait, RACINE), ("grilles.py", RACINE),
-                               ("controle.py", lexique, brut, assets), ("controle_grilles.py", assets)):
+                               ("bonus.py", lexique, extrait, brut, RACINE),
+                               ("controle.py", lexique, brut, assets), ("controle_grilles.py", assets),
+                               ("controle_bonus.py", assets)):
         print(f"--- {script}", flush=True)
         code = subprocess.call([sys.executable, "-I", os.path.join(ICI, script), *arguments])
         if code:

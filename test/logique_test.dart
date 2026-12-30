@@ -167,6 +167,22 @@ void main() {
     }
   });
 
+  test('les formes renvoient au mot de base, les sens bizarres sont partis',
+      () {
+    final tua = donnees.dictionnaire.fiches('tua').single;
+    expect(tua.mention, 'forme de tuer');
+    expect(tua.definitions,
+        donnees.dictionnaire.fiches('tuer').first.definitions);
+    String sens(String cle) => [
+          for (final f in donnees.dictionnaire.fiches(cle)) ...f.definitions
+        ].join(' ');
+    expect(sens('ane'), contains('oreilles'));
+    expect(sens('ane'), isNot(contains('ébéniste')));
+    expect(sens('tire'), isNot(contains('échiqueté')));
+    expect(sens('beta'), isNot(contains('quitter l’école')));
+    expect(sens('int'), isNot(contains('octets')));
+  });
+
   test('les mots de même forme sont tous montrés, chacun avec sa source', () {
     expect([for (final f in donnees.dictionnaire.fiches('peche')) f.ecriture],
         containsAll(['pêche', 'péché']));

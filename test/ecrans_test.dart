@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mots_du_large/application.dart';
+import 'package:mots_du_large/donnees/dictionnaire.dart';
 import 'package:mots_du_large/donnees/donnees.dart';
 import 'package:mots_du_large/donnees/progression.dart';
+import 'package:mots_du_large/ecrans/ecran_definitions.dart';
 import 'package:mots_du_large/ecrans/ecran_jeu.dart';
 import 'package:mots_du_large/logique/grille.dart';
 import 'package:mots_du_large/logique/partie.dart';
@@ -467,15 +469,9 @@ void main() {
     await appuyer(tester, 'voir-bonus');
     expect(find.text('Pas encore de mot bonus.'), findsOneWidget);
     await appuyer(tester, 'retour');
-    final sans = suites(partie.grille.roue).firstWhere((s) =>
-        s.length > 2 &&
-        donnees.acceptes.contains(s) &&
-        partie.grille.mots.every((m) => m.cle != s) &&
-        donnees.dictionnaire.fiches(s).first.definitions.isEmpty);
-    await jouer(tester, partie, sans);
+    await jouer(tester, partie, motBonus(partie.grille, donnees));
     await appuyer(tester, 'voir-bonus');
-    expect(find.text('Pas de définition pour ce mot.'), findsOneWidget);
-    expect(sources(), findsNothing);
+    expect(sources(), findsWidgets);
     await appuyer(tester, 'retour');
     // Depuis l'écran de fin aussi.
     for (final mot in partie.grille.mots) {
@@ -484,7 +480,28 @@ void main() {
       }
     }
     await appuyer(tester, 'fin-bonus');
-    expect(find.text('Pas de définition pour ce mot.'), findsOneWidget);
+    expect(sources(), findsWidgets);
+  });
+
+  testWidgets('une forme s\'explique par son mot de base, sinon « mot rare »',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final fiches = donnees.dictionnaire.fiches('tua');
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.ltr,
+      child: MediaQuery(
+        data: const MediaQueryData(),
+        child: EcranDefinitions(
+            fiches: [...fiches, const Fiche('abcd', [])]),
+      ),
+    ));
+    expect(find.text('TUA'), findsOneWidget);
+    expect(find.text('forme de tuer'), findsOneWidget);
+    expect(
+        find.textContaining(
+            donnees.dictionnaire.fiches('tuer').first.definitions.first),
+        findsOneWidget);
+    expect(find.text('Mot rare, pas de définition.'), findsOneWidget);
   });
 
   testWidgets('l\'application s\'ouvre sur la première grille', (tester) async {

@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Mots bonus et définitions
+
+**Type** : Fonctionnalité
+
+**Résumé** : Une forme affiche son mot de base (« tua » : forme de tuer) et sa définition. Mots bonus sans définition, grille par grille : de 66 % à 2,6 % (830 sur 31 777), l'écran les dit « mot rare ». « Âne », « tire », « béta » et « int » corrigés, sens injurieux écartés. Les 500 grilles sont inchangées. Page à relire : `docs/bonus.html`. Définitions : de 1,66 à 2,06 Mo. Tests verts : analyse, 43 tests Flutter, contrôles Python (dont `controle_bonus.py`).
+
+**Déclencheur** : mission « Version famille », étape 2.
+
+---
+
 ## 2026-12-30 — Remise en route après renommage du dossier
 
 **Type** : Technique

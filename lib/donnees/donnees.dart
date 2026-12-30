@@ -74,11 +74,33 @@ Map<String, List<String>> lireEcrituresAcceptees(String texte) => {
         if (c.length > 1) c[0]: c[1].split(','),
     };
 
-Map<String, Fiche> lireDefinitions(String texte) => {
-      for (final c in _champs(texte))
-        c[0]: Fiche(c[0], c[1].split('|'),
-            ecrite: c.length > 2 && c[2] == 'écrit'),
-    };
+/// Une ligne « mot <tab> >base » dit que le mot est une forme de la base
+/// (« >! » : à montrer avant son sens propre). Voir outils/bonus.py.
+Map<String, List<Fiche>> lireDefinitions(String texte) {
+  final propres = <String, Fiche>{};
+  final formes = <String, String>{};
+  for (final c in _champs(texte)) {
+    if (c[1].startsWith('>')) {
+      formes[c[0]] = c[1].substring(1);
+    } else {
+      propres[c[0]] = Fiche(c[0], c[1].split('|'),
+          ecrite: c.length > 2 && c[2] == 'écrit');
+    }
+  }
+  final fiches = {
+    for (final MapEntry(:key, :value) in propres.entries) key: [value],
+  };
+  for (final MapEntry(key: mot, :value) in formes.entries) {
+    final devant = value.startsWith('!');
+    final siennes = [
+      for (final base in value.substring(devant ? 1 : 0).split(','))
+        if (propres[base] case final fiche?)
+          Fiche(mot, fiche.definitions, ecrite: fiche.ecrite, formeDe: base),
+    ];
+    (fiches[mot] ??= []).insertAll(devant ? 0 : fiches[mot]!.length, siennes);
+  }
+  return fiches;
+}
 
 Map<String, List<String>> lireEcritures(String texte) {
   final lignes = _champs(texte).toList()

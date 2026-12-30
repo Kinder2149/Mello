@@ -110,8 +110,10 @@ class _VueFiche extends StatelessWidget {
               ),
             ),
           ),
+          if (fiche.mention case final mention?)
+            Text(mention, style: const TextStyle(fontStyle: FontStyle.italic)),
           if (fiche.definitions.isEmpty)
-            const Text('Pas de définition pour ce mot.')
+            const Text('Mot rare, pas de définition.')
           else ...[
             for (final (i, texte) in fiche.definitions.indexed)
               Padding(

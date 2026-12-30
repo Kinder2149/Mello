@@ -6,6 +6,7 @@ import unicodedata
 
 LETTRES = re.compile(r"^[a-zàâäéèêëîïôöùûüçœæÿ]+$")
 LONGUEUR_MIN, LONGUEUR_MAX = 3, 7
+INJURE = re.compile(r"\b(nègres?|négresse|pédéraste|putain|salope|connard)\b", re.IGNORECASE)
 POS_WIKT = {"NOM": "noun", "ADJ": "adj", "VER": "verb"}
 
 
@@ -63,6 +64,17 @@ def sens_grossier(sens):
     tags = set(sens.get("tags", []))
     cats = categories_sens(sens)
     return bool(tags & {"vulgar", "offensive"}) or "vulgaires" in cats or "Insultes" in cats
+
+
+def sens_injurieux(sens):
+    """Injurieux, raciste, ou péjoratif et familier : jamais affiché, même faute de mieux."""
+    tags = set(sens.get("tags", []))
+    if "offensive" in tags or INJURE.search(" ".join(sens.get("glosses", [])[-1:])):
+        return True
+    if "pejorative" in tags and tags & {"slang", "familiar", "very-familiar"}:
+        return True
+    cats = categories_sens(sens) + " " + " ".join(sens.get("raw_tags", []))
+    return any(c in cats for c in ("injurieux", "Injurieux", "Insulte", "Raciste"))
 
 
 def est_renvoi(sens):

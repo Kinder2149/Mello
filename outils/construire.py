@@ -77,7 +77,8 @@ def rang_sens(sens):
     cats = commun.categories_sens(sens)
     if (tags & SENS_ECARTES or any(c in cats for c in CATEGORIES_ECARTEES)
             or "France" not in mentions and any(MENTIONS_ECARTEES.search(m) for m in mentions)):
-        return 3
+        # Faute de mieux seulement, et jamais un sens péjoratif ou injurieux.
+        return None if commun.sens_injurieux(sens) else 3
     if ("familiar" in tags or sens.get("topics") or set(mentions) - MENTIONS_ORDINAIRES
             or SECONDAIRE.search(sens["glosses"][-1])):
         return 2
@@ -223,7 +224,9 @@ def main(lexique, extrait, racine):
         entrees = [e for e in wikt.get(mot, []) if e.get("pos") in lex]
         entrees.sort(key=lambda e: -lex[e["pos"]])
         d, actuel = definitions(mot, entrees, lex)
-        if mot in corrections:
+        if corrections.get(mot) == "-":  # définition retirée à la main
+            d = []
+        elif mot in corrections:
             d, actuel = corrections[mot].split("|"), True
         if d:
             defs[mot] = d

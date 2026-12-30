@@ -33,11 +33,11 @@ def traductions_par_sens(e):
     return compte
 
 
-def main(source, sortie):
+def main(source, sortie, mots=None):
     n = 0
     with gzip.open(sortie, "wt", encoding="utf-8") as out:
-        for e in commun.lire_wiktionnaire(source):
-            if not commun.jouable(e.get("word", "")):
+        for e in commun.lire_wiktionnaire(source, mots):
+            if mots is None and not commun.jouable(e.get("word", "")):
                 continue
             garde = {k: e[k] for k in ("word", "lang_code", "pos", "categories") if k in e}
             garde["senses"] = [

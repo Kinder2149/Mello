@@ -20,6 +20,8 @@ python -I outils/test_controle.py
 python -I outils/grilles.py .
 python -I outils/controle_grilles.py assets
 python -I outils/test_grilles.py
+python -I outils/bonus.py %S%/lexique/Lexique4.tsv %S%/kaikki/extrait.jsonl.gz %S%/kaikki/raw-wiktextract-data.jsonl.gz .
+python -I outils/controle_bonus.py assets
 ```
 
 `extraire.py` n'est à relancer que si la source ou ses champs gardés changent. 
@@ -47,6 +49,13 @@ Retirer un mot refabrique toutes les grilles : celles déjà relues changent. Co
 - Le premier sens du Wiktionnaire passe devant, sauf s'il est bien moins attesté ; les suivants doivent l'être assez (traductions et exemples).
 - Un mot qui n'a que des sens hors d'usage n'est pas exigé (il reste accepté).
 - `corrections.tsv` remplace à la main quelques définitions, avec leur source ; `écrit` en troisième champ quand le texte n'est pas celui du Wiktionnaire.
+
+## Mots bonus
+
+- `bonus.py` complète `definitions.tsv` après sa ligne repère, pour les seuls mots que les roues permettent ; `grilles.tsv` n'est que lu. Page de relecture : `docs/bonus.html`.
+- Une forme (Lexique, sinon Wiktionnaire) s'écrit `mot<tabulation>>base` (`>!base` : à montrer avant son sens propre) ; 2 bases au plus.
+- Sens vieillis, rares ou régionaux admis faute de mieux, jamais péjoratifs ni injurieux. Sans rien : « mot rare ». Contrôle : au plus 5 %.
+- Dans `corrections.tsv`, `-` retire la définition d'un mot.
 
 ## Mots crus
 
