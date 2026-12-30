@@ -15,9 +15,9 @@
 STATUT DU PROJET : Actif
 MISSION : Version famille — En chantier
 REPRISE
-  Fait : étapes 1 à 6 de la section 9 closes en N1 (commits fd7b0bc, 85d10bb, 3e1e294, 9128298, 1bcda0f, f5fb1a5 ; étapes 5 et 6 montées au niveau Opus) ; docs/bonus.html envoyé à Kinder, sa relecture des 60 définitions n’est pas encore reçue
-  Reste : étapes 7, 8 (retours de Kinder sur docs/bonus.html à corriger avant), 9 ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
-  Prochaine action : lancer l’étape 7 (les niveaux spéciaux avec photo) chez executant-sonnet ; critère : celui de l’étape 7 en section 9 (N1 et captures avec images d’essai)
+  Fait : étapes 1 à 7 de la section 9 closes en N1 (commits fd7b0bc, 85d10bb, 3e1e294, 9128298, 1bcda0f, f5fb1a5, e7ee512 ; étapes 5 et 6 montées au niveau Opus) ; docs/bonus.html envoyé à Kinder, sa relecture des 60 définitions n’est pas encore reçue
+  Reste : étapes 8 (retours de Kinder sur docs/bonus.html à corriger avant), 9 ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
+  Prochaine action : attendre la relecture de docs/bonus.html par Kinder (point d’intervention du plan), corriger les définitions signalées, puis lancer l’étape 8 chez executant-sonnet ; critère : celui de l’étape 8 en section 9 (N1 et captures)
   Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
@@ -235,4 +235,5 @@ Mello/
 - Rouges connus : aucun
 - Émulateur : `Mello_Test`, réservé au projet, dans `G:\DEV_RAPIDE\android-avd` (créé par le banc avec l'image déjà installée)
 - Ouvrir en mode démonstration : `python -I outils/banc.py demo` (première grille, deux mots déjà trouvés ; l'émulateur reste ouvert, fermer sa fenêtre pour l'arrêter)
-- Fichier d'installation : `flutter build apk --release`, produit `build/app/outputs/flutter-apk/app-release.apk` (clé lue seule par Gradle)
+- Fichier d'installation famille : `flutter build apk --release`, produit `build/app/outputs/flutter-apk/app-famille-release.apk` (clé lue seule par Gradle)
+- Version publique (sans photo, préparée, pas publiée) : `flutter build apk --release --flavor publique`, puis `python -I outils/controle_publique.py`
