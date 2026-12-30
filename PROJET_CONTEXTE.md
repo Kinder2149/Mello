@@ -18,7 +18,7 @@ REPRISE
   Fait : version famille validée par écrit par Kinder (2026-12-30) ; fichier famille avec les 12 photos prêt à installer chez la grand-mère (build/app/outputs/flutter-apk/app-famille-release.apk) ; détail dans archive/version_famille.md
   Reste : rien d’obligatoire ; retouches possibles en idées parquées, selon les retours de la grand-mère
   Prochaine action : À trancher par Kinder : ouvrir une nouvelle mission (retours de la grand-mère ou autre) ou s’arrêter là
-  Branche : main, dépôt local sans copie en ligne (ne rien créer sans demande de Kinder)
+  Branche : main, dépôt public Kinder2149/Mello (mis en ligne à la demande de Kinder, 2026-12-30) ; photos de famille jamais envoyées
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
