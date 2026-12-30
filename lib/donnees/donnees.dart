@@ -1,11 +1,19 @@
+import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
 import '../logique/grille.dart';
 import 'dictionnaire.dart';
+import 'photos.dart';
 
 /// Les fichiers embarqués, une fois lus.
 class Donnees {
-  const Donnees(this.grilles, this.ecritures, this.acceptes, this.dictionnaire);
+  const Donnees(
+    this.grilles,
+    this.ecritures,
+    this.acceptes,
+    this.dictionnaire, {
+    this.photos = const [],
+  });
 
   factory Donnees.lire(String grilles, String motsExiges, String motsAcceptes,
       String definitions) {
@@ -27,7 +35,10 @@ class Donnees {
         await paquet.loadString('assets/mots_exiges.tsv'),
         await paquet.loadString('assets/mots_acceptes.tsv'),
         await paquet.loadString('assets/definitions.tsv'),
-      );
+      ).avecPhotos(await chargerPhotos(paquet));
+
+  Donnees avecPhotos(List<ImageProvider> photos) =>
+      Donnees(grilles, ecritures, acceptes, dictionnaire, photos: photos);
 
   final List<Grille> grilles;
   final Map<String, List<String>> ecritures;
@@ -36,6 +47,9 @@ class Donnees {
   final Set<String> acceptes;
 
   final Dictionnaire dictionnaire;
+
+  /// Les photos de famille, dans l'ordre ; vide dans la version publique.
+  final List<ImageProvider> photos;
 }
 
 Iterable<List<String>> _champs(String texte) => texte

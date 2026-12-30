@@ -294,6 +294,132 @@ void main() {
     await parcourir(tester, texte: 2, suffixe: images ? '-texte-x2' : null);
   });
 
+  /// Une image d'essai, fabriquée ici : cadre clair sur les bords (pour voir
+  /// qu'elle n'est pas coupée), fond sombre et chargé (pour la lisibilité).
+  Future<MemoryImage> imageEssai(
+    WidgetTester tester,
+    int largeur,
+    int hauteur,
+  ) async {
+    final octets = await tester.runAsync(() async {
+      final trace = ui.PictureRecorder();
+      final toile = Canvas(trace);
+      final tout = Rect.fromLTWH(0, 0, largeur * 1.0, hauteur * 1.0);
+      toile.drawRect(tout, Paint()..color = const Color(0xFFD85A30));
+      toile.drawRect(tout.deflate(30), Paint()..color = const Color(0xFF14243A));
+      for (var i = 0; i < 12; i++) {
+        toile.drawCircle(
+          Offset(largeur * (i % 4 + 0.5) / 4, hauteur * (i ~/ 4 + 0.5) / 3),
+          largeur / 10,
+          Paint()..color = Color(i.isEven ? 0xFF3B6D11 : 0xFFF7C948),
+        );
+      }
+      final image = await trace.endRecording().toImage(largeur, hauteur);
+      final png = await image.toByteData(format: ui.ImageByteFormat.png);
+      return png!.buffer.asUint8List();
+    });
+    return MemoryImage(octets!);
+  }
+
+  /// Ouvre le chemin avec les niveaux 1 à 29 passés.
+  Future<void> allerAuChemin(WidgetTester tester, Donnees lues) async {
+    final progression = await Progression.lire(lues);
+    for (var n = 1; n < 30; n++) {
+      await progression.passer(progression.ouvrir(n));
+    }
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: cadre,
+        child: Application(donnees: Future<Donnees>.value(lues)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await appuyer(tester, 'jouer');
+  }
+
+  Future<void> voirNiveau(WidgetTester tester, int numero) async {
+    final cible = find.byKey(ValueKey('niveau-$numero'));
+    await tester.scrollUntilVisible(
+      cible,
+      // Le chemin est centré sur le niveau 30 : les autres sont avant.
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await appuyer(tester, 'niveau-$numero');
+  }
+
+  Future<void> decoder(WidgetTester tester, ImageProvider photo) async {
+    await tester.runAsync(
+      () => precacheImage(photo, tester.element(find.byType(Application))),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  ImageProvider imageDe(WidgetTester tester, String cle) =>
+      tester.widget<Image>(find.byKey(ValueKey(cle))).image;
+
+  for (final (texte, suffixe) in [(1.0, ''), (2.0, '-texte-x2')]) {
+    testWidgets('niveau spécial : photo en fond puis entière, texte $texte', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 540);
+      tester.platformDispatcher.textScaleFactorTestValue = texte;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final photo = await imageEssai(tester, 900, 600);
+      await allerAuChemin(tester, donnees.avecPhotos([photo]));
+      await voirNiveau(tester, 10);
+      await decoder(tester, photo);
+      expect(imageDe(tester, 'photo-fond'), photo);
+      await capturer(tester, 'niveau-photo$suffixe');
+
+      while (find.byKey(const ValueKey('continuer')).evaluate().isEmpty) {
+        await appuyer(tester, 'aide-une-lettre');
+      }
+      expect(find.byKey(const ValueKey('fin')), findsNothing);
+      final entiere = find.byKey(const ValueKey('photo-entiere'));
+      expect(tester.widget<Image>(entiere).fit, BoxFit.contain);
+      final place = tester.getRect(entiere);
+      expect(place.width, greaterThan(300));
+      expect(place.bottom, lessThanOrEqualTo(540));
+      await capturer(tester, 'photo-entiere$suffixe');
+
+      await appuyer(tester, 'continuer');
+      expect(find.byKey(const ValueKey('fin')), findsOneWidget);
+      // Le niveau suivant retrouve le bord de mer.
+      await appuyer(tester, 'suite');
+      expect(find.byKey(const ValueKey('photo-fond')), findsNothing);
+    });
+  }
+
+  testWidgets('niveaux 10, 20 et 30 : la photo suivante à chaque fois', (
+    tester,
+  ) async {
+    final photos = [
+      for (final largeur in [900, 600, 700])
+        await imageEssai(tester, largeur, 800),
+    ];
+    for (final (i, numero) in [10, 20, 30].indexed) {
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.empty();
+      await tester.pumpWidget(const SizedBox());
+      await allerAuChemin(tester, donnees.avecPhotos(photos));
+      await voirNiveau(tester, numero);
+      expect(imageDe(tester, 'photo-fond'), photos[i], reason: '$numero');
+    }
+  });
+
+  testWidgets('sans photo, le niveau 10 garde le bord de mer', (tester) async {
+    await allerAuChemin(tester, donnees);
+    await voirNiveau(tester, 10);
+    expect(find.byKey(const ValueKey('photo-fond')), findsNothing);
+    while (find.byKey(const ValueKey('fin')).evaluate().isEmpty) {
+      expect(find.byKey(const ValueKey('photo-entiere')), findsNothing);
+      await appuyer(tester, 'aide-une-lettre');
+    }
+  });
+
   testWidgets('toucher juste à côté d\'un mot trouvé ouvre sa définition', (
     tester,
   ) async {

@@ -10,6 +10,7 @@ import 'couleurs.dart';
 import 'decors_chemin.dart';
 import 'ecran_definitions.dart';
 import 'ecran_fin.dart';
+import 'fond_photo.dart';
 import 'roue.dart';
 import 'vue_grille.dart';
 
@@ -24,7 +25,12 @@ class EcranJeu extends StatefulWidget {
     required this.surPasser,
     required this.surRejouer,
     this.derniere = false,
+    this.photo,
   });
+
+  /// La photo d'un niveau spécial : en fond (posée par l'appelant), puis
+  /// entière à la fin.
+  final ImageProvider? photo;
 
   final Partie partie;
   final Dictionnaire dictionnaire;
@@ -57,6 +63,9 @@ class _EcranJeuState extends State<EcranJeu> {
   /// Vrai après « Une case », tant qu'aucune case n'a été touchée.
   bool _choixCase = false;
 
+  /// Vrai quand la photo entière a été vue : place à la fenêtre de fin.
+  bool _photoVue = false;
+
   /// L'ordre des lettres affiché sur la roue.
   late String _roue = widget.partie.grille.roue;
 
@@ -68,7 +77,7 @@ class _EcranJeuState extends State<EcranJeu> {
     if (ancien.partie != widget.partie) {
       _roue = widget.partie.grille.roue;
       _enCours = _message = '';
-      _choixCase = false;
+      _choixCase = _photoVue = false;
     }
   }
 
@@ -148,7 +157,14 @@ class _EcranJeuState extends State<EcranJeu> {
   @override
   Widget build(BuildContext context) {
     final partie = widget.partie;
+    final photo = widget.photo;
     if (partie.terminee) {
+      if (photo != null && !_photoVue) {
+        return EcranPhoto(
+          photo: photo,
+          surContinuer: () => setState(() => _photoVue = true),
+        );
+      }
       return EcranFin(
         numero: partie.grille.numero,
         etoiles: partie.etoiles,
@@ -172,7 +188,11 @@ class _EcranJeuState extends State<EcranJeu> {
           padding: EdgeInsets.fromLTRB(4, serre ? 0 : 4, 4, serre ? 2 : 4),
           child: Column(
             children: [
-              _Entete(numero: partie.grille.numero, etoiles: partie.etoiles),
+              _Entete(
+                numero: partie.grille.numero,
+                etoiles: partie.etoiles,
+                surPhoto: photo != null,
+              ),
               Expanded(
                 child: VueGrille(
                   grille: partie.grille,
@@ -209,10 +229,13 @@ class _EcranJeuState extends State<EcranJeu> {
                               ),
                             ),
                           )
-                        : Text(
-                            message,
-                            key: const ValueKey('message'),
-                            style: const TextStyle(fontSize: 24),
+                        : _Etiquette(
+                            visible: photo != null,
+                            child: Text(
+                              message,
+                              key: const ValueKey('message'),
+                              style: const TextStyle(fontSize: 24),
+                            ),
                           ),
                   ),
                 ),
@@ -296,10 +319,15 @@ class _EcranJeuState extends State<EcranJeu> {
 
 /// Le haut de l'écran : retour au chemin, numéro du niveau, étoiles restantes.
 class _Entete extends StatelessWidget {
-  const _Entete({required this.numero, required this.etoiles});
+  const _Entete({
+    required this.numero,
+    required this.etoiles,
+    required this.surPhoto,
+  });
 
   final int numero;
   final int etoiles;
+  final bool surPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -332,12 +360,15 @@ class _Entete extends StatelessWidget {
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
-                'Niveau $numero',
-                textScaler: texte,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+              child: _Etiquette(
+                visible: surPhoto,
+                child: Text(
+                  'Niveau $numero',
+                  textScaler: texte,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -363,6 +394,28 @@ class _Entete extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Sur une photo, un texte posé sur le fond garde une pastille blanche.
+class _Etiquette extends StatelessWidget {
+  const _Etiquette({required this.visible, required this.child});
+
+  final bool visible;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => visible
+      ? DecoratedBox(
+          decoration: BoxDecoration(
+            color: Couleurs.blanc,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: child,
+          ),
+        )
+      : child;
 }
 
 /// Un bouton du bas. Une aide payante annonce son coût : une étoile.

@@ -96,6 +96,19 @@ La `cle` est la forme de la roue : minuscules, sans accent, `œ` en `oe`, `æ` e
 
 Page de relecture : `docs/grilles.html` (10 grilles de chaque niveau, réparties de la première à la dernière).
 
+## Versions famille et publique
+
+Un seul réglage, `--flavor` :
+
+```
+flutter build apk --release                      (famille, avec les photos : app-famille-release.apk)
+flutter build apk --release --flavor publique    (aucune photo : app-publique-release.apk)
+python -I outils/controle_publique.py            (contrôle le fichier public ; ou donner un autre .apk)
+python -I outils/test_controle_publique.py
+```
+
+Fichiers dans `build/app/outputs/flutter-apk/`. La version publique est préparée, pas publiée ; elle a le même identifiant que la famille, l'une remplace donc l'autre sur un téléphone.
+
 ## Signature de l'application (une seule fois)
 
 Kinder lance, dans son terminal Windows : `powershell -ExecutionPolicy Bypass -File outils\creer_cle.ps1`. Le script crée la clé dans `V:\DEV\keys\mello.jks`, écrit `android/key.properties` (ignoré par git) et ne remplace jamais une clé existante. Sans clé, la version « release » ne se fait pas (message clair) ; la version de développement marche.

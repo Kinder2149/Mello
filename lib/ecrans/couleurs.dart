@@ -15,6 +15,9 @@ abstract final class Couleurs {
   /// Derrière la fenêtre de fin de niveau.
   static const voile = Color(0xFF7FA9B3);
 
+  /// Posé sur la photo de famille en fond de grille.
+  static const voilePhoto = Color(0x33FFFFFF);
+
   /// Le chemin : les étoiles, un niveau fermé et les décors.
   static const etoile = Color(0xFF854F0B);
   static const ferme = Color(0xFFD3E2E6);

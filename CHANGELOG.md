@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Les niveaux spéciaux avec photo
+
+**Type** : Fonctionnalité
+
+**Résumé** : Aux niveaux 10, 20, 30..., la photo de famille suivante (ordre des noms de fichiers, en boucle) remplace le fond, avec un voile léger et des pastilles blanches derrière les textes ; grille finie, elle s'affiche entière sur fond sombre, puis « Continuer » ouvre la fenêtre de fin. Sans photo : bord de mer. Deux versions par le réglage `--flavor` : famille (défaut) et publique, sans photo, contrôlée par `outils/controle_publique.py` (essayé sur les deux fichiers de développement, avec une image d'essai retirée ensuite). Les fichiers d'installation s'appellent désormais `app-famille-release.apk` et `app-publique-release.apk`. Tests verts : analyse, 65 tests Flutter, 3 tests du contrôle. Captures `docs/captures/niveau-photo*` et `photo-entiere*` faites avec des images d'essai.
+
+**Déclencheur** : mission « Version famille », étape 7.
+
+---
+
 ## 2026-12-30 — La fin de niveau
 
 **Type** : Fonctionnalité

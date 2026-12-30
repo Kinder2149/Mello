@@ -164,7 +164,7 @@ def demonstration():
     # L'appareil de test seulement : une version signée autrement gênerait.
     adb(serie, "uninstall", PAQUET)
     adb(serie, "install",
-        str(RACINE / "build/app/outputs/flutter-apk/app-debug.apk"))
+        str(RACINE / "build/app/outputs/flutter-apk/app-famille-debug.apk"))
     adb(serie, "shell", "am", "start", "-n", f"{PAQUET}/.MainActivity")
     print(f"Mello est ouvert en démonstration sur {serie}. "
           "Fermer la fenêtre de l'émulateur pour l'arrêter.")

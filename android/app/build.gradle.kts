@@ -38,6 +38,14 @@ android {
         versionName = flutter.versionName
     }
 
+    // Deux versions, une seule différence : « famille » embarque les photos
+    // (voir pubspec.yaml), « publique » non.
+    flavorDimensions += "version"
+    productFlavors {
+        create("famille") { dimension = "version" }
+        create("publique") { dimension = "version" }
+    }
+
     signingConfigs {
         create("release") {
             if (clesFichier.exists()) {

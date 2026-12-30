@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'donnees/donnees.dart';
+import 'donnees/photos.dart';
 import 'donnees/progression.dart';
 import 'ecrans/couleurs.dart';
 import 'ecrans/dessins.dart';
@@ -8,6 +9,7 @@ import 'ecrans/ecran_accueil.dart';
 import 'ecrans/ecran_chemin.dart';
 import 'ecrans/ecran_jeu.dart';
 import 'ecrans/ecran_sources.dart';
+import 'ecrans/fond_photo.dart';
 import 'logique/partie.dart';
 
 class Application extends StatelessWidget {
@@ -85,14 +87,10 @@ class _JeuState extends State<_Jeu> {
   Future<void> _ouvrirNiveau(BuildContext context, int numero) =>
       Navigator.of(context).push(
         PageRouteBuilder<void>(
-          pageBuilder: (context, _, _) => Decor(
-            child: SafeArea(
-              child: _Niveau(
-                donnees: widget.donnees,
-                progression: _progression!,
-                numero: numero,
-              ),
-            ),
+          pageBuilder: (context, _, _) => _Niveau(
+            donnees: widget.donnees,
+            progression: _progression!,
+            numero: numero,
           ),
         ),
       );
@@ -151,13 +149,22 @@ class _NiveauState extends State<_Niveau> {
   }
 
   @override
-  Widget build(BuildContext context) => EcranJeu(
-        partie: _partie,
-        dictionnaire: widget.donnees.dictionnaire,
-        derniere: _partie.grille == widget.donnees.grilles.last,
-        surProgres: () => widget.progression.noter(_partie),
-        surSuite: _suivante,
-        surPasser: _passer,
-        surRejouer: _rejouer,
-      );
+  Widget build(BuildContext context) {
+    final photo = photoDuNiveau(_partie.grille.numero, widget.donnees.photos);
+    return FondNiveau(
+      photo: photo,
+      child: SafeArea(
+        child: EcranJeu(
+          partie: _partie,
+          dictionnaire: widget.donnees.dictionnaire,
+          photo: photo,
+          derniere: _partie.grille == widget.donnees.grilles.last,
+          surProgres: () => widget.progression.noter(_partie),
+          surSuite: _suivante,
+          surPasser: _passer,
+          surRejouer: _rejouer,
+        ),
+      ),
+    );
+  }
 }

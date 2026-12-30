@@ -27,3 +27,9 @@ flutter:
     - assets/mots_exiges.tsv
     - assets/mots_acceptes.tsv
     - assets/definitions.tsv
+    # Photos de famille : la version « publique » ne les embarque pas.
+    - path: assets/photos/
+      flavors:
+        - famille
+  # Sans « --flavor », c'est la version famille qui se fabrique.
+  default-flavor: famille
