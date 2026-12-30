@@ -15,9 +15,9 @@
 STATUT DU PROJET : Actif
 MISSION : Version famille — En chantier
 REPRISE
-  Fait : étapes 1 à 8 de la section 9 closes en N1 (commits fd7b0bc, 85d10bb, 3e1e294, 9128298, 1bcda0f, f5fb1a5, e7ee512, 20392cd ; étapes 5 et 6 montées au niveau Opus) ; docs/bonus.html envoyé à Kinder, sa relecture des 60 définitions n’est pas encore reçue
-  Reste : étape 9 ; définition de « made » à soumettre à Kinder ; retours de Kinder sur docs/bonus.html à corriger avant la clôture (le 2026-12-30, Kinder a choisi de faire l’étape 8 sans les attendre) ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
-  Prochaine action : étape 9 (clôture) en cours, sans les photos (choix de Kinder le 2026-12-30 : elles viendront plus tard, le fichier famille sera alors refabriqué) ; critère : celui de l’étape 9 en section 9 (N3)
+  Fait : étapes 1 à 9 closes (dernier commit d’étape 1acac57), N3 vert (docs/banc.md), fichier famille produit SANS photos (choix de Kinder le 2026-12-30) ; vérification finale faite, aucun échec, F1 à F5, F7, F8 réussis, F6 (aucune photo) et F9 (pas d’arrêt réel de l’application) non vérifiés : verdict, réserves et test de Kinder dans docs/verdict_verification.md
+  Reste : documents de fin (C5, C7, C9) ; accord écrit de Kinder pour fusionner dans main ; test de Kinder puis validation écrite ; réponses attendues de Kinder : niveau en jaune = dernier joué, est-ce voulu ; définitions bizarres de docs/bonus.html et « made » (à corriger) ; photos à déposer dans assets/photos/ puis fichier famille à refabriquer ; graphify absent (à proposer)
+  Prochaine action : faire les documents de fin (3_CHANTIER.md §5 : C5 section 8 et C7 sections 3, 4, 6 de PROJET_CONTEXTE, C9 résumé dans CHANGELOG), commiter sur la branche, puis demander à Kinder l’accord de fusion en lui montrant le verdict et ses questions ; critère : documents enregistrés, rien de fusionné sans accord écrit
   Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
