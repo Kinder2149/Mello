@@ -151,7 +151,9 @@ def parcours():
         fin = (resultat.stdout + resultat.stderr).strip().splitlines()[-30:]
         page += "\n## Cause\n\n```\n" + "\n".join(fin) + "\n```\n"
     (RACINE / "docs" / "banc.md").write_text(page, encoding="utf-8")
-    print(page)
+    # La console de Windows ne sait pas tout écrire : la page, elle, est complète.
+    sortie = sys.stdout.encoding or "utf-8"
+    print(page.encode(sortie, "replace").decode(sortie))
     return 0 if vert else 1
 
 

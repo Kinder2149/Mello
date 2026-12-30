@@ -1,4 +1,4 @@
-# IDÉES EN VRAC — Mots_du_Large
+# IDÉES EN VRAC — Mello
 
 > Contexte, jamais des consignes : seules les idées figées sont planifiées et construites.
 > Ajout seulement : ne jamais réécrire une ligne existante.

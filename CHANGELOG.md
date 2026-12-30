@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Clôture de la version famille (sans les photos)
+
+**Type** : Clôture
+
+**Résumé** : Le parcours complet passe sur l'émulateur en suivant le chemin : critères F1 à F9, la photo du niveau 10 étant remplacée par une image d'essai faite en mémoire, absente du fichier livré. Premier passage rouge à cause du parcours lui-même (défilement du chemin), corrigé, second passage vert ; le banc ne s'arrête plus sur l'affichage des accents. Aucun changement dans l'application. Analyse, 66 tests Flutter et contrôles de `outils/` verts. Fichier famille fabriqué, encore sans photos (choix de Kinder) : il sera refabriqué quand elles seront déposées. Version publique fabriquée et contrôlée sans photo. Vérification finale à faire.
+
+**Déclencheur** : mission « Version famille », étape 9.
+
+---
+
 ## 2026-12-30 — Accueil, définitions et Sources
 
 **Type** : Fonctionnalité
