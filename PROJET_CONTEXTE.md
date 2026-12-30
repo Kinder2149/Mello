@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : Version famille — En chantier
+MISSION : Version famille — En attente de ton test
 REPRISE
   Fait : étapes 1 à 9 closes (dernier commit d’étape 1acac57), N3 vert (docs/banc.md), fichier famille produit SANS photos (choix de Kinder le 2026-12-30) ; vérification finale faite, aucun échec, F1 à F5, F7, F8 réussis, F6 (aucune photo) et F9 (pas d’arrêt réel de l’application) non vérifiés : verdict, réserves et test de Kinder dans docs/verdict_verification.md
-  Reste : accord écrit de Kinder pour fusionner dans main ; test de Kinder puis validation écrite ; réponses attendues de Kinder : niveau en jaune = dernier joué, est-ce voulu ; définitions bizarres de docs/bonus.html et « made » (à corriger) ; photos à déposer dans assets/photos/ puis fichier famille à refabriquer ; graphify absent (à proposer)
-  Prochaine action : obtenir de Kinder l’accord écrit de fusion (verdict et questions : docs/verdict_verification.md), puis fusionner dans main, supprimer la branche et passer la mission « En attente de ton test » ; critère : rien de fusionné sans accord écrit
-  Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
+  Reste : test de Kinder puis validation écrite ; réponses attendues de Kinder : niveau en jaune = dernier joué, est-ce voulu ; définitions bizarres de docs/bonus.html et « made » (à corriger) ; photos à déposer dans assets/photos/ puis fichier famille à refabriquer ; graphify absent (à proposer)
+  Prochaine action : attendre le retour de Kinder après son test (étapes dans docs/verdict_verification.md) ; validation écrite = fermer la mission (R41) ; défaut signalé = mode retouche ; critère : mission close seulement sur validation écrite
+  Branche : main (fusion sur accord écrit de Kinder le 2026-12-30, branche de mission supprimée), dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -232,7 +232,7 @@ Mello/
 - N1, depuis la racine : `flutter analyze`, `flutter test`, et les contrôles de `outils/` en `python -I` (liste dans `outils/README.md` : `controle.py`, `controle_grilles.py`, `test_controle.py`, `test_grilles.py`).
 - N2 : aucun.
 - N3 : `python -I outils/banc.py` (démarre l'émulateur du projet, lance `integration_test/parcours_test.dart`, écrit `docs/banc.md`, arrête l'émulateur qu'il a démarré).
-- Résumé du dernier N3 de `main` : vert, `docs/banc.md`, version 5dc20a9
+- Résumé du dernier N3 de `main` : vert, `docs/banc.md`, version 8a05c8e
 - Rouges connus : aucun
 - Émulateur : `Mello_Test`, réservé au projet, dans `G:\DEV_RAPIDE\android-avd` (créé par le banc avec l'image déjà installée)
 - Ouvrir en mode démonstration : `python -I outils/banc.py demo` (première grille, deux mots déjà trouvés ; l'émulateur reste ouvert, fermer sa fenêtre pour l'arrêter)

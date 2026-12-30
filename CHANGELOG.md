@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Fusion de la version famille
+
+**Type** : Clôture
+
+**Résumé** : Sur l’accord écrit de Kinder, la version famille est fusionnée dans `main`. La mission est en attente du test de Kinder.
+
+**Déclencheur** : mission « Version famille », clôture.
+
+---
+
 ## 2026-12-30 — Version famille : vérification finale et documents de fin
 
 **Type** : Clôture
