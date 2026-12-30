@@ -16,8 +16,8 @@ STATUT DU PROJET : Actif
 MISSION : Version famille — En chantier
 REPRISE
   Fait : étapes 1 à 7 de la section 9 closes en N1 (commits fd7b0bc, 85d10bb, 3e1e294, 9128298, 1bcda0f, f5fb1a5, e7ee512 ; étapes 5 et 6 montées au niveau Opus) ; docs/bonus.html envoyé à Kinder, sa relecture des 60 définitions n’est pas encore reçue
-  Reste : étapes 8 (retours de Kinder sur docs/bonus.html à corriger avant), 9 ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
-  Prochaine action : attendre la relecture de docs/bonus.html par Kinder (point d’intervention du plan), corriger les définitions signalées, puis lancer l’étape 8 chez executant-sonnet ; critère : celui de l’étape 8 en section 9 (N1 et captures)
+  Reste : étapes 8, 9 ; retours de Kinder sur docs/bonus.html à corriger avant la clôture (le 2026-12-30, Kinder a choisi de faire l’étape 8 sans les attendre) ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
+  Prochaine action : lancer l’étape 8 chez executant-sonnet ; critère : celui de l’étape 8 en section 9 (N1 et captures)
   Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
