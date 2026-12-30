@@ -12,6 +12,7 @@ import 'ecran_definitions.dart';
 import 'ecran_fin.dart';
 import 'fond_photo.dart';
 import 'roue.dart';
+import 'style.dart';
 import 'vue_grille.dart';
 
 /// Une grille à jouer : la grille, le mot en cours, la roue.
@@ -337,25 +338,11 @@ class _Entete extends StatelessWidget {
       child: Row(
         spacing: 6,
         children: [
-          SizedBox(
-            width: 96,
-            height: 56,
-            child: Bouton(
-              key: const ValueKey('carte'),
-              action: () => Navigator.of(context).maybePop(),
-              plein: false,
-              marge: 8,
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    '‹ Carte',
-                    textScaler: texte,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-            ),
+          BoutonRetour(
+            'Carte',
+            key: const ValueKey('carte'),
+            largeur: 96,
+            action: () => Navigator.of(context).maybePop(),
           ),
           Expanded(
             child: FittedBox(

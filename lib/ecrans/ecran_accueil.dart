@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'bouton.dart';
 import 'dessins.dart';
+import 'style.dart';
 
 /// Le nom du jeu et un seul bouton.
 class EcranAccueil extends StatelessWidget {
@@ -20,7 +21,7 @@ class EcranAccueil extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, place) => Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(Style.marge * 2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -45,13 +46,19 @@ class EcranAccueil extends StatelessWidget {
               hauteur: 80,
               police: 32,
             ),
-            const SizedBox(height: 16),
-            BoutonLarge(
-              'Sources',
-              key: const ValueKey('sources'),
-              action: surSources,
-              hauteur: 56,
-              police: 22,
+            const SizedBox(height: Style.marge * 2),
+            // Clair et étroit : on ne le confond pas avec « Jouer ».
+            Center(
+              child: SizedBox(
+                width: 180,
+                child: BoutonLarge(
+                  'Sources',
+                  key: const ValueKey('sources'),
+                  action: surSources,
+                  plein: false,
+                  police: 20,
+                ),
+              ),
             ),
             const Spacer(),
           ],

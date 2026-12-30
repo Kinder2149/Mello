@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mots_du_large/application.dart';
 import 'package:mots_du_large/donnees/donnees.dart';
 import 'package:mots_du_large/donnees/progression.dart';
+import 'package:mots_du_large/ecrans/bouton.dart';
 import 'package:mots_du_large/ecrans/couleurs.dart';
 import 'package:mots_du_large/ecrans/dessins.dart';
 import 'package:mots_du_large/logique/grille.dart';
@@ -74,6 +75,8 @@ void main() {
     expect(contraste(Couleurs.etoile, Couleurs.blanc), greaterThanOrEqualTo(4.5));
     expect(contraste(Couleurs.blanc, Couleurs.mer), greaterThanOrEqualTo(4.5));
     expect(contraste(Couleurs.mer, Couleurs.blanc), greaterThanOrEqualTo(4.5));
+    // La source d'une définition.
+    expect(contraste(Couleurs.gris, Couleurs.blanc), greaterThanOrEqualTo(4.5));
   });
 
   final cadre = GlobalKey();
@@ -135,8 +138,34 @@ void main() {
       greaterThanOrEqualTo(56),
     );
     await vue('accueil');
+    // « Jouer » et « Sources » ne se ressemblent pas.
+    Bouton bouton(String cle) => tester.widget<Bouton>(
+      find.descendant(
+        of: find.byKey(ValueKey(cle)),
+        matching: find.byType(Bouton),
+      ),
+    );
+    Size taille(String cle) => tester.getSize(find.byKey(ValueKey(cle)));
+    expect(bouton('jouer').plein, isTrue);
+    expect(bouton('sources').plein, isFalse);
+    expect(taille('sources').height, greaterThanOrEqualTo(56));
+    expect(taille('sources').width, lessThan(taille('jouer').width * 0.8));
     await appuyer(tester, 'sources');
     await vue('sources');
+    expect(taille('retour').height, greaterThanOrEqualTo(56));
+    // Trop long pour l'écran : « La suite » le dit, puis s'efface au bout.
+    final suite = find.byKey(const ValueKey('la-suite'));
+    expect(suite.hitTestable(), findsOneWidget);
+    expect(taille('la-suite').height, greaterThanOrEqualTo(56));
+    for (var i = 0; i < 30 && suite.hitTestable().evaluate().isNotEmpty; i++) {
+      await tester.tap(suite);
+      await tester.pumpAndSettle();
+    }
+    expect(suite.hitTestable(), findsNothing);
+    expect(
+      tester.getRect(find.textContaining('CC BY-SA 4.0')).bottom,
+      lessThan(540),
+    );
     await appuyer(tester, 'retour');
     await appuyer(tester, 'jouer');
     await appuyer(tester, 'niveau-${grande.numero}');
@@ -226,6 +255,16 @@ void main() {
         expect(bouton.height, greaterThanOrEqualTo(55.99), reason: cle);
       }
       await vue(nom);
+      if (uneAide) {
+        await appuyer(tester, 'fin-mots');
+        await vue('mots-et-definitions');
+        final source = tester.widget<Text>(
+          find.textContaining('CC BY-SA 4.0').first,
+        );
+        expect(source.style!.fontSize, lessThan(20));
+        expect(suite.hitTestable(), findsOneWidget);
+        await appuyer(tester, 'retour');
+      }
     }
 
     await finir(

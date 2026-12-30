@@ -507,6 +507,21 @@ void main() {
     expect(find.text('Mot rare, pas de définition.'), findsOneWidget);
   });
 
+  testWidgets('un texte qui tient à l\'écran n\'annonce pas de suite', (
+    tester,
+  ) async {
+    telephone(tester, const Size(360, 720));
+    await tester.pumpWidget(const Directionality(
+      textDirection: TextDirection.ltr,
+      child: MediaQuery(
+        data: MediaQueryData(),
+        child: EcranDefinitions(fiches: [Fiche('abcd', [])]),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('la-suite')), findsNothing);
+  });
+
   /// Ferme l'application si elle est ouverte, la relance et va au chemin.
   Future<void> versChemin(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());

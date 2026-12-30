@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../donnees/dictionnaire.dart';
-import 'bouton.dart';
 import 'couleurs.dart';
-import 'dessins.dart';
+import 'style.dart';
 
 /// Ouvre la page des définitions ; « Retour » (ou le retour d'Android) revient.
 void ouvrirDefinitions(
@@ -30,52 +29,18 @@ class EcranDefinitions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Decor(
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (titre != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              titre!,
-                              style: const TextStyle(
-                                fontSize: 34,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (fiches.isEmpty)
-                        const Text(
-                          'Pas encore de mot bonus.',
-                          textAlign: TextAlign.center,
-                        ),
-                      for (final fiche in fiches) _VueFiche(fiche),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              BoutonLarge(
-                'Retour',
-                key: const ValueKey('retour'),
-                action: () => Navigator.of(context).pop(),
-              ),
-            ],
+    return PageTexte(
+      titre: titre,
+      blocs: [
+        if (fiches.isEmpty)
+          const Bloc(
+            child: Text(
+              'Pas encore de mot bonus.',
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-      ),
+        for (final fiche in fiches) _VueFiche(fiche),
+      ],
     );
   }
 }
@@ -88,13 +53,8 @@ class _VueFiche extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numeroter = fiche.definitions.length > 1;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Couleurs.blanc,
-        borderRadius: BorderRadius.circular(16),
-      ),
+    final texte = MediaQuery.textScalerOf(context);
+    return Bloc(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -103,6 +63,7 @@ class _VueFiche extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               fiche.ecriture.toUpperCase(),
+              textScaler: texte.clamp(maxScaleFactor: 1.6),
               style: const TextStyle(
                 color: Couleurs.mer,
                 fontSize: 30,
@@ -111,17 +72,52 @@ class _VueFiche extends StatelessWidget {
             ),
           ),
           if (fiche.mention case final mention?)
-            Text(mention, style: const TextStyle(fontStyle: FontStyle.italic)),
-          if (fiche.definitions.isEmpty)
-            const Text('Mot rare, pas de définition.')
-          else ...[
-            for (final (i, texte) in fiche.definitions.indexed)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(numeroter ? '${i + 1}. $texte' : texte),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Style.marge,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: Couleurs.sable,
+                  borderRadius: BorderRadius.circular(Style.rayon),
+                ),
+                child: Text(
+                  mention,
+                  textScaler: texte.clamp(maxScaleFactor: 1.6),
+                  style: const TextStyle(fontSize: 18),
+                ),
               ),
-            const SizedBox(height: 8),
-            Text(fiche.source, style: const TextStyle(fontSize: 16)),
+            ),
+          // Le trait sépare le mot de son explication.
+          Container(
+            height: 2,
+            margin: const EdgeInsets.only(top: Style.ecart),
+            color: Couleurs.vague,
+          ),
+          if (fiche.definitions.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: Style.ecart),
+              child: Text('Mot rare, pas de définition.'),
+            )
+          else ...[
+            for (final (i, definition) in fiche.definitions.indexed)
+              Padding(
+                padding: const EdgeInsets.only(top: Style.ecart),
+                child: Text(
+                  numeroter ? '${i + 1}. $definition' : definition,
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.only(top: Style.marge),
+              // Discrète : petite et grise, même avec le texte agrandi.
+              child: Text(
+                fiche.source,
+                textScaler: texte.clamp(maxScaleFactor: 1.4),
+                style: const TextStyle(color: Couleurs.gris, fontSize: 15),
+              ),
+            ),
           ],
         ],
       ),

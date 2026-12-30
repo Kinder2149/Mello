@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Accueil, définitions et Sources
+
+**Type** : Fonctionnalité
+
+**Résumé** : Sources et les définitions (dont « Mots et définitions » et les mots bonus) suivent la maquette : « ‹ Retour » en haut à gauche (il remplace le grand bouton du bas), titre à gauche, blocs blancs, source petite et grise. Un texte plus long que l'écran affiche « La suite » sous le texte ; un appui fait avancer. Sur l'accueil, « Sources » est clair et étroit, « Jouer » reste seul plein. Retour, titres, arrondis et espacements communs dans `lib/ecrans/style.dart`, repris par le chemin, le jeu et la fin. Définitions et mention des sources inchangées. Tests verts : analyse, 66 tests Flutter. Captures `docs/captures/accueil*`, `sources*`, `definition*`, `mots-bonus*`, `mots-et-definitions*` relues, texte agrandi compris.
+
+**Déclencheur** : mission « Version famille », étape 8.
+
+---
+
 ## 2026-12-30 — Les niveaux spéciaux avec photo
 
 **Type** : Fonctionnalité

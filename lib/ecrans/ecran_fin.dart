@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'bouton.dart';
 import 'couleurs.dart';
 import 'decors_chemin.dart';
+import 'style.dart';
 
 /// La petite fenêtre affichée quand la grille est complète.
 class EcranFin extends StatelessWidget {
@@ -39,19 +40,19 @@ class EcranFin extends StatelessWidget {
       painter: const _Voile(),
       child: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(Style.marge),
           child: Container(
             key: const ValueKey('fin'),
             constraints: const BoxConstraints(maxWidth: 400),
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(Style.dedans),
             decoration: BoxDecoration(
               color: Couleurs.blanc,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(Style.rayon),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
+              spacing: Style.ecart,
               children: [
                 FittedBox(
                   fit: BoxFit.scaleDown,
@@ -59,7 +60,7 @@ class EcranFin extends StatelessWidget {
                     derniere ? 'Félicitations !' : 'Bravo !',
                     textScaler: texte,
                     style: const TextStyle(
-                      fontSize: 36,
+                      fontSize: Style.titre,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

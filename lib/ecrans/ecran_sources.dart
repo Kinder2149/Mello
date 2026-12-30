@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'bouton.dart';
-import 'couleurs.dart';
-import 'dessins.dart';
+import 'style.dart';
 
 /// Ouvre la page des sources ; « Retour » (ou le retour d'Android) revient.
 void ouvrirSources(BuildContext context) {
@@ -31,62 +29,22 @@ class EcranSources extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Decor(
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
+    return PageTexte(
+      titre: 'Sources',
+      blocs: [
+        Bloc(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(bottom: 12),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            'Sources',
-                            style: TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: Couleurs.blanc,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (final texte in _paragraphes)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: Text(texte),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+              for (final (i, texte) in _paragraphes.indexed)
+                Padding(
+                  padding: EdgeInsets.only(top: i == 0 ? 0 : Style.marge),
+                  child: Text(texte),
                 ),
-              ),
-              const SizedBox(height: 8),
-              BoutonLarge(
-                'Retour',
-                key: const ValueKey('retour'),
-                action: () => Navigator.of(context).pop(),
-              ),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }

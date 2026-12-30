@@ -45,12 +45,14 @@ class BoutonLarge extends StatelessWidget {
     required this.action,
     this.hauteur = 56,
     this.police = 22,
+    this.plein = true,
   });
 
   final String libelle;
   final VoidCallback action;
   final double hauteur;
   final double police;
+  final bool plein;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +63,7 @@ class BoutonLarge extends StatelessWidget {
       ),
       child: Bouton(
         action: action,
+        plein: plein,
         marge: 10,
         child: Center(
           heightFactor: 1,
@@ -71,7 +74,7 @@ class BoutonLarge extends StatelessWidget {
             textScaler: MediaQuery.textScalerOf(context)
                 .clamp(maxScaleFactor: 1.6),
             style: TextStyle(
-              color: Couleurs.blanc,
+              color: plein ? Couleurs.blanc : Couleurs.encre,
               fontSize: police,
               fontWeight: FontWeight.bold,
             ),

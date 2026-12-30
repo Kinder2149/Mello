@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../donnees/progression.dart';
-import 'bouton.dart';
 import 'couleurs.dart';
 import 'decors_chemin.dart';
+import 'style.dart';
 
 /// Le chemin des niveaux, le premier en bas. Il s'ouvre sur le niveau actuel.
 class EcranChemin extends StatefulWidget {
@@ -81,28 +81,14 @@ class _EcranCheminState extends State<EcranChemin> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(Style.ecart),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SizedBox(
-                    width: 150,
-                    height: 56,
-                    child: Bouton(
-                      key: const ValueKey('accueil'),
-                      action: () => Navigator.of(context).pop(),
-                      plein: false,
-                      marge: 10,
-                      child: const Center(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            '‹ Accueil',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                    ),
+                  BoutonRetour(
+                    'Accueil',
+                    key: const ValueKey('accueil'),
+                    action: () => Navigator.of(context).pop(),
                   ),
                   _Total(total),
                 ],
