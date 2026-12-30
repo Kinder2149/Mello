@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — La fin de niveau
+
+**Type** : Fonctionnalité
+
+**Résumé** : Une petite fenêtre remplace l'écran de fin : étoiles gagnées, « Niveau suivant », « Rejouer », « Carte », et « Mots et définitions » (mots de la grille, puis mots bonus trouvés). Après le niveau 500 : « Félicitations ! Vous voilà au bout du chemin ! », et « Carte » ramène au chemin. Dans cette fenêtre, l'agrandissement du texte est limité à 1,6 fois pour qu'elle tienne sur un petit téléphone. Étape montée au niveau Opus après deux échecs au test (fenêtre du niveau 500 trop haute de 14 points, arrondi dans un test). Tests verts : analyse, 58 tests Flutter. Captures `docs/captures/fin-de-grille*` et `felicitations*` relues : conformes à la maquette, texte agrandi compris.
+
+**Déclencheur** : mission « Version famille », étape 6.
+
+---
+
 ## 2026-12-30 — L'écran de jeu
 
 **Type** : Fonctionnalité

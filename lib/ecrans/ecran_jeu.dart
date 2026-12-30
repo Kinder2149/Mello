@@ -22,6 +22,7 @@ class EcranJeu extends StatefulWidget {
     required this.surProgres,
     required this.surSuite,
     required this.surPasser,
+    required this.surRejouer,
     this.derniere = false,
   });
 
@@ -36,6 +37,9 @@ class EcranJeu extends StatefulWidget {
 
   /// Demandé par « Passer » : le niveau suivant, sans étoile.
   final VoidCallback surPasser;
+
+  /// Demandé depuis la fin : le même niveau, vide.
+  final VoidCallback surRejouer;
 
   /// Vrai sur la dernière grille du jeu.
   final bool derniere;
@@ -147,14 +151,16 @@ class _EcranJeuState extends State<EcranJeu> {
     if (partie.terminee) {
       return EcranFin(
         numero: partie.grille.numero,
-        mots: [
-          for (final m in partie.grille.mots)
-            (cle: m.cle, libelle: partie.ecritures[m.cle]!.join(', ')),
-        ],
-        surMot: (cle) => _definir([cle]),
-        surBonus: partie.bonus.isEmpty ? null : _voirBonus,
+        etoiles: partie.etoiles,
         derniere: widget.derniere,
         surSuite: widget.surSuite,
+        surRejouer: widget.surRejouer,
+        surCarte: () => Navigator.of(context).maybePop(),
+        // Les mots de la grille, puis les mots bonus trouvés.
+        surMots: () => _definir([
+          for (final m in partie.grille.mots) m.cle,
+          ...partie.bonus,
+        ], titre: 'Mots et définitions'),
       );
     }
     final message = _choixCase ? 'Touchez une case.' : _message;

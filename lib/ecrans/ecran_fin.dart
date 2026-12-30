@@ -2,81 +2,168 @@ import 'package:flutter/widgets.dart';
 
 import 'bouton.dart';
 import 'couleurs.dart';
-import 'dessins.dart';
+import 'decors_chemin.dart';
 
-/// Affiché quand la grille est complète, avec ses mots à consulter.
+/// La petite fenêtre affichée quand la grille est complète.
 class EcranFin extends StatelessWidget {
   const EcranFin({
     super.key,
     required this.numero,
-    required this.mots,
-    required this.surMot,
-    this.surBonus,
+    required this.etoiles,
     required this.surSuite,
+    required this.surRejouer,
+    required this.surCarte,
+    required this.surMots,
     this.derniere = false,
   });
 
   final int numero;
-  final List<({String cle, String libelle})> mots;
-  final ValueChanged<String> surMot;
 
-  /// Absent quand aucun mot bonus n'a été trouvé.
-  final VoidCallback? surBonus;
+  /// Les étoiles gagnées cette fois.
+  final int etoiles;
 
   final VoidCallback surSuite;
+  final VoidCallback surRejouer;
+  final VoidCallback surCarte;
+  final VoidCallback surMots;
 
-  /// Vrai sur la dernière grille : on félicite et on propose de recommencer.
+  /// Vrai sur le dernier niveau : on félicite et on ramène au chemin.
   final bool derniere;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
-        children: [
-          SizedBox(
-            height: derniere ? 180 : 100,
-            child: const CustomPaint(painter: Marine()),
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              derniere ? 'Félicitations !' : 'Bravo !',
-              style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
+    // Au-delà, la fenêtre ne tiendrait plus sur un petit téléphone.
+    final texte = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6);
+    final rejouer = _Choix('rejouer', 'Rejouer', surRejouer);
+    return CustomPaint(
+      painter: const _Voile(),
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(12),
+          child: Container(
+            key: const ValueKey('fin'),
+            constraints: const BoxConstraints(maxWidth: 400),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Couleurs.blanc,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    derniere ? 'Félicitations !' : 'Bravo !',
+                    textScaler: texte,
+                    style: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Text(
+                  derniere
+                      // Vrai aussi quand des niveaux ont été passés.
+                      ? 'Vous voilà au bout du chemin\u00A0!'
+                      : 'Niveau $numero terminé',
+                  textAlign: TextAlign.center,
+                  textScaler: texte,
+                ),
+                Semantics(
+                  label: '$etoiles étoiles sur 3',
+                  child: SizedBox(
+                    height: 44,
+                    child: FittedBox(
+                      child: CustomPaint(
+                        key: ValueKey('etoiles-gagnees-$etoiles'),
+                        size: const Size(66, 22),
+                        painter: Etoiles(etoiles),
+                      ),
+                    ),
+                  ),
+                ),
+                if (etoiles < 3)
+                  Text(
+                    etoiles == 2
+                        ? 'Sans aide, vous aurez la troisième.'
+                        : 'Sans aide, vous aurez les trois.',
+                    textAlign: TextAlign.center,
+                    textScaler: texte.clamp(maxScaleFactor: 1.4),
+                    style: const TextStyle(fontSize: 18, height: 1.2),
+                  ),
+                if (derniere) ...[
+                  _Choix('fin-carte', 'Carte', surCarte, plein: true),
+                  rejouer,
+                ] else ...[
+                  _Choix('suite', 'Niveau suivant', surSuite, plein: true),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      Expanded(child: rejouer),
+                      Expanded(child: _Choix('fin-carte', 'Carte', surCarte)),
+                    ],
+                  ),
+                ],
+                _Choix('fin-mots', 'Mots et définitions', surMots),
+              ],
             ),
           ),
-          Text(
-            derniere
-                ? 'Vous avez terminé les $numero grilles.'
-                : 'La grille $numero est terminée.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 26, color: Couleurs.encre),
-          ),
-          BoutonLarge(
-            derniere ? 'Recommencer à la première' : 'Grille suivante',
-            key: const ValueKey('suite'),
-            action: surSuite,
-          ),
-          const Text(
-            'Touchez un mot pour lire sa définition.',
-            textAlign: TextAlign.center,
-          ),
-          for (final mot in mots)
-            BoutonLarge(
-              mot.libelle.toUpperCase(),
-              key: ValueKey('mot-${mot.cle}'),
-              action: () => surMot(mot.cle),
-            ),
-          if (surBonus != null)
-            BoutonLarge(
-              'Mots bonus',
-              key: const ValueKey('fin-bonus'),
-              action: surBonus!,
-            ),
-        ],
+        ),
       ),
     );
   }
+}
+
+/// Un bouton de la fenêtre : son libellé rétrécit plutôt que d'être coupé.
+class _Choix extends StatelessWidget {
+  const _Choix(this.cle, this.libelle, this.action, {this.plein = false});
+
+  final String cle;
+  final String libelle;
+  final VoidCallback action;
+  final bool plein;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 56,
+    child: Bouton(
+      key: ValueKey(cle),
+      action: action,
+      plein: plein,
+      marge: 6,
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            libelle,
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.6),
+            style: TextStyle(
+              color: plein ? Couleurs.blanc : Couleurs.encre,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Le voile derrière la fenêtre. Il déborde pour couvrir aussi les bords de
+/// l'écran que la zone de jeu laisse libres.
+class _Voile extends CustomPainter {
+  const _Voile();
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawRect(
+    (Offset.zero & size).inflate(200),
+    Paint()..color = Couleurs.voile,
+  );
+
+  @override
+  bool shouldRepaint(_Voile ancien) => false;
 }

@@ -12,6 +12,9 @@ abstract final class Couleurs {
   static const blanc = Color(0xFFFFFFFF);
   static const aToucher = Color(0xFFF6DFA4);
 
+  /// Derrière la fenêtre de fin de niveau.
+  static const voile = Color(0xFF7FA9B3);
+
   /// Le chemin : les étoiles, un niveau fermé et les décors.
   static const etoile = Color(0xFF854F0B);
   static const ferme = Color(0xFFD3E2E6);

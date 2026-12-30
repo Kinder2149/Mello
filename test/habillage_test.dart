@@ -11,6 +11,7 @@ import 'package:mots_du_large/donnees/donnees.dart';
 import 'package:mots_du_large/donnees/progression.dart';
 import 'package:mots_du_large/ecrans/couleurs.dart';
 import 'package:mots_du_large/ecrans/dessins.dart';
+import 'package:mots_du_large/logique/grille.dart';
 import 'package:mots_du_large/logique/partie.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -188,10 +189,21 @@ void main() {
     await vue('mots-bonus');
     await appuyer(tester, 'retour');
 
+    // Le reste de la grille trouvé, ce mot n'a plus qu'une case à découvrir.
+    bool uneCaseLibre(Grille g, MotPlace m) =>
+        m.cases
+            .where((c) => !g.mots.any((n) => n != m && n.cases.contains(c)))
+            .length ==
+        1;
+
     // Toutes les grilles finies sauf un mot, complétées par les aides.
-    Future<void> finir(Partie partie, String nom) async {
-      for (final mot in partie.grille.mots.skip(1)) {
-        partie.proposer(mot.cle);
+    Future<void> finir(Partie partie, String nom, {bool uneAide = false}) async {
+      final mots = partie.grille.mots;
+      final laisse = uneAide
+          ? mots.firstWhere((m) => uneCaseLibre(partie.grille, m))
+          : mots.first;
+      for (final mot in mots) {
+        if (mot != laisse) partie.proposer(mot.cle);
       }
       await Progression.garder(partie);
       await tester.pumpWidget(const SizedBox());
@@ -199,19 +211,33 @@ void main() {
       await tester.pumpAndSettle();
       await appuyer(tester, 'jouer');
       await appuyer(tester, 'niveau-${partie.grille.numero}');
-      while (find.byKey(const ValueKey('suite')).evaluate().isEmpty) {
+      while (find.byKey(const ValueKey('fin')).evaluate().isEmpty) {
         await appuyer(tester, 'aide-une-lettre');
       }
-      expect(
-        tester.getSize(find.byKey(const ValueKey('suite'))).height,
-        greaterThanOrEqualTo(56),
-      );
+      if (uneAide) {
+        expect(find.byKey(const ValueKey('etoiles-gagnees-2')), findsOneWidget);
+      }
+      // La fenêtre tient sans défiler, chaque bouton assez grand.
+      final fenetre = tester.getRect(find.byKey(const ValueKey('fin')));
+      expect(fenetre.top, greaterThanOrEqualTo(0));
+      expect(fenetre.bottom, lessThanOrEqualTo(540));
+      for (final cle in ['rejouer', 'fin-carte', 'fin-mots']) {
+        final bouton = tester.getRect(find.byKey(ValueKey(cle)));
+        expect(bouton.height, greaterThanOrEqualTo(55.99), reason: cle);
+      }
       await vue(nom);
     }
 
     await finir(
-      Partie(grande, donnees.ecritures, acceptes: donnees.acceptes),
+      Partie(
+        donnees.grilles.firstWhere(
+          (g) => g.mots.any((m) => uneCaseLibre(g, m)),
+        ),
+        donnees.ecritures,
+        acceptes: donnees.acceptes,
+      ),
       'fin-de-grille',
+      uneAide: true,
     );
     await finir(
       Partie(

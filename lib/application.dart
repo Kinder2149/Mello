@@ -127,13 +127,18 @@ class _NiveauState extends State<_Niveau> {
   /// Commencé, le niveau se reprend ; déjà fini, il repart vide.
   late Partie _partie = widget.progression.suivante(widget.numero);
 
-  /// La grille d'après ; après la dernière, la première.
+  /// La grille d'après ; la dernière n'en a pas.
   void _suivante() {
     final grilles = widget.donnees.grilles;
     final i = grilles.indexOf(_partie.grille);
-    final apres = grilles[(i + 1) % grilles.length];
+    final apres = grilles[i + 1];
     setState(() => _partie = widget.progression.suivante(apres.numero));
   }
+
+  /// Le même niveau, vide ; le meilleur score est gardé.
+  void _rejouer() => setState(
+    () => _partie = widget.progression.rejouer(_partie.grille.numero),
+  );
 
   /// Passer ouvre le niveau d'après ; après le dernier, retour au chemin.
   void _passer() {
@@ -153,5 +158,6 @@ class _NiveauState extends State<_Niveau> {
         surProgres: () => widget.progression.noter(_partie),
         surSuite: _suivante,
         surPasser: _passer,
+        surRejouer: _rejouer,
       );
 }

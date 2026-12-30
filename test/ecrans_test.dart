@@ -47,6 +47,7 @@ void main() {
           surProgres: () {},
           surSuite: () {},
           surPasser: () {},
+          surRejouer: () {},
         ),
       ));
 
@@ -174,7 +175,7 @@ void main() {
       }
     }
     expect(find.text('Bravo !'), findsOneWidget);
-    expect(find.text('La grille 2 est terminée.'), findsOneWidget);
+    expect(find.text('Niveau 2 terminé'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -236,7 +237,7 @@ void main() {
     expect(n, casesDe(partie).length);
     expect(partie.trouves, {for (final m in partie.grille.mots) m.cle});
     expect(find.text('Bravo !'), findsOneWidget);
-    expect(find.text('La grille 2 est terminée.'), findsOneWidget);
+    expect(find.text('Niveau 2 terminé'), findsOneWidget);
   });
 
   testWidgets('« Une case » découvre la case touchée', (tester) async {
@@ -345,27 +346,24 @@ void main() {
     await jouer(tester, partie, motBonus(grande, donnees));
     await jouer(tester, partie, grande.mots.first.cle);
     expect(tester.takeException(), isNull);
-    // L'écran de fin et les définitions aussi.
+    // La fenêtre de fin et les définitions aussi.
     for (final mot in grande.mots) {
       if (!partie.trouves.contains(mot.cle)) {
         await jouer(tester, partie, mot.cle);
       }
     }
     expect(tester.takeException(), isNull);
-    for (final mot in grande.mots) {
-      final bouton = find.byKey(ValueKey('mot-${mot.cle}'));
-      await tester.ensureVisible(bouton);
-      await tester.pump();
-      expect(tester.getSize(bouton).height, greaterThanOrEqualTo(56));
-      await tester.tap(bouton);
-      await tester.pumpAndSettle();
-      final retour = tester.getRect(find.byKey(const ValueKey('retour')));
-      expect(ecran.expandToInclude(retour), ecran);
-      expect(retour.height, greaterThanOrEqualTo(56));
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.byKey(const ValueKey('retour')));
-      await tester.pumpAndSettle();
+    for (final cle in ['suite', 'rejouer', 'fin-carte', 'fin-mots']) {
+      final bouton = tester.getRect(find.byKey(ValueKey(cle)));
+      expect(ecran.expandToInclude(bouton), ecran, reason: cle);
+      expect(bouton.height, greaterThanOrEqualTo(55.99), reason: cle);
     }
+    await tester.tap(find.byKey(const ValueKey('fin-mots')));
+    await tester.pumpAndSettle();
+    final retour = tester.getRect(find.byKey(const ValueKey('retour')));
+    expect(ecran.expandToInclude(retour), ecran);
+    expect(retour.height, greaterThanOrEqualTo(56));
+    expect(tester.takeException(), isNull);
   });
 
   Future<void> appuyer(WidgetTester tester, String cle) async {
@@ -441,7 +439,7 @@ void main() {
     expect(find.text('Annuler'), findsOneWidget);
   });
 
-  testWidgets('écran de fin : tous les mots se consultent, dernier compris',
+  testWidgets('« Mots et définitions » : tous les mots, dernier compris',
       (tester) async {
     telephone(tester, const Size(360, 720));
     final partie = nouvelle();
@@ -451,16 +449,16 @@ void main() {
         await jouer(tester, partie, mot.cle);
       }
     }
+    await appuyer(tester, 'fin-mots');
     for (final mot in partie.grille.mots) {
-      await appuyer(tester, 'mot-${mot.cle}');
       for (final fiche in donnees.dictionnaire.fiches(mot.cle)) {
         expect(find.text(fiche.ecriture.toUpperCase()), findsOneWidget);
         expect(fiche.definitions, isNotEmpty);
       }
-      expect(sources(), findsWidgets);
-      await appuyer(tester, 'retour');
     }
-    expect(find.byKey(const ValueKey('fin-bonus')), findsNothing);
+    expect(sources(), findsWidgets);
+    await appuyer(tester, 'retour');
+    expect(find.byKey(const ValueKey('fin')), findsOneWidget);
   });
 
   testWidgets('les mots bonus se consultent, avec ou sans définition',
@@ -475,14 +473,17 @@ void main() {
     await appuyer(tester, 'voir-bonus');
     expect(sources(), findsWidgets);
     await appuyer(tester, 'retour');
-    // Depuis l'écran de fin aussi.
+    // Depuis la fin du niveau aussi, avec les mots de la grille.
+    final bonus = partie.bonus.single;
     for (final mot in partie.grille.mots) {
       if (!partie.trouves.contains(mot.cle)) {
         await jouer(tester, partie, mot.cle);
       }
     }
-    await appuyer(tester, 'fin-bonus');
-    expect(sources(), findsWidgets);
+    await appuyer(tester, 'fin-mots');
+    for (final fiche in donnees.dictionnaire.fiches(bonus)) {
+      expect(find.text(fiche.ecriture.toUpperCase()), findsOneWidget);
+    }
   });
 
   testWidgets('une forme s\'explique par son mot de base, sinon « mot rare »',
@@ -696,12 +697,12 @@ void main() {
     expect((await Progression.lire(donnees)).passe(500), isTrue);
   });
 
-  testWidgets('finir une grille propose la suivante', (tester) async {
+  testWidgets('« Niveau suivant » ouvre le niveau d\'après', (tester) async {
     telephone(tester, const Size(360, 720));
     var partie = await lancer(tester);
     expect(find.byKey(const ValueKey('suite')), findsNothing);
     await finir(tester, partie);
-    expect(find.text('Grille suivante'), findsOneWidget);
+    expect(find.text('Niveau suivant'), findsOneWidget);
     expect(tester.getSize(find.byKey(const ValueKey('suite'))).height,
         greaterThanOrEqualTo(56));
     await appuyer(tester, 'suite');
@@ -749,25 +750,81 @@ void main() {
     expect(dansLaCase(tester, c), isNotNull);
   });
 
-  testWidgets('après la grille 500 : félicitations et retour à la première',
+  Finder gagnees(int n) => find.byKey(ValueKey('etoiles-gagnees-$n'));
+
+  testWidgets('la fenêtre de fin : quatre choix et les étoiles gagnées',
       (tester) async {
     telephone(tester, const Size(360, 720));
-    expect(donnees.grilles, hasLength(500));
-    final derniere = Partie(donnees.grilles.last, donnees.ecritures,
-        acceptes: donnees.acceptes);
-    await Progression.garder(derniere);
-    var partie = await lancer(tester);
-    expect(partie.grille.numero, 500);
+    final partie = await lancer(tester);
+    expect(find.byKey(const ValueKey('fin')), findsNothing);
     await finir(tester, partie);
-    expect(find.text('Félicitations !'), findsOneWidget);
-    expect(find.text('Vous avez terminé les 500 grilles.'), findsOneWidget);
-    expect(find.text('Grille suivante'), findsNothing);
-    expect(find.text('Recommencer à la première'), findsOneWidget);
-    await appuyer(tester, 'suite');
+    for (final libelle in [
+      'Niveau suivant',
+      'Rejouer',
+      'Carte',
+      'Mots et définitions',
+    ]) {
+      expect(find.text(libelle), findsOneWidget, reason: libelle);
+    }
+    expect(find.text('Niveau 1 terminé'), findsOneWidget);
+    expect(gagnees(3), findsOneWidget);
+    expect(find.textContaining('Sans aide'), findsNothing);
+  });
+
+  testWidgets('une aide : deux étoiles ; « Rejouer » permet d\'avoir les trois',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    var partie = await lancer(tester);
+    await toucher(tester, 'une-lettre');
+    await finir(tester, partie);
+    expect(gagnees(2), findsOneWidget);
+    expect(find.text('Sans aide, vous aurez la troisième.'), findsOneWidget);
+    await appuyer(tester, 'rejouer');
     partie = partieAffichee(tester);
     expect(partie.grille.numero, 1);
     expect(partie.lettres, isEmpty);
-    expect((await lancer(tester)).grille.numero, 1);
+    expect((await Progression.lire(donnees)).etoiles(1), 2);
+    await finir(tester, partie);
+    expect(gagnees(3), findsOneWidget);
+    expect((await Progression.lire(donnees)).etoiles(1), 3);
+  });
+
+  testWidgets('sans étoile, la fenêtre le montre', (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = nouvelle();
+    await ouvrir(tester, partie);
+    while (!partie.terminee) {
+      await toucher(tester, 'une-lettre');
+    }
+    expect(gagnees(0), findsOneWidget);
+    expect(find.text('Sans aide, vous aurez les trois.'), findsOneWidget);
+  });
+
+  testWidgets('« Carte » depuis la fin ramène au chemin à jour',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    await finir(tester, await lancer(tester));
+    await appuyer(tester, 'fin-carte');
+    expect(find.byType(EcranJeu), findsNothing);
+    expect(find.byKey(const ValueKey('etoiles-1-3')), findsOneWidget);
+  });
+
+  testWidgets('après le niveau 500 : félicitations et retour au chemin',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    expect(donnees.grilles, hasLength(500));
+    await Progression.garder(Partie(donnees.grilles.last, donnees.ecritures,
+        acceptes: donnees.acceptes));
+    final partie = await lancer(tester);
+    expect(partie.grille.numero, 500);
+    await finir(tester, partie);
+    expect(find.text('Félicitations !'), findsOneWidget);
+    expect(find.text('Vous voilà au bout du chemin\u00A0!'), findsOneWidget);
+    expect(find.text('Niveau suivant'), findsNothing);
+    expect(gagnees(3), findsOneWidget);
+    await appuyer(tester, 'fin-carte');
+    expect(find.byType(EcranJeu), findsNothing);
+    expect(find.byKey(const ValueKey('niveau-500')), findsOneWidget);
   });
 
   testWidgets('une progression illisible fait repartir proprement',
