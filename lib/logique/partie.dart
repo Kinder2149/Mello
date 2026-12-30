@@ -77,6 +77,10 @@ class Partie {
           if (_trouves.contains(m.cle)) ...m.cases,
       };
 
+  /// La note de la grille : chaque case découverte par une aide retire une
+  /// étoile, jamais sous zéro. Les aides, elles, restent permises.
+  int get etoiles => max(0, 3 - _revelees.length);
+
   bool get terminee => _trouves.length == grille.mots.length;
 
   Map<String, Object?> get etat => {

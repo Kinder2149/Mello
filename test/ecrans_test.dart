@@ -624,10 +624,12 @@ void main() {
       'n\'importe quoi',
       '[1, 2]',
       '{}',
-      '{"numero": 9999, "trouves": [], "bonus": [], "revelees": []}',
-      '{"numero": 2}',
-      '{"numero": 2, "trouves": [3], "bonus": [], "revelees": []}',
-      '{"numero": 2, "trouves": [], "bonus": [], "revelees": ["a"]}',
+      '{"courant": 9999, "etoiles": {}, "passes": [], "parties": {}}',
+      '{"courant": 2}',
+      '{"courant": 2, "etoiles": {"a": 1}, "passes": [], "parties": {}}',
+      '{"courant": 2, "etoiles": {}, "passes": [], "parties": {"2": {}}}',
+      // L'ancienne version : la progression repart de zéro.
+      '{"numero": 2, "trouves": [], "bonus": [], "revelees": []}',
       null, // une valeur d'un autre type
     ]) {
       if (abimee == null) {

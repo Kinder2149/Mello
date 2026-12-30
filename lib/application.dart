@@ -57,6 +57,7 @@ class _Jeu extends StatefulWidget {
 }
 
 class _JeuState extends State<_Jeu> {
+  Progression? _progression;
   Partie? _partie;
   bool _accueil = true;
 
@@ -67,20 +68,20 @@ class _JeuState extends State<_Jeu> {
   }
 
   Future<void> _reprendre() async {
-    final partie = await Progression.lire(widget.donnees);
-    if (mounted) setState(() => _partie = partie);
+    final progression = await Progression.lire(widget.donnees);
+    if (!mounted) return;
+    setState(() {
+      _progression = progression;
+      _partie = progression.ouvrir(progression.courant);
+    });
   }
 
   /// La grille d'après ; après la dernière, la première.
   void _suivante() {
     final grilles = widget.donnees.grilles;
     final i = grilles.indexOf(_partie!.grille);
-    final partie = Partie(
-      grilles[(i + 1) % grilles.length],
-      widget.donnees.ecritures,
-      acceptes: widget.donnees.acceptes,
-    );
-    Progression.garder(partie);
+    final apres = grilles[(i + 1) % grilles.length];
+    final partie = _progression!.suivante(apres.numero);
     setState(() => _partie = partie);
   }
 
@@ -98,7 +99,7 @@ class _JeuState extends State<_Jeu> {
       partie: partie,
       dictionnaire: widget.donnees.dictionnaire,
       derniere: partie.grille == widget.donnees.grilles.last,
-      surProgres: () => Progression.garder(partie),
+      surProgres: () => _progression!.noter(partie),
       surSuite: _suivante,
     );
   }

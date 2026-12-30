@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Étoiles, niveaux passés et progression par niveau
+
+**Type** : Fonctionnalité
+
+**Résumé** : Logique et enregistrement seulement, sans écran nouveau. Note de 0 à 3 étoiles (une de moins par « Lettre » ou « Case »), meilleur score gardé, niveau rejouable, niveau passable et repris où il en était, grille gardée par niveau. La progression repart de zéro. Tests verts : analyse, 46 tests Flutter.
+
+**Déclencheur** : mission « Version famille », étape 3.
+
+---
+
 ## 2026-12-30 — Mots bonus et définitions
 
 **Type** : Fonctionnalité
