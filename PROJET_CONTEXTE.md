@@ -15,10 +15,10 @@
 STATUT DU PROJET : Actif
 MISSION : Version famille — En chantier
 REPRISE
-  Fait : plan et critères de la mission « Version famille » validés par écrit par Kinder le 2026-12-30 ; maquette validée dans docs/maquette_version_famille.html
-  Reste : renommage du dossier par Kinder, puis les 9 étapes de la section 9
-  Prochaine action : ouvrir le chantier dans une conversation neuve, dossier déjà renommé Mello, et lancer l’étape 1 ; critère : celui de l’étape 1
-  Branche : mission/version-famille, dépôt local Mots_du_Large sans copie en ligne (ne rien créer sans demande de Kinder)
+  Fait : étapes 1 à 5 de la section 9 closes en N1 (commits fd7b0bc, 85d10bb, 3e1e294, 9128298, 1bcda0f ; étape 5 montée au niveau Opus) ; docs/bonus.html envoyé à Kinder, sa relecture des 60 définitions n’est pas encore reçue
+  Reste : étapes 6, 7, 8 (retours de Kinder sur docs/bonus.html à corriger avant), 9 ; photos à déposer par Kinder dans assets/photos/ avant la clôture ; à l’étape 9, autoriser integration_test/ (parcours_test.dart ne passe pas par le chemin) ; à la checklist : ancien nom de dossier dans IDEES.md (titre) et docs/verification_finale.md, graphify absent (à proposer)
+  Prochaine action : lancer l’étape 6 (la fin de niveau) chez executant-sonnet ; critère : celui de l’étape 6 en section 9 (N1 et captures)
+  Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
