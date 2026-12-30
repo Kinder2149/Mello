@@ -287,7 +287,7 @@ class Niveau extends StatelessWidget {
                   child: CustomPaint(
                     key: ValueKey('etoiles-$numero-$etoiles'),
                     size: const Size(66, 20),
-                    painter: _Etoiles(etoiles!),
+                    painter: Etoiles(etoiles!),
                   ),
                 )
               else if (passe)
@@ -326,24 +326,6 @@ class _Etiquette extends StatelessWidget {
         ),
         child: child,
       );
-}
-
-class _Etoiles extends CustomPainter {
-  const _Etoiles(this.note);
-
-  final int note;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    for (var i = 0; i < 3; i++) {
-      dessinerEtoile(canvas, Offset(11.0 + 22 * i, size.height / 2 + 1), 10,
-          Couleurs.etoile,
-          pleine: i < note);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Etoiles ancien) => ancien.note != note;
 }
 
 /// La petite image d'un niveau spécial : deux collines et un soleil.

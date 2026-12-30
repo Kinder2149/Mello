@@ -200,3 +200,22 @@ class Tranche extends CustomPainter {
   bool shouldRepaint(Tranche ancien) =>
       ancien.rang != rang || ancien.nombre != nombre;
 }
+
+/// Une note sur trois étoiles, dans une place de 66 sur 20.
+class Etoiles extends CustomPainter {
+  const Etoiles(this.note);
+
+  final int note;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (var i = 0; i < 3; i++) {
+      dessinerEtoile(canvas, Offset(11.0 + 22 * i, size.height / 2 + 1), 10,
+          Couleurs.etoile,
+          pleine: i < note);
+    }
+  }
+
+  @override
+  bool shouldRepaint(Etoiles ancien) => ancien.note != note;
+}

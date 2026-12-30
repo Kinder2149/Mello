@@ -135,6 +135,16 @@ class _NiveauState extends State<_Niveau> {
     setState(() => _partie = widget.progression.suivante(apres.numero));
   }
 
+  /// Passer ouvre le niveau d'après ; après le dernier, retour au chemin.
+  void _passer() {
+    widget.progression.passer(_partie);
+    if (_partie.grille == widget.donnees.grilles.last) {
+      Navigator.of(context).pop();
+    } else {
+      _suivante();
+    }
+  }
+
   @override
   Widget build(BuildContext context) => EcranJeu(
         partie: _partie,
@@ -142,5 +152,6 @@ class _NiveauState extends State<_Niveau> {
         derniere: _partie.grille == widget.donnees.grilles.last,
         surProgres: () => widget.progression.noter(_partie),
         surSuite: _suivante,
+        surPasser: _passer,
       );
 }

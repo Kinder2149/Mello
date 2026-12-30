@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — L'écran de jeu
+
+**Type** : Fonctionnalité
+
+**Résumé** : L'écran de jeu suit la maquette : bouton « Carte », numéro du niveau, étoiles restantes, coût « −1 étoile » écrit sur « Lettre » et « Case », bouton « Passer », tracé jaune entre les lettres. « Carte » et le retour d'Android mènent au chemin, puis à l'accueil ; passer le niveau 500 ramène au chemin. Sur petit téléphone, la roue se resserre pour garder des cases de plus de 20 points. Étape montée au niveau Opus après deux échecs au test (case de 19,96 points). Tests verts : analyse, 54 tests Flutter. Captures `docs/captures/jeu*` relues : conformes à la maquette, texte agrandi compris, après une retouche (marge dans les boutons du bas).
+
+**Déclencheur** : mission « Version famille », étape 5.
+
+---
+
 ## 2026-12-30 — Le chemin des niveaux
 
 **Type** : Fonctionnalité

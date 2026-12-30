@@ -142,7 +142,7 @@ class _RoueState extends State<Roue> {
   }
 }
 
-/// Le disque de sable sous les lettres.
+/// Le disque blanc sous les lettres.
 class _Galet extends CustomPainter {
   const _Galet();
 
@@ -150,7 +150,7 @@ class _Galet extends CustomPainter {
   void paint(Canvas canvas, Size size) => canvas.drawCircle(
     size.center(Offset.zero),
     size.shortestSide / 2,
-    Paint()..color = Couleurs.sable,
+    Paint()..color = Couleurs.blanc,
   );
 
   @override
@@ -168,16 +168,16 @@ class _Jeton extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: choisie ? Couleurs.mer : Couleurs.blanc,
-        border: Border.all(color: Couleurs.mer, width: 2),
+        color: choisie ? Couleurs.soleil : Couleurs.blanc,
+        border: Border.all(color: Couleurs.mer, width: choisie ? 3 : 1),
       ),
       child: Center(
         child: Text(
           lettre.toUpperCase(),
           // Déjà très grande : l'agrandir la ferait sortir de son rond.
           textScaler: TextScaler.noScaling,
-          style: TextStyle(
-            color: choisie ? Couleurs.blanc : Couleurs.encre,
+          style: const TextStyle(
+            color: Couleurs.encre,
             fontSize: 36,
             height: 1,
             fontWeight: FontWeight.bold,
@@ -201,15 +201,21 @@ class _Trait extends CustomPainter {
     for (final p in [...points.skip(1), ?doigt]) {
       chemin.lineTo(p.dx, p.dy);
     }
-    canvas.drawPath(
-      chemin,
-      Paint()
-        ..color = Couleurs.mer
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 8
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
+    // Jaune bordé de bleu : il se voit sur le disque blanc.
+    for (final (couleur, largeur) in [
+      (Couleurs.mer, 13.0),
+      (Couleurs.soleil, 9.0),
+    ]) {
+      canvas.drawPath(
+        chemin,
+        Paint()
+          ..color = couleur
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = largeur
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
   }
 
   @override

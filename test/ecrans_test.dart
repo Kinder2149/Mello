@@ -46,6 +46,7 @@ void main() {
           dictionnaire: donnees.dictionnaire,
           surProgres: () {},
           surSuite: () {},
+          surPasser: () {},
         ),
       ));
 
@@ -327,7 +328,7 @@ void main() {
     for (final jeton in jetons) {
       expect(compteurVu.overlaps(jeton), isFalse);
     }
-    for (final nom in ['melanger', 'une-lettre', 'une-case']) {
+    for (final nom in ['melanger', 'une-lettre', 'une-case', 'passer']) {
       final bouton = tester.getRect(find.byKey(ValueKey('aide-$nom')));
       expect(ecran.expandToInclude(bouton), ecran);
       expect(bouton.width, greaterThanOrEqualTo(56));
@@ -639,6 +640,60 @@ void main() {
     await appuyer(tester, 'niveau-9');
     expect(partieAffichee(tester).grille.numero, 9);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('l\'en-tête : numéro, étoiles restantes et coût des aides',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    await ouvrir(tester, nouvelle());
+    Finder reste(int n) => find.byKey(ValueKey('etoiles-restantes-$n'));
+    expect(find.text('Niveau 2'), findsOneWidget);
+    expect(find.text('−1'), findsNWidgets(2));
+    expect(reste(3), findsOneWidget);
+    await toucher(tester, 'melanger');
+    expect(reste(3), findsOneWidget);
+    for (final n in [2, 1, 0, 0]) {
+      await toucher(tester, 'une-lettre');
+      expect(reste(n), findsOneWidget);
+    }
+  });
+
+  testWidgets('« Carte » ramène au chemin et la grille se reprend',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    var partie = await lancer(tester);
+    await jouer(tester, partie, partie.grille.mots.first.cle);
+    final lettres = partie.lettres;
+    await appuyer(tester, 'carte');
+    expect(find.byType(EcranJeu), findsNothing);
+    await niveau(tester, 1);
+    partie = partieAffichee(tester);
+    expect(partie.lettres, lettres);
+  });
+
+  testWidgets('« Passer » ouvre le suivant et le niveau passé se reprend',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    var partie = await lancer(tester);
+    await toucher(tester, 'une-lettre');
+    final lettres = partie.lettres;
+    await appuyer(tester, 'aide-passer');
+    expect(partieAffichee(tester).grille.numero, 2);
+    await retourAndroid(tester);
+    expect(find.text('Passé'), findsOneWidget);
+    await niveau(tester, 1);
+    partie = partieAffichee(tester);
+    expect(partie.lettres, lettres);
+  });
+
+  testWidgets('passer le niveau 500 ramène au chemin', (tester) async {
+    telephone(tester, const Size(360, 720));
+    await Progression.garder(Partie(donnees.grilles.last, donnees.ecritures,
+        acceptes: donnees.acceptes));
+    await lancer(tester);
+    await appuyer(tester, 'aide-passer');
+    expect(find.byType(EcranJeu), findsNothing);
+    expect((await Progression.lire(donnees)).passe(500), isTrue);
   });
 
   testWidgets('finir une grille propose la suivante', (tester) async {

@@ -145,6 +145,8 @@ void main() {
       'aide-melanger',
       'aide-une-lettre',
       'aide-une-case',
+      'aide-passer',
+      'carte',
     ]) {
       final taille = tester.getSize(find.byKey(ValueKey(cle)));
       expect(taille.shortestSide, greaterThanOrEqualTo(56), reason: cle);
@@ -158,6 +160,18 @@ void main() {
       expect(lettre.style!.fontSize, greaterThanOrEqualTo(32));
     }
     await vue('jeu');
+
+    // Le doigt posé sur trois lettres : le tracé se voit entre elles.
+    final doigt = await tester.startGesture(
+      tester.getCenter(find.byKey(const ValueKey('roue-0'))),
+    );
+    for (final i in [2, 5]) {
+      await doigt.moveTo(tester.getCenter(find.byKey(ValueKey('roue-$i'))));
+    }
+    await tester.pump();
+    await vue('jeu-trace');
+    await doigt.cancel();
+    await tester.pump();
 
     final c = grande.mots.first.cases.first;
     final carreau = find.byKey(ValueKey('case-${c.colonne}-${c.ligne}'));

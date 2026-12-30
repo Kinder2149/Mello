@@ -7,6 +7,7 @@ import '../logique/grille.dart';
 import '../logique/partie.dart';
 import 'bouton.dart';
 import 'couleurs.dart';
+import 'decors_chemin.dart';
 import 'ecran_definitions.dart';
 import 'ecran_fin.dart';
 import 'roue.dart';
@@ -20,6 +21,7 @@ class EcranJeu extends StatefulWidget {
     required this.dictionnaire,
     required this.surProgres,
     required this.surSuite,
+    required this.surPasser,
     this.derniere = false,
   });
 
@@ -31,6 +33,9 @@ class EcranJeu extends StatefulWidget {
 
   /// Demandé depuis l'écran de fin : la grille suivante.
   final VoidCallback surSuite;
+
+  /// Demandé par « Passer » : le niveau suivant, sans étoile.
+  final VoidCallback surPasser;
 
   /// Vrai sur la dernière grille du jeu.
   final bool derniere;
@@ -154,154 +159,266 @@ class _EcranJeuState extends State<EcranJeu> {
     }
     final message = _choixCase ? 'Touchez une case.' : _message;
     return LayoutBuilder(
-      builder: (context, place) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-        child: Column(
-          children: [
-            Expanded(
-              child: VueGrille(
-                grille: partie.grille,
-                lettres: partie.lettres,
-                surCase: _toucher,
-                choix: _choixCase,
-                lisible: (c) => _motsTrouves(c).isNotEmpty,
-              ),
-            ),
-            SizedBox(
-              height: 40,
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: message.isEmpty
-                      ? Text(
-                          _enCours.toUpperCase(),
-                          key: const ValueKey('mot-en-cours'),
-                          style: const TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 3,
-                          ),
-                        )
-                      : Text(
-                          message,
-                          key: const ValueKey('message'),
-                          style: const TextStyle(fontSize: 24),
-                        ),
+      builder: (context, place) {
+        // Petit téléphone : chaque point gagné agrandit les cases.
+        final serre = place.maxHeight < 600;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(4, serre ? 0 : 4, 4, serre ? 2 : 4),
+          child: Column(
+            children: [
+              _Entete(numero: partie.grille.numero, etoiles: partie.etoiles),
+              Expanded(
+                child: VueGrille(
+                  grille: partie.grille,
+                  lettres: partie.lettres,
+                  surCase: _toucher,
+                  choix: _choixCase,
+                  lisible: (c) => _motsTrouves(c).isNotEmpty,
                 ),
               ),
-            ),
-            // Pour choisir une case, la roue s'efface : la grille prend sa
-            // place et ses cases grandissent.
-            if (!_choixCase)
               SizedBox(
-                height: (place.maxHeight * 0.36).clamp(200, 340),
-                child: Row(
-                  children: [
-                    // Deux marges égales : la roue reste au milieu.
-                    const SizedBox(width: 56),
-                    Expanded(
-                      child: Roue(
-                        lettres: _roue,
-                        surChangement: _changer,
-                        surMot: _proposer,
+                height: serre ? 32 : 40,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: message.isEmpty
+                        ? DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: _enCours.isEmpty ? null : Couleurs.mer,
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
+                              child: Text(
+                                _enCours.toUpperCase(),
+                                key: const ValueKey('mot-en-cours'),
+                                style: const TextStyle(
+                                  color: Couleurs.blanc,
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 3,
+                                ),
+                              ),
+                            ),
+                          )
+                        : Text(
+                            message,
+                            key: const ValueKey('message'),
+                            style: const TextStyle(fontSize: 24),
+                          ),
+                  ),
+                ),
+              ),
+              // Pour choisir une case, la roue s'efface : la grille prend sa
+              // place et ses cases grandissent.
+              if (!_choixCase)
+                SizedBox(
+                  height: serre
+                      ? 186
+                      : (place.maxHeight * 0.36).clamp(186, 340),
+                  child: Row(
+                    children: [
+                      // Deux marges égales : la roue reste au milieu.
+                      const SizedBox(width: 56),
+                      Expanded(
+                        child: Roue(
+                          lettres: _roue,
+                          surChangement: _changer,
+                          surMot: _proposer,
+                        ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 56,
-                      height: 72,
-                      child: Bouton(
-                        key: const ValueKey('voir-bonus'),
-                        action: _voirBonus,
-                        plein: false,
-                        marge: 4,
-                        child: Center(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              'Bonus\n${partie.bonus.length}',
-                              key: const ValueKey('compteur-bonus'),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                height: 1.3,
-                                fontWeight: FontWeight.bold,
+                      SizedBox(
+                        width: 56,
+                        height: 72,
+                        child: Bouton(
+                          key: const ValueKey('voir-bonus'),
+                          action: _voirBonus,
+                          plein: false,
+                          marge: 4,
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                'Bonus\n${partie.bonus.length}',
+                                key: const ValueKey('compteur-bonus'),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  height: 1.3,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                ),
+              if (!serre) const SizedBox(height: 4),
+              SizedBox(
+                height: serre ? 56 : 64,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 4,
+                  children: [
+                    if (!_choixCase) ...[
+                      _Aide('melanger', 'Mélanger', _melanger, largeur: 5),
+                      _Aide('une-lettre', 'Lettre', _uneLettre, payante: true),
+                    ],
+                    _Aide(
+                      'une-case',
+                      _choixCase ? 'Annuler' : 'Case',
+                      _uneCase,
+                      enfonce: _choixCase,
+                      payante: !_choixCase,
                     ),
+                    if (!_choixCase)
+                      _Aide('passer', 'Passer', widget.surPasser, clair: true),
                   ],
                 ),
               ),
-            const SizedBox(height: 4),
-            SizedBox(
-              height: 64,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 6,
-                children: [
-                  if (!_choixCase) ...[
-                    _Aide('melanger', 'Mélanger', _melanger, largeur: 4),
-                    _Aide('une-lettre', 'Une\nlettre', _uneLettre),
-                  ],
-                  _Aide(
-                    'une-case',
-                    _choixCase ? 'Annuler' : 'Une\ncase',
-                    _uneCase,
-                    enfonce: _choixCase,
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Le haut de l'écran : retour au chemin, numéro du niveau, étoiles restantes.
+class _Entete extends StatelessWidget {
+  const _Entete({required this.numero, required this.etoiles});
+
+  final int numero;
+  final int etoiles;
+
+  @override
+  Widget build(BuildContext context) {
+    final texte = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4);
+    return SizedBox(
+      height: 56,
+      child: Row(
+        spacing: 6,
+        children: [
+          SizedBox(
+            width: 96,
+            height: 56,
+            child: Bouton(
+              key: const ValueKey('carte'),
+              action: () => Navigator.of(context).maybePop(),
+              plein: false,
+              marge: 8,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '‹ Carte',
+                    textScaler: texte,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                ],
+                ),
               ),
             ),
-          ],
-        ),
+          ),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'Niveau $numero',
+                textScaler: texte,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+          Semantics(
+            label: '$etoiles étoiles sur 3',
+            child: Container(
+              width: 96,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Couleurs.blanc,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: CustomPaint(
+                key: ValueKey('etoiles-restantes-$etoiles'),
+                size: const Size(66, 20),
+                painter: Etoiles(etoiles),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Le bouton d'une aide, gratuite et sans limite.
+/// Un bouton du bas. Une aide payante annonce son coût : une étoile.
 class _Aide extends StatelessWidget {
   const _Aide(
     this.nom,
     this.libelle,
     this.action, {
     this.enfonce = false,
-    this.largeur = 3,
+    this.clair = false,
+    this.payante = false,
+    this.largeur = 4,
   });
 
   final String nom;
   final String libelle;
   final VoidCallback action;
   final bool enfonce;
+  final bool clair;
+  final bool payante;
 
-  /// Part de la rangée : « Mélanger », d'un seul tenant, en demande plus.
+  /// Part de la rangée : « Mélanger », plus long, en demande plus.
   final int largeur;
 
   @override
   Widget build(BuildContext context) {
+    final encre = enfonce || clair ? Couleurs.encre : Couleurs.blanc;
+    // Au-delà, le texte ne tiendrait plus dans le bouton.
+    final texte = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    final style = TextStyle(
+      color: encre,
+      fontSize: 18,
+      height: 1.1,
+      fontWeight: FontWeight.bold,
+    );
     return Expanded(
       flex: largeur,
       child: Bouton(
         key: ValueKey('aide-$nom'),
         action: action,
-        plein: !enfonce,
-        marge: 1,
-        child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              libelle,
-              textAlign: TextAlign.center,
-              // Au-delà, le texte ne tiendrait plus dans le bouton.
-              textScaler: MediaQuery.textScalerOf(context)
-                  .clamp(maxScaleFactor: 1.3),
-              style: TextStyle(
-                color: enfonce ? Couleurs.encre : Couleurs.blanc,
-                fontSize: 20,
-                height: 1.1,
-                fontWeight: FontWeight.bold,
+        plein: !enfonce && !clair,
+        marge: 2,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(libelle, textScaler: texte, style: style),
+                  if (payante)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 3,
+                      children: [
+                        Text('−1', textScaler: texte, style: style),
+                        // Dessinée : la police du téléphone peut manquer d'étoile.
+                        const CustomPaint(size: Size(18, 18), painter: _Cout()),
+                      ],
+                    ),
+                ],
               ),
             ),
           ),
@@ -309,4 +426,15 @@ class _Aide extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Cout extends CustomPainter {
+  const _Cout();
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      dessinerEtoile(canvas, size.center(Offset.zero), 9, Couleurs.blanc);
+
+  @override
+  bool shouldRepaint(_Cout ancien) => false;
 }
