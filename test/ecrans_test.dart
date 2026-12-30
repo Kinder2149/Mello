@@ -4,6 +4,7 @@ import 'package:mots_du_large/application.dart';
 import 'package:mots_du_large/donnees/dictionnaire.dart';
 import 'package:mots_du_large/donnees/donnees.dart';
 import 'package:mots_du_large/donnees/progression.dart';
+import 'package:mots_du_large/ecrans/ecran_chemin.dart';
 import 'package:mots_du_large/ecrans/ecran_definitions.dart';
 import 'package:mots_du_large/ecrans/ecran_jeu.dart';
 import 'package:mots_du_large/logique/grille.dart';
@@ -504,29 +505,31 @@ void main() {
     expect(find.text('Mot rare, pas de définition.'), findsOneWidget);
   });
 
-  testWidgets('l\'application s\'ouvre sur la première grille', (tester) async {
-    telephone(tester, const Size(360, 720));
-    await tester.pumpWidget(
-        Application(donnees: Future<Donnees>.value(donnees)));
-    await tester.pumpAndSettle();
-    expect(find.text('Mello'), findsOneWidget);
-    expect(find.byKey(const ValueKey('roue-0')), findsNothing);
-    // Un seul appui.
-    await tester.tap(find.byKey(const ValueKey('jouer')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  /// Ferme l'application si elle est ouverte, puis la relance.
-  Future<Partie> lancer(WidgetTester tester) async {
+  /// Ferme l'application si elle est ouverte, la relance et va au chemin.
+  Future<void> versChemin(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
         Application(donnees: Future<Donnees>.value(donnees)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('jouer')));
     await tester.pumpAndSettle();
+  }
+
+  Future<void> niveau(WidgetTester tester, int numero) async {
+    await tester.tap(find.byKey(ValueKey('niveau-$numero')));
+    await tester.pumpAndSettle();
+  }
+
+  /// Relance et ouvre le niveau actuel depuis le chemin.
+  Future<Partie> lancer(WidgetTester tester) async {
+    await versChemin(tester);
+    await niveau(tester, (await Progression.lire(donnees)).courant);
     return partieAffichee(tester);
+  }
+
+  Future<void> retourAndroid(WidgetTester tester) async {
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
   }
 
   Future<void> finir(WidgetTester tester, Partie partie) async {
@@ -537,6 +540,107 @@ void main() {
     }
   }
 
+  ScrollPosition defilement(WidgetTester tester) =>
+      tester.state<ScrollableState>(find.byType(Scrollable)).position;
+
+  /// Le milieu du niveau, par rapport au milieu de la liste.
+  double ecart(WidgetTester tester, int numero) =>
+      tester.getCenter(find.byKey(ValueKey('niveau-$numero'))).dy -
+      tester.getCenter(find.byType(ListView)).dy;
+
+  testWidgets('« Jouer » ouvre le chemin, et le retour ramène à l\'accueil',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    await versChemin(tester);
+    expect(find.byKey(const ValueKey('niveau-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('roue-0')), findsNothing);
+    await appuyer(tester, 'accueil');
+    expect(find.text('Mello'), findsOneWidget);
+    await appuyer(tester, 'jouer');
+    await niveau(tester, 1);
+    expect(find.byKey(const ValueKey('roue-0')), findsOneWidget);
+    // Le retour d'Android remonte d'un cran à chaque fois.
+    await retourAndroid(tester);
+    expect(find.byKey(const ValueKey('niveau-1')), findsOneWidget);
+    await retourAndroid(tester);
+    expect(find.text('Mello'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('le chemin se centre sur le niveau actuel et va jusqu\'au 500',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = Partie(donnees.grilles[249], donnees.ecritures,
+        acceptes: donnees.acceptes);
+    await Progression.garder(partie);
+    await versChemin(tester);
+    expect(ecart(tester, 250).abs(), lessThan(70));
+    // Seuls les niveaux proches de l'écran sont construits.
+    expect(find.byType(Niveau).evaluate().length, lessThan(20));
+    defilement(tester).jumpTo(0);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('niveau-1')), findsOneWidget);
+    defilement(tester).jumpTo(defilement(tester).maxScrollExtent);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('niveau-500')), findsOneWidget);
+    // Et au doigt, vers le bas de l'écran comme vers le haut.
+    final avant = defilement(tester).pixels;
+    await tester.fling(find.byType(ListView), const Offset(0, -300), 2000);
+    await tester.pumpAndSettle();
+    expect(defilement(tester).pixels, lessThan(avant));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('un niveau fermé répond doucement et ne se lance pas',
+      (tester) async {
+    telephone(tester, const Size(360, 720));
+    await versChemin(tester);
+    await niveau(tester, 2);
+    expect(find.text('Ce niveau s\'ouvrira après le niveau 1.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('roue-0')), findsNothing);
+    await tester.drag(find.byType(ListView), const Offset(0, 100));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('message-chemin')), findsNothing);
+  });
+
+  testWidgets('au retour d\'un niveau, le chemin est à jour', (tester) async {
+    telephone(tester, const Size(360, 720));
+    final partie = await lancer(tester);
+    await finir(tester, partie);
+    await retourAndroid(tester);
+    expect(find.byKey(const ValueKey('etoiles-1-3')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('total'))).data, '3');
+    // Le niveau 2 est ouvert ; le niveau 1 se rejoue vide, avec ses étoiles.
+    await niveau(tester, 2);
+    expect(partieAffichee(tester).grille.numero, 2);
+    await retourAndroid(tester);
+    await niveau(tester, 1);
+    expect(partieAffichee(tester).lettres, isEmpty);
+    await retourAndroid(tester);
+    expect(find.byKey(const ValueKey('etoiles-1-3')), findsOneWidget);
+  });
+
+  testWidgets('les états se voient : passé, spécial, taille des boutons',
+      (tester) async {
+    telephone(tester, const Size(320, 540), texte: 2);
+    final progression = await Progression.lire(donnees);
+    for (var n = 1; n <= 10; n++) {
+      await progression.passer(progression.ouvrir(n));
+    }
+    await progression.noter(progression.ouvrir(11));
+    await versChemin(tester);
+    expect(find.text('Passé'), findsWidgets);
+    for (final n in [9, 10, 11, 12]) {
+      final rond = tester.getSize(find.byKey(ValueKey('rond-$n')));
+      expect(rond.shortestSide, greaterThanOrEqualTo(56), reason: '$n');
+      // Les spéciaux sont plus larges que hauts.
+      expect(rond.width > rond.height, n == 10, reason: '$n');
+    }
+    await appuyer(tester, 'niveau-9');
+    expect(partieAffichee(tester).grille.numero, 9);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('finir une grille propose la suivante', (tester) async {
     telephone(tester, const Size(360, 720));
     var partie = await lancer(tester);
@@ -545,10 +649,6 @@ void main() {
     expect(find.text('Grille suivante'), findsOneWidget);
     expect(tester.getSize(find.byKey(const ValueKey('suite'))).height,
         greaterThanOrEqualTo(56));
-    // Fermée sur l'écran de fin, elle y revient.
-    partie = await lancer(tester);
-    expect(partie.grille.numero, 1);
-    expect(find.text('Grille suivante'), findsOneWidget);
     await appuyer(tester, 'suite');
     partie = partieAffichee(tester);
     expect(partie.grille.numero, 2);

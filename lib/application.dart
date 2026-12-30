@@ -5,6 +5,7 @@ import 'donnees/progression.dart';
 import 'ecrans/couleurs.dart';
 import 'ecrans/dessins.dart';
 import 'ecrans/ecran_accueil.dart';
+import 'ecrans/ecran_chemin.dart';
 import 'ecrans/ecran_jeu.dart';
 import 'ecrans/ecran_sources.dart';
 import 'logique/partie.dart';
@@ -46,7 +47,8 @@ class Application extends StatelessWidget {
   }
 }
 
-/// Reprend la partie gardée, l'ouvre depuis l'accueil, enchaîne les grilles.
+/// L'accueil ; « Jouer » mène au chemin, le chemin aux niveaux. Le retour
+/// d'Android remonte d'un cran à chaque fois.
 class _Jeu extends StatefulWidget {
   const _Jeu({required this.donnees});
 
@@ -58,8 +60,6 @@ class _Jeu extends StatefulWidget {
 
 class _JeuState extends State<_Jeu> {
   Progression? _progression;
-  Partie? _partie;
-  bool _accueil = true;
 
   @override
   void initState() {
@@ -69,38 +69,78 @@ class _JeuState extends State<_Jeu> {
 
   Future<void> _reprendre() async {
     final progression = await Progression.lire(widget.donnees);
-    if (!mounted) return;
-    setState(() {
-      _progression = progression;
-      _partie = progression.ouvrir(progression.courant);
-    });
+    if (mounted) setState(() => _progression = progression);
   }
+
+  Future<void> _ouvrirChemin() => Navigator.of(context).push(
+        PageRouteBuilder<void>(
+          pageBuilder: (context, _, _) => EcranChemin(
+            progression: _progression!,
+            numeros: [for (final g in widget.donnees.grilles) g.numero],
+            surNiveau: (numero) => _ouvrirNiveau(context, numero),
+          ),
+        ),
+      );
+
+  Future<void> _ouvrirNiveau(BuildContext context, int numero) =>
+      Navigator.of(context).push(
+        PageRouteBuilder<void>(
+          pageBuilder: (context, _, _) => Decor(
+            child: SafeArea(
+              child: _Niveau(
+                donnees: widget.donnees,
+                progression: _progression!,
+                numero: numero,
+              ),
+            ),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    if (_progression == null) return const SizedBox.expand();
+    return EcranAccueil(
+      surJouer: _ouvrirChemin,
+      surSources: () => ouvrirSources(context),
+    );
+  }
+}
+
+/// Un niveau lancé depuis le chemin, puis les grilles qui s'enchaînent.
+class _Niveau extends StatefulWidget {
+  const _Niveau({
+    required this.donnees,
+    required this.progression,
+    required this.numero,
+  });
+
+  final Donnees donnees;
+  final Progression progression;
+  final int numero;
+
+  @override
+  State<_Niveau> createState() => _NiveauState();
+}
+
+class _NiveauState extends State<_Niveau> {
+  /// Commencé, le niveau se reprend ; déjà fini, il repart vide.
+  late Partie _partie = widget.progression.suivante(widget.numero);
 
   /// La grille d'après ; après la dernière, la première.
   void _suivante() {
     final grilles = widget.donnees.grilles;
-    final i = grilles.indexOf(_partie!.grille);
+    final i = grilles.indexOf(_partie.grille);
     final apres = grilles[(i + 1) % grilles.length];
-    final partie = _progression!.suivante(apres.numero);
-    setState(() => _partie = partie);
+    setState(() => _partie = widget.progression.suivante(apres.numero));
   }
 
   @override
-  Widget build(BuildContext context) {
-    final partie = _partie;
-    if (partie == null) return const SizedBox.expand();
-    if (_accueil) {
-      return EcranAccueil(
-        surJouer: () => setState(() => _accueil = false),
-        surSources: () => ouvrirSources(context),
+  Widget build(BuildContext context) => EcranJeu(
+        partie: _partie,
+        dictionnaire: widget.donnees.dictionnaire,
+        derniere: _partie.grille == widget.donnees.grilles.last,
+        surProgres: () => widget.progression.noter(_partie),
+        surSuite: _suivante,
       );
-    }
-    return EcranJeu(
-      partie: partie,
-      dictionnaire: widget.donnees.dictionnaire,
-      derniere: partie.grille == widget.donnees.grilles.last,
-      surProgres: () => _progression!.noter(partie),
-      surSuite: _suivante,
-    );
-  }
 }

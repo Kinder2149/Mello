@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Le chemin des niveaux
+
+**Type** : Fonctionnalité
+
+**Résumé** : « Jouer » ouvre le chemin, centré sur le niveau actuel, du 1 au 500, avec des décors marins dessinés en code. Chaque niveau montre son état, les spéciaux ont un cadre doré, un niveau fermé répond par un message doux. Le retour d'Android mène du niveau au chemin puis à l'accueil ; un niveau fini se rejoue vide. Tests verts : analyse, tests Flutter, captures `docs/captures/chemin*`. À reprendre à l'étape 9 : `integration_test/parcours_test.dart` ne passe pas encore par le chemin.
+
+**Déclencheur** : mission « Version famille », étape 4.
+
+---
+
 ## 2026-12-30 — Étoiles, niveaux passés et progression par niveau
 
 **Type** : Fonctionnalité

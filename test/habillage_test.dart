@@ -68,6 +68,9 @@ void main() {
     ]) {
       expect(contraste(Couleurs.encre, fond), greaterThanOrEqualTo(4.5));
     }
+    expect(contraste(Couleurs.encre, Couleurs.soleil), greaterThanOrEqualTo(4.5));
+    expect(contraste(Couleurs.encre, Couleurs.ferme), greaterThanOrEqualTo(4.5));
+    expect(contraste(Couleurs.etoile, Couleurs.blanc), greaterThanOrEqualTo(4.5));
     expect(contraste(Couleurs.blanc, Couleurs.mer), greaterThanOrEqualTo(4.5));
     expect(contraste(Couleurs.mer, Couleurs.blanc), greaterThanOrEqualTo(4.5));
   });
@@ -135,6 +138,7 @@ void main() {
     await vue('sources');
     await appuyer(tester, 'retour');
     await appuyer(tester, 'jouer');
+    await appuyer(tester, 'niveau-${grande.numero}');
 
     for (final cle in [
       'voir-bonus',
@@ -170,8 +174,9 @@ void main() {
     await vue('mots-bonus');
     await appuyer(tester, 'retour');
 
+    // Toutes les grilles finies sauf un mot, complétées par les aides.
     Future<void> finir(Partie partie, String nom) async {
-      for (final mot in partie.grille.mots) {
+      for (final mot in partie.grille.mots.skip(1)) {
         partie.proposer(mot.cle);
       }
       await Progression.garder(partie);
@@ -179,6 +184,10 @@ void main() {
       await tester.pumpWidget(appli());
       await tester.pumpAndSettle();
       await appuyer(tester, 'jouer');
+      await appuyer(tester, 'niveau-${partie.grille.numero}');
+      while (find.byKey(const ValueKey('suite')).evaluate().isEmpty) {
+        await appuyer(tester, 'aide-une-lettre');
+      }
       expect(
         tester.getSize(find.byKey(const ValueKey('suite'))).height,
         greaterThanOrEqualTo(56),
@@ -186,7 +195,10 @@ void main() {
       await vue(nom);
     }
 
-    await finir(debut, 'fin-de-grille');
+    await finir(
+      Partie(grande, donnees.ecritures, acceptes: donnees.acceptes),
+      'fin-de-grille',
+    );
     await finir(
       Partie(
         donnees.grilles.last,
@@ -195,6 +207,43 @@ void main() {
       ),
       'felicitations',
     );
+
+    // Le chemin, avec tous les états autour du niveau 9.
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final progression = await Progression.lire(donnees);
+    for (var n = 1; n <= 8; n++) {
+      final partie = progression.ouvrir(n);
+      if (n == 6) {
+        await progression.passer(partie);
+        continue;
+      }
+      if (n == 8) partie.revelerAuHasard(Random(1));
+      for (final mot in partie.grille.mots) {
+        partie.proposer(mot.cle);
+      }
+      await progression.noter(partie);
+    }
+    progression.ouvrir(9);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(appli());
+    await tester.pumpAndSettle();
+    await appuyer(tester, 'jouer');
+    expect(
+      tester.getSize(find.byKey(const ValueKey('accueil'))).height,
+      greaterThanOrEqualTo(56),
+    );
+    await vue('chemin');
+    // Plus bas : un niveau passé parmi les niveaux finis.
+    await tester.drag(find.byType(ListView), const Offset(0, -330));
+    await tester.pumpAndSettle();
+    expect(find.text('Passé'), findsOneWidget);
+    await vue('chemin-passe');
+    await tester.drag(find.byType(ListView), const Offset(0, 330));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('niveau-10')));
+    await tester.pumpAndSettle();
+    await vue('chemin-ferme');
   }
 
   testWidgets('tous les écrans, texte normal', (tester) async {
@@ -222,6 +271,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await appuyer(tester, 'jouer');
+    await appuyer(tester, 'niveau-2');
     final mot = partie.grille.mots.firstWhere((m) => m.cle == 'etau');
     Rect carreau(int i) => tester.getRect(
       find.byKey(

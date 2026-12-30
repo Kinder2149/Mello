@@ -11,4 +11,11 @@ abstract final class Couleurs {
   static const mer = Color(0xFF0B5C7A);
   static const blanc = Color(0xFFFFFFFF);
   static const aToucher = Color(0xFFF6DFA4);
+
+  /// Le chemin : les étoiles, un niveau fermé et les décors.
+  static const etoile = Color(0xFF854F0B);
+  static const ferme = Color(0xFFD3E2E6);
+  static const gris = Color(0xFF4E6773);
+  static const feuille = Color(0xFF3B6D11);
+  static const corail = Color(0xFFD85A30);
 }
