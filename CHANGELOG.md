@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Version famille close
+
+**Type** : Clôture
+
+**Résumé** : Kinder a validé par écrit la version famille. Les 12 photos déposées sont dans le fichier famille refabriqué, signé par la clé de Kinder ; analyse et 66 tests Flutter verts. Mission close ; plan et critères rangés dans `archive/version_famille.md`.
+
+**Déclencheur** : mission « Version famille », validation de Kinder.
+
+---
+
 ## 2026-12-30 — Fusion de la version famille
 
 **Type** : Clôture
