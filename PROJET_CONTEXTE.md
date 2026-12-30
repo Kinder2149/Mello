@@ -16,8 +16,8 @@ STATUT DU PROJET : Actif
 MISSION : Version famille — En chantier
 REPRISE
   Fait : étapes 1 à 9 closes (dernier commit d’étape 1acac57), N3 vert (docs/banc.md), fichier famille produit SANS photos (choix de Kinder le 2026-12-30) ; vérification finale faite, aucun échec, F1 à F5, F7, F8 réussis, F6 (aucune photo) et F9 (pas d’arrêt réel de l’application) non vérifiés : verdict, réserves et test de Kinder dans docs/verdict_verification.md
-  Reste : documents de fin (C5, C7, C9) ; accord écrit de Kinder pour fusionner dans main ; test de Kinder puis validation écrite ; réponses attendues de Kinder : niveau en jaune = dernier joué, est-ce voulu ; définitions bizarres de docs/bonus.html et « made » (à corriger) ; photos à déposer dans assets/photos/ puis fichier famille à refabriquer ; graphify absent (à proposer)
-  Prochaine action : faire les documents de fin (3_CHANTIER.md §5 : C5 section 8 et C7 sections 3, 4, 6 de PROJET_CONTEXTE, C9 résumé dans CHANGELOG), commiter sur la branche, puis demander à Kinder l’accord de fusion en lui montrant le verdict et ses questions ; critère : documents enregistrés, rien de fusionné sans accord écrit
+  Reste : accord écrit de Kinder pour fusionner dans main ; test de Kinder puis validation écrite ; réponses attendues de Kinder : niveau en jaune = dernier joué, est-ce voulu ; définitions bizarres de docs/bonus.html et « made » (à corriger) ; photos à déposer dans assets/photos/ puis fichier famille à refabriquer ; graphify absent (à proposer)
+  Prochaine action : obtenir de Kinder l’accord écrit de fusion (verdict et questions : docs/verdict_verification.md), puis fusionner dans main, supprimer la branche et passer la mission « En attente de ton test » ; critère : rien de fusionné sans accord écrit
   Branche : mission/version-famille, dépôt local Mello sans copie en ligne (ne rien créer sans demande de Kinder ; envoi du statut R94 sauté pour cette raison)
   Date : 2026-12-30
 SERVICES : section 2
@@ -71,7 +71,7 @@ Pas de ligne « Profil de design » : la compétence `conception` ne se charge p
 ```
 Mello/
   outils/        scripts Python : mots, grilles, contrôle
-  assets/        grilles, mots acceptés, définitions
+  assets/        grilles, mots acceptés, définitions ; photos/ (photos de famille, jamais versionnées)
   lib/           application : écrans / logique du jeu / données
   test/          tests rapides
   integration_test/  parcours complet
@@ -85,8 +85,9 @@ Mello/
 **✅ Stables**
 - Jeu de lettres hors ligne : 500 grilles, mots bonus, trois aides, définitions, progression gardée, page « Sources »
 
-**🚧 En cours**
-- Version famille : chemin de niveaux, étoiles, photos de famille, style (plan en section 9)
+**🚧 En cours** (codé et vérifié, attend le test et la validation de Kinder)
+- Version famille : chemin de 500 niveaux, étoiles, niveaux passés, fin de niveau, photos de famille aux niveaux 10, 20, 30... (aucune photo déposée à ce jour), définitions des mots bonus, style commun (plan en section 9)
+- Deux fichiers d'installation : famille (avec photos) et publique (sans photo, préparée, pas publiée)
 
 **❌ Bugs connus**
 - aucun
@@ -161,8 +162,8 @@ Mello/
 ## 8. SESSION EN COURS
 
 **Graphify :** absent. À proposer (Kinder décide).
-**Objectif de la session :** réflexion de la version famille.
-**Résultat fin de session :** plan et critères validés par Kinder, mission « Plan prêt ».
+**Objectif de la session :** chantier et clôture de la version famille.
+**Résultat fin de session :** étapes 1 à 9 closes, banc complet vert, vérification finale sans échec (F6 et F9 non vérifiés, `docs/verdict_verification.md`). Reste : accord de fusion, photos, test et validation écrite de Kinder.
 
 ---
 

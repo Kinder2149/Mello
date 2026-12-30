@@ -1,5 +1,15 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-30 — Version famille : vérification finale et documents de fin
+
+**Type** : Clôture
+
+**Résumé** : La version famille est codée : chemin de 500 niveaux, étoiles, niveaux passés, fin de niveau, photos de famille tous les 10 niveaux, définitions des mots bonus, style commun. Une session neuve a vérifié les neuf critères : sept réussis (F1 à F5, F7, F8), aucun échec, deux non vérifiés (F6, aucune photo déposée ; F9, pas d'arrêt réel de l'application). Rien n'est fusionné : accord, test et validation de Kinder attendus.
+
+**Déclencheur** : mission « Version famille », clôture.
+
+---
+
 ## 2026-12-30 — Clôture de la version famille (sans les photos)
 
 **Type** : Clôture
