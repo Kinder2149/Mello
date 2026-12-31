@@ -1,5 +1,8 @@
 # CHANGELOG — Mots du Large
 
+## 2026-12-31 — Statut « En production »
+- [DOC] Statut du projet passé à « En production » (tri des projets).
+
 ## 2026-12-30 — Version famille close
 
 **Type** : Clôture
